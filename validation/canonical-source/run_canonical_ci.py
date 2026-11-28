@@ -69,7 +69,8 @@ if __name__ == '__main__':
               'test_global_fixture_discovery', 'test_integrity_writer_integration',
               'test_locality_diagnostic', 'test_stale_venue_locality']
     results = [suite('writer', SOURCE, writer),
-               suite('canonical-controls', SOURCE, ['test_monitor_semantics', 'test_production_controls', 'test_production_source']),
+               suite('backup-build-contract', SOURCE, ['ops.postgres_backup.test_build_config']),
+               suite('canonical-controls', SOURCE, ['test_monitor_semantics', 'test_production_controls', 'test_production_source.SourceProfiles', 'test_production_source.DriftMonitor']),
                suite('api', PROFILES / 'api', ['backend.tests.test_identity.ClaimProviderVerificationTests',
                      'backend.tests.test_identity.JwksCacheTests', 'backend.tests.test_fixture_integrity_api']),
                suite('photo', PROFILES / 'photo-cleanup', ['backend.tests.test_terraces_cleanup', 'backend.tests.test_terraces_storage'])]
