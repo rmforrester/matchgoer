@@ -27,7 +27,7 @@ jobs:
           path: harness
       - uses: actions/checkout@v4
         with:
-          ref: 3cde62b9533818430c1f08561bcb940410e99113
+          ref: 4eee86f3857bb57b79ee4db12529bd5583061588
           persist-credentials: false
           fetch-depth: 0
           path: source
@@ -37,7 +37,7 @@ jobs:
         run: |
           set -euo pipefail
           command -v git
-          python3 scripts/production_source_guard.py 3cde62b9533818430c1f08561bcb940410e99113
+          python3 scripts/production_source_guard.py 4eee86f3857bb57b79ee4db12529bd5583061588
           mkdir -p ../validation-output
           PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=tests:. python3 - <<'PY' 2>&1 | tee ../validation-output/ancestry-tests.log
           import json, unittest
@@ -50,7 +50,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C source rev-parse HEAD)" = 3cde62b9533818430c1f08561bcb940410e99113
+          test "$(git -C source rev-parse HEAD)" = 4eee86f3857bb57b79ee4db12529bd5583061588
           mkdir -p validation-output
           chmod 0777 validation-output
           docker pull python:3.14-slim

@@ -31,8 +31,10 @@ def suite(name, root, modules):
     environment = dict(os.environ)
     environment['PYTHONPATH'] = ':'.join(map(str, [root / 'backend', root, root / 'ingestion/tests', root / 'tests']))
     code = '''import json,unittest,sys
+from unittest.mock import patch
 suite=unittest.defaultTestLoader.loadTestsFromNames(sys.argv[2:])
-result=unittest.TextTestRunner(verbosity=2).run(suite)
+with patch('requests.sessions.Session.request',side_effect=AssertionError('EXTERNAL_HTTP_FORBIDDEN')):
+ result=unittest.TextTestRunner(verbosity=2).run(suite)
 summary=dict(tests=result.testsRun,failures=len(result.failures),errors=len(result.errors),skipped=len(result.skipped),passed=result.wasSuccessful())
 open('/output/'+sys.argv[1]+'.json','w').write(json.dumps(summary,indent=2))
 sys.exit(0 if result.wasSuccessful() else 1)
@@ -69,10 +71,26 @@ if __name__ == '__main__':
               'test_global_fixture_discovery', 'test_integrity_writer_integration',
               'test_locality_diagnostic', 'test_stale_venue_locality']
     results = [suite('writer', SOURCE, writer),
+               suite('season-rollover-and-postgres', SOURCE, ['test_season_inventory','test_season_inventory_postgres','test_provider_inventory','test_fixture_discovery_postgres','test_global_fixture_discovery_postgres']),
                suite('backup-build-contract', SOURCE, ['ops.postgres_backup.test_build_config']),
                suite('canonical-controls', SOURCE, ['test_monitor_semantics', 'test_production_controls', 'test_production_source.SourceProfiles', 'test_production_source.DriftMonitor']),
                suite('api', PROFILES / 'api', ['backend.tests.test_identity.ClaimProviderVerificationTests',
                      'backend.tests.test_identity.JwksCacheTests', 'backend.tests.test_fixture_integrity_api']),
                suite('photo', PROFILES / 'photo-cleanup', ['backend.tests.test_terraces_cleanup', 'backend.tests.test_terraces_storage'])]
+    monitor_code = """import importlib.util,unittest,json,sys
+from pathlib import Path
+from unittest.mock import patch
+sys.path[:0]=['/source/tests','/source/backend','/source']
+import test_monitor_semantics as semantics
+def load(name,path):
+ spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+semantics.mon=load('candidate_monitor','/source/ops/production_sources/season-rollover/backend/fixture_integrity_email_monitor.py')
+semantics.pres=load('candidate_presentation','/source/ops/production_sources/season-rollover/backend/fixture_integrity_email_presentation.py')
+with patch('requests.sessions.Session.request',side_effect=AssertionError('EXTERNAL_HTTP_FORBIDDEN')):
+ result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(semantics))
+open('/output/candidate-monitor.json','w').write(json.dumps(dict(tests=result.testsRun,failures=len(result.failures),errors=len(result.errors),skipped=len(result.skipped),passed=result.wasSuccessful()),indent=2))
+sys.exit(0 if result.wasSuccessful() and not result.skipped else 1)
+"""
+    results.append(subprocess.run([sys.executable,'-c',monitor_code],cwd=SOURCE).returncode)
     coverage()
     sys.exit(1 if any(results) else 0)
