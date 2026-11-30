@@ -30,6 +30,7 @@ class DiscoveryScope:
     venue_reviews: tuple[dict, ...] = ()
     team_reviews: tuple[dict, ...] = ()
     home_ground_reviews: tuple[dict, ...] = ()
+    retain_unresolved_teams: bool = False
 
 
 def load_registry(path=REGISTRY):
@@ -115,6 +116,12 @@ def run_global_discovery(engine,client,day,*,write=False,max_requests=750,
     initial=client.requests_made if discovery_started_at is None else discovery_started_at
     # Leave the existing two-request highlights allowance available.
     ceiling=min(max_requests-2,initial+100)
+    from ingestion.season_inventory import run_season_inventory
+    inventory = run_season_inventory(engine, client, day, data, write=write,
+        ceiling=min(ceiling, client.requests_made + 50), country=country)
+    from backend.fixture_integrity import CURRENT_RUN
+    if write and CURRENT_RUN.get() is not None:
+        inventory.pop('state', None)  # Full state is already durable once, at the receipt root.
     capacity=max(0,ceiling-client.requests_made-int(not client.quota_is_fresh()))
     if capacity>1:
         daily=[x for x in due if x['cadence']=='daily']
@@ -125,9 +132,9 @@ def run_global_discovery(engine,client,day,*,write=False,max_requests=750,
         elif weekly:
             # Under exceptional pressure give both classes progress, never a fixed prefix.
             due=daily[:capacity-1]+weekly[:1]+daily[capacity-1:]+weekly[1:]
-    report=dict(enabled=True,passed=True,groups=[],deferred_scopes=[],
+    report=dict(season_inventory=inventory, enabled=True,passed=inventory['passed'],groups=[],deferred_scopes=[],
                 shared_request_budget=max_requests,discovery_request_limit=100,
-                candidate_limit_per_group=50,inserted=0,held_count=0)
+                candidate_limit_per_group=50,inserted=inventory['inserted'],held_count=0)
     report['ineligible_scopes']=[]
     for item in data['scopes']:
         if item['league_id'] in {253,255,489,257,1095} or (country is not None and item['country']!=country):
@@ -163,7 +170,7 @@ def run_global_discovery(engine,client,day,*,write=False,max_requests=750,
         report['passed'] = report['passed'] and group['passed']
     report['provider_requests']=client.requests_made-stage_initial
     report['shared_discovery_requests_including_usa']=client.requests_made-initial
-    report['coverage_complete']=bool(report['passed'] and not report['deferred_scopes'] and
+    report['coverage_complete']=bool(inventory['coverage_complete'] and report['passed'] and not report['deferred_scopes'] and
         not any(x['coverage_attention'] for x in report['ineligible_scopes']) and
         all(g['coverage_complete'] for g in report['groups']))
     return report

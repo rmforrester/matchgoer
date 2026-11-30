@@ -705,6 +705,9 @@ class RunReceipt:
                 for fid, observations in self.observations.items():
                     if ('league_id' not in g or g['league_id']==observations[0]['league_id']) and fid in missing:
                         reasons.setdefault(fid, 'GROUP_FAILED_OR_OVERFLOW')
+        inventory = (report.get('global_fixture_discovery') or {}).get('season_inventory') or {}
+        for item in inventory.get('accounting_exceptions', []):
+            reasons.setdefault(item['fixture_id'],item['reason'])
         unaccounted = [fid for fid in missing if fid not in reasons]
         if unaccounted and state=='COMPLETED':
             state = 'INCOMPLETE'
@@ -723,6 +726,8 @@ class RunReceipt:
         for fid, decision in schedule_rows.items():
             if fid in effective_after:
                 effective_after[fid].update(fixture_date=utc(decision['effective_kickoff']).isoformat(),status=decision['effective_status'])
+        if partial.get('season_inventory') is not None:
+            data['season_inventory'] = partial['season_inventory']
         data['exception_report'] = exception_digest(report, accounting, partial.get('committed_groups', []), after=effective_after)
         # Observational only: coverage failure must not rewrite execution health,
         # release holds, or prevent the existing durable failure receipt.
@@ -735,9 +740,15 @@ class RunReceipt:
                     RUNS.c.state.in_(['COMPLETED','INCOMPLETE']))
                     .order_by(RUNS.c.completed_at.desc()).limit(1)).scalar_one_or_none()
                 data['league_coverage'] = collect(c, datetime.now(UTC), (previous or {}).get('league_coverage'))
+                if data.get('season_inventory'):
+                    from backend.fixture_coverage import serving_snapshot
+                    from backend.provider_inventory import summarize
+                    data['provider_inventory'] = summarize(data['season_inventory'], serving_snapshot(c, datetime.now(UTC)))
         except Exception as coverage_error:
             data['league_coverage'] = dict(status='UNAVAILABLE', reason=type(coverage_error).__name__,
                                           note='No Discover coverage pass claimed; execution health is reported separately.')
+        if data.get('season_inventory') and 'provider_inventory' not in data:
+            data['provider_inventory'] = dict(status='UNAVAILABLE', reason='CURRENT_SERVING_SNAPSHOT_UNAVAILABLE')
         with self.engine.begin() as c:
             c.execute(RUNS.update().where(RUNS.c.run_id == self.run_id).values(
                 completed_at=datetime.now(UTC), state=state, receipt=data,

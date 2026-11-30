@@ -857,9 +857,17 @@ def plan_fixture_discovery(connection, payloads, start, end, *, max_candidates=5
                             canonical_name=review['canonical_name'],identity_resolution='REVIEWED_SCOPED_OVERRIDE')
             if any(r.identity_resolution not in {"IDENTITY_COMPATIBLE", "REVIEWED_SCOPED_OVERRIDE"}
                    or r.canonical_team_id not in team_ids for r in resolved):
-                raise ValueError("TEAM_IDENTITY_REVIEW")
-            home, away = (r.canonical_team_id for r in resolved)
-            if home == away:
+                if not (global_rules and getattr(scopes[scope_key], "retain_unresolved_teams", False)):
+                    raise ValueError("TEAM_IDENTITY_REVIEW")
+            unresolved_teams = [dict(side=side, provider_team_id=receipt.provider_team_id,
+                provider_team_name=receipt.observed_name, identity_resolution=receipt.identity_resolution,
+                reason='NEW_TEAM_IDENTITY' if receipt.canonical_team_id not in team_ids else 'TEAM_IDENTITY_REVIEW')
+                for side, receipt in zip(('home','away'),resolved)
+                if receipt.identity_resolution not in {'IDENTITY_COMPATIBLE','REVIEWED_SCOPED_OVERRIDE'}
+                or receipt.canonical_team_id not in team_ids]
+            home, away = (None if any(x['side']==side for x in unresolved_teams) else receipt.canonical_team_id
+                          for side,receipt in zip(('home','away'),resolved))
+            if teams['home']['id'] == teams['away']['id'] or (home is not None and home == away):
                 raise ValueError("IDENTICAL_TEAMS")
             if fid in existing:
                 current = existing[fid]
@@ -867,7 +875,8 @@ def plan_fixture_discovery(connection, payloads, start, end, *, max_candidates=5
                                                        home_team_id=home, away_team_id=away).items()):
                     raise ValueError("EXISTING_IDENTITY_CONFLICT")
                 report["existing"] += 1
-                continue
+                if not (global_rules and getattr(scopes[scope_key], "retain_unresolved_teams", False)):
+                    continue
             if any(r['fixture_id'] != fid and r.get('league_id') == scope_key[0]
                    and r.get('season') == scope_key[1] and r.get('home_team_id') == home
                    and r.get('away_team_id') == away and r.get('status') == 'PST'
@@ -957,6 +966,11 @@ def plan_fixture_discovery(connection, payloads, start, end, *, max_candidates=5
                                   bound_ground_id=bound.get('venue_id'), bound_ground_locality=bound.get('city'))
                     report.setdefault('locality_conflicts', []).append(detail)
                 vid, venue, location = None, {}, 'UNRESOLVED_' + str(error)
+            if unresolved_teams:
+                if fid in fixture_verifications:
+                    raise ValueError('VENUE_VERIFICATION_IDENTITY_CONFLICT')
+                vid, location = None, 'TEAM_IDENTITY_REVIEW'
+                report.setdefault('identity_dependencies', {})[fid] = unresolved_teams
             verification = fixture_verifications.get(fid)
             if verification:
                 pinned = verified_venue(dict(fixture_id=fid, league_id=scope_key[0], season=scope_key[1], home_team_id=home, away_team_id=away), verification)
@@ -964,7 +978,29 @@ def plan_fixture_discovery(connection, payloads, start, end, *, max_candidates=5
                     report['locality_conflicts'] = [x for x in report.get('locality_conflicts', []) if x['fixture_id'] != fid]
                     vid, location = pinned, 'MAP_READY'
                     venue = venues[vid]
-            key = (kickoff, home, away)
+            if fid in existing:
+                bound = venues.get(existing[fid].get('venue_id')) or {}
+                bound = venues.get(bound.get('canonical_venue_id')) or bound
+                reason = None
+                if location.startswith('UNRESOLVED_') and location != 'UNRESOLVED_EVENT_VENUE':
+                    reason = location
+                elif vid is not None and bound and vid != bound.get('venue_id'):
+                    reason = 'POSSIBLE_GROUND_MOVE'
+                elif event.get('city') and bound:
+                    from ingestion.venue_identity import normalize_identity
+                    observed_city = normalize_identity(event['city'])
+                    stored_city = normalize_identity(bound.get('city'))
+                    allowed = {normalize_identity(city)
+                        for review in scopes[scope_key].venue_reviews if review['venue_id']==bound.get('venue_id')
+                        for city in review.get('localities',())}
+                    if observed_city and stored_city and observed_city != stored_city and observed_city not in allowed and vid != bound.get('venue_id'):
+                        reason = 'VENUE_LOCALITY_CONFLICT'
+                if reason:
+                    report.setdefault('existing_venue_reviews', []).append(dict(fixture_id=fid,
+                        reason=reason, venue_mapping='DISPUTED', raw_provider_venue=event,
+                        classification='NO_CHANGE'))
+                continue  # Never rewrite existing bindings, identities or HOME facts here.
+            key = (kickoff, home, away) if home is not None and away is not None else (kickoff, "provider:"+str(teams["home"]["id"]), "provider:"+str(teams["away"]["id"]))
             if key in natural:
                 prior = natural[key]
                 if any(row["fixture_id"] == prior for row in report["rows"]):
@@ -976,8 +1012,8 @@ def plan_fixture_discovery(connection, payloads, start, end, *, max_candidates=5
             report["rows"].append(dict(fixture_id=fid, fixture_date=kickoff, venue_id=vid,
                 venue_name=event.get("name") or venue.get("name"), venue_city=event.get("city") or venue.get("city"),
                 league_id=scope_key[0], league_name=scopes[scope_key].display_name, country=scopes[scope_key].country, season=scope_key[1],
-                round=league.get("round"), status=status, home_team_id=home, home_team=resolved[0].canonical_name,
-                away_team_id=away, away_team=resolved[1].canonical_name, home_goals=goals["home"], away_goals=goals["away"]))
+                round=league.get("round"), status=status, home_team_id=home, home_team=resolved[0].canonical_name or teams["home"]["name"],
+                away_team_id=away, away_team=resolved[1].canonical_name or teams["away"]["name"], home_goals=goals["home"], away_goals=goals["away"]))
         except (KeyError, TypeError, ValueError, RuntimeError, AttributeError) as error:
             # Only categorical, non-secret diagnostics; no provider exception bodies.
             reason = str(error) if type(error) is ValueError and str(error).isupper() else type(error).__name__
@@ -1061,7 +1097,7 @@ def apply_fixture_discovery_plan(engine, payloads, start, end, *, expected_rows,
         return sorted(json.dumps(dict(row,fixture_date=datetime.fromisoformat(str(row['fixture_date']).replace('Z','+00:00')).astimezone(timezone.utc).isoformat()),sort_keys=True) for row in rows)
     if frozen(plan['rows']) != frozen(expected_rows):
         raise ValueError('APPROVED_DISCOVERY_MANIFEST_CHANGED')
-    if not plan['rows']:
+    if not plan['rows'] and not plan.get('existing_venue_reviews'):
         return 0
     with engine.begin() as connection:
         if connection.dialect.name == "postgresql":
@@ -1076,7 +1112,7 @@ def apply_fixture_discovery_plan(engine, payloads, start, end, *, expected_rows,
             raise ValueError("DISCOVERY_REVALIDATION_FAILED")
         # A concurrent identical insertion is a no-op; any other drift aborts.
         planned = {r["fixture_id"]: r for r in plan["rows"]}
-        if locked["held"] != plan["held"] or any(planned.get(r["fixture_id"]) != r for r in locked["rows"]):
+        if locked.get('existing_venue_reviews') != plan.get('existing_venue_reviews') or locked["held"] != plan["held"] or any(planned.get(r["fixture_id"]) != r for r in locked["rows"]):
             raise ValueError("DISCOVERY_PREIMAGE_CHANGED")
         fixtures = Table("fixtures", MetaData(), autoload_with=connection)
         before = {r["fixture_id"]: dict(r) for r in connection.execute(select(fixtures)).mappings()}
@@ -1096,7 +1132,27 @@ def apply_fixture_discovery_plan(engine, payloads, start, end, *, expected_rows,
             connection.execute(fixtures.insert().values(**row))
         from backend.fixture_integrity import transaction_integrity
         transaction_integrity(connection, [p for items in payloads.values() for p in items],
-                              preimages=before, stage='discovery')
+                              preimages=before, manifest=locked.get('existing_venue_reviews'), stage='discovery')
+        # Unresolved provider teams are stored without inventing canonical clubs.
+        # Their exact provider identity and explicit hold commit with the event.
+        from backend.fixture_integrity import SCHEDULE, identity, observation
+        raw_by_id = {p['fixture']['id']: p for items in payloads.values() for p in items}
+        for row in locked['rows']:
+            dependencies = locked.get('identity_dependencies', {}).get(row['fixture_id'])
+            if dependencies:
+                current = connection.execute(select(SCHEDULE).where(SCHEDULE.c.fixture_id==row['fixture_id'])).mappings().first()
+                if current:
+                    evidence = dict(current['evidence'] or {})
+                    evidence['ingestion_dependencies'] = dependencies
+                    connection.execute(SCHEDULE.update().where(SCHEDULE.c.fixture_id==row['fixture_id']).values(
+                        schedule_hold=True, state='SUSPECTED_CONFLICT', evidence=evidence))
+                else:
+                    connection.execute(SCHEDULE.insert().values(fixture_id=row['fixture_id'],
+                        identity=identity(row), state='SUSPECTED_CONFLICT',
+                        provider_observation=observation(raw_by_id[row['fixture_id']]),
+                        observed_at=datetime.now(timezone.utc), effective_kickoff=row['fixture_date'],
+                        effective_status=row['status'], schedule_hold=True,
+                        evidence={'ingestion_dependencies':dependencies}, conflicts=[], history=[], revision=1))
         after = {r["fixture_id"]: dict(r) for r in connection.execute(select(fixtures)).mappings()}
         if any(after.get(fid) != row for fid, row in before.items()) or set(after) - set(before) != {r["fixture_id"] for r in locked["rows"]}:
             raise ValueError("DISCOVERY_INSERT_ONLY_GUARD_FAILED")

@@ -234,9 +234,12 @@ class RotationTests(unittest.TestCase):
             return dict(passed=True,inserted=0,held_count=0,coverage_complete=True)
         with patch('ingestion.global_discovery.run_fixture_discovery',side_effect=stage):
             report=run_global_discovery(None,client,visit,registry=data)
-        self.assertTrue(report['coverage_complete']);self.assertEqual(report['ineligible_scopes'],[])
+        self.assertFalse(report['coverage_complete'])  # mock metadata omits the supported league; no false inventory pass
+        self.assertEqual(report['season_inventory']['state']['countries']['England']['results'][0]['state'],'SUPPORTED_LEAGUE_METADATA_MISSING')
+        self.assertEqual(report['ineligible_scopes'],[])
         self.assertEqual(report['readiness_retries'],[dict(league_id=45,season=2026)])
-        self.assertEqual(report['provider_requests'],1);self.assertEqual(expired['cadence'],'daily')
+        self.assertEqual(report['provider_requests'],2)  # one metadata call plus the existing scope call
+        self.assertEqual(expired['cadence'],'daily')
     def test_realistic_weekly_overflow_reappears_without_starving_daily_cups(self):
         data={'scopes':[scope_row(i) for i in range(10000,10065)]+
             [scope_row(i,'weekly') for i in range(20000,20236)]}
@@ -292,7 +295,7 @@ class RotationTests(unittest.TestCase):
         with patch('ingestion.global_discovery.run_fixture_discovery',side_effect=stage):
             r=run_global_discovery(None,client,DAY,registry=registry,discovery_started_at=353)
         self.assertEqual(client.requests_made-353,100)
-        self.assertEqual(len(r['deferred_scopes']),25)
+        self.assertEqual(len(r['deferred_scopes']),26)  # metadata shares, never expands, the same 100-request budget
         self.assertFalse(r['coverage_complete'])
     def test_quota_exhaustion_cannot_write_or_suppress_other_reports(self):
         client=Client([]);client.quota=None

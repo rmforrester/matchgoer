@@ -51,14 +51,14 @@ class ApiFootballClient:
         identity = json.dumps([endpoint, sorted(params.items())], separators=(",", ":"))
         return self.cache_dir / f"{endpoint.strip('/').replace('/', '_')}-{hashlib.sha256(identity.encode()).hexdigest()}.json"
 
-    def get(self, endpoint: str, *, use_cache: bool = True, **params: Any) -> list[dict[str, Any]]:
+    def get(self, endpoint: str, *, use_cache: bool = True, complete_inventory: bool = False, **params: Any) -> list[dict[str, Any]]:
         from backend.fixture_integrity import CURRENT_RUN
         receipt = CURRENT_RUN.get()
         cached = use_cache and self._cache_path(endpoint, params).exists()
         if receipt is not None and not cached:
             receipt.request(endpoint, params)
         try:
-            result = self._get(endpoint, use_cache=use_cache, **params)
+            result = self._get(endpoint, use_cache=use_cache, complete_inventory=complete_inventory, **params)
         except BaseException:
             if receipt is not None and not cached:
                 receipt.request(endpoint, params, failed=True)
@@ -67,7 +67,7 @@ class ApiFootballClient:
             receipt.request(endpoint, params, payload={"response": result})
         return result
 
-    def _get(self, endpoint: str, *, use_cache: bool = True, **params: Any) -> list[dict[str, Any]]:
+    def _get(self, endpoint: str, *, use_cache: bool = True, complete_inventory: bool = False, **params: Any) -> list[dict[str, Any]]:
         cache_path = self._cache_path(endpoint, params)
         if use_cache and cache_path.exists():
             self.cache_hits += 1
@@ -97,14 +97,14 @@ class ApiFootballClient:
             message = f"{endpoint} {params}: {payload['errors']}"
             self.failures.append(message)
             raise RuntimeError(message)
-        if endpoint == "/fixtures" and "from" in params:
+        if complete_inventory or endpoint == "/fixtures" and "from" in params:
             # Discovery cannot mistake a truncated response for a complete inventory.
             paging = payload.get("paging") or {}
             if (not isinstance(payload.get("response"), list)
                     or type(payload.get("results")) is not int
                     or payload["results"] != len(payload.get("response", []))
                     or paging.get("current") != 1 or paging.get("total") != 1):
-                message = "/fixtures: incomplete date-window inventory; discovery withheld"
+                message = f"{endpoint}: incomplete inventory; discovery withheld"
                 self.failures.append(message)
                 raise RuntimeError(message)
         self.cache_dir.mkdir(parents=True, exist_ok=True)

@@ -133,7 +133,7 @@ def summarize(snapshot, scope_definitions, previous=None):
                 stored_inventory_only=True, alert_conditions_changed=False)
 
 
-def collect(connection, now, previous=None):
+def serving_snapshot(connection, now):
     """Caller supplies one read-only repeatable-read connection; no writes/provider I/O."""
     from sqlalchemy import text, Table, MetaData, select
     from sqlalchemy.orm import registry
@@ -141,10 +141,20 @@ def collect(connection, now, previous=None):
     def q(sql, **params): return [dict(r)for r in connection.execute(text(sql), params).mappings()]
     fixtures = q('''SELECT f.* FROM fixtures f LEFT JOIN fixture_schedule_integrity s USING(fixture_id)
                     WHERE coalesce(s.effective_kickoff,f.fixture_date)>=:start''', start=now)
+    if connection.dialect.name == 'sqlite':
+        from backend.fixture_integrity import utc
+        for row in fixtures: row['fixture_date'] = utc(row['fixture_date'])
     ids=[r['fixture_id']for r in fixtures]
+    def sidecar(name):
+        table=Table(name, MetaData(), autoload_with=connection)
+        rows=[dict(r) for r in connection.execute(select(table).where(table.c.fixture_id.in_(ids))).mappings()]
+        if connection.dialect.name == 'sqlite':
+            for row in rows:
+                if row.get('effective_kickoff'): row['effective_kickoff'] = utc(row['effective_kickoff'])
+        return rows
     snapshot=dict(snapshot_utc=now.isoformat(), fixtures=fixtures,
-                  schedule=q('SELECT * FROM fixture_schedule_integrity WHERE fixture_id=ANY(:ids)',ids=ids),
-                  policies=q('SELECT * FROM fixture_venue_verifications WHERE fixture_id=ANY(:ids)',ids=ids),
+                  schedule=sidecar('fixture_schedule_integrity'),
+                  policies=sidecar('fixture_venue_verifications'),
                   venues=q('SELECT * FROM venues'))
     table=Table('fixtures',MetaData(),autoload_with=connection)
     class Fixture: pass
@@ -152,8 +162,12 @@ def collect(connection, now, previous=None):
     try:
         query,kickoff=eligibility_query(select(Fixture.fixture_id),SimpleNamespace(connection=lambda:connection),Fixture)
         snapshot['actual_api_sql_eligible_ids']=list(connection.execute(query.where(kickoff>=now)).scalars())
-        return summarize(snapshot,definitions(),previous)
+        return snapshot
     finally:mapper.dispose()
+
+
+def collect(connection, now, previous=None):
+    return summarize(serving_snapshot(connection, now), definitions(), previous)
 
 
 def email_lines(coverage):
