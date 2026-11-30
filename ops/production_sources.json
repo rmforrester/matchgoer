@@ -6865,7 +6865,7 @@
         },
         "ingestion/season_inventory.py": {
           "source": "ingestion/season_inventory.py",
-          "sha256": "cca0c00f1fd03233fd1909bed963f4cd138a22f6e91bb74ea1a867a8a7d8e5c5"
+          "sha256": "9610d27d128e8ee4ef913ac98521212ada062cad06fbb4e274b2adcfc89212ff"
         },
         "backend/provider_inventory.py": {
           "source": "backend/provider_inventory.py",
@@ -6873,7 +6873,7 @@
         },
         "ingestion/tests/test_season_inventory.py": {
           "source": "ingestion/tests/test_season_inventory.py",
-          "sha256": "2112becd3ae5a34a459fc50f9d0140133b83cee1f036a7e1524e75c9aa2b43a9"
+          "sha256": "38d04f8788290e77e5bc4d6fd4f10be0793474ffa8bdc043130f62d26ebfb6d0"
         },
         "ingestion/tests/test_season_inventory_postgres.py": {
           "source": "ingestion/tests/test_season_inventory_postgres.py",

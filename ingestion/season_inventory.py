@@ -7,7 +7,7 @@ from dataclasses import replace
 from datetime import date, datetime, timedelta, timezone
 from sqlalchemy import select, inspect
 
-from backend.fixture_integrity import RUNS, CURRENT_RUN, ACTIVE, FINISHED, utc
+from backend.fixture_integrity import RUNS, CURRENT_RUN, ACTIVE, utc
 
 VERSION = 1
 METADATA_DAYS = 7
@@ -48,8 +48,7 @@ def windows(start, end):
 def usable_future(item, now):
     try:
         return (type(item['fixture']['id']) is int and item['fixture']['id'] > 0
-                and utc(item['fixture']['date']) > now
-                and (item['fixture'].get('status') or {}).get('short') not in FINISHED)
+                and utc(item['fixture']['date']) > now)
     except (KeyError, TypeError, ValueError):
         return False
 

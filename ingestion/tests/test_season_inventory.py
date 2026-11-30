@@ -311,6 +311,15 @@ class SeasonInventoryTests(unittest.TestCase):
         self.assertEqual(summary['missing_fixture_count'],1)
         self.assertIn('990001',summary['scopes'][0]['ingestion_exceptions'])
 
+    def test_future_completed_provider_record_remains_a_persistent_exception(self):
+        value=event();value['fixture']['status']['short']='FT';value['goals']=dict(home=1,away=0)
+        first=self.run_stage(Provider([value]))
+        self.assertEqual(first['inserted'],0)
+        second=self.run_stage(Provider([]),previous=first['state'],day=DAY+timedelta(days=1))
+        scope=self.summary(second['state'])['scopes'][0]
+        self.assertEqual(scope['provider_future_fixture_count'],1)
+        self.assertEqual(scope['ingestion_exceptions']['990001'],'INVALID_COMPLETED_FIXTURE')
+
     def test_postponed_future_fixture_stored_and_explicitly_excluded(self):
         value=event();value['fixture']['status']['short']='PST'
         result=self.run_stage(Provider([value]))
