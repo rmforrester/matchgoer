@@ -6229,7 +6229,7 @@
         },
         "ingestion/global_discovery.py": {
           "source": "ingestion/global_discovery.py",
-          "sha256": "6798027bb711f5412e60f9e002d41aef2ea8405cba61a1071cb77ae8ec3bfda3"
+          "sha256": "b871d850b6638ca9b3421157fce1c30d5244b0f8c8fd85ac71aac118a25f3a9b"
         },
         "ingestion/matchday_highlights.py": {
           "source": "ingestion/matchday_highlights.py",
