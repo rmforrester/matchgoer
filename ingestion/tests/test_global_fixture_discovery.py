@@ -217,6 +217,27 @@ class GlobalDiscoveryTests(unittest.TestCase):
 
 
 class RotationTests(unittest.TestCase):
+    def test_imminent_discovery_precedes_rollover_and_receives_residual_priority(self):
+        client=Client([]);client.requests_made=730
+        data={'scopes':[scope_row(i) for i in range(100,110)]}
+        order=[]
+        def ordinary(*args,**kwargs):
+            order.append('ordinary');client.requests_made+=1
+            return dict(passed=True,inserted=0,held_count=0,coverage_complete=True)
+        def future(engine,provider,day,registry,**kwargs):
+            order.append('rollover')
+            self.assertEqual(provider.requests_made,740)
+            self.assertEqual(kwargs['ceiling'],748)
+            provider.requests_made=kwargs['ceiling']
+            return dict(passed=True,inserted=0,coverage_complete=False,pending_slices=1)
+        with patch('ingestion.global_discovery.run_fixture_discovery',side_effect=ordinary),\
+             patch('ingestion.season_inventory.run_season_inventory',side_effect=future):
+            result=run_global_discovery(None,client,DAY,registry=data,discovery_started_at=725)
+        self.assertEqual(order,['ordinary']*10+['rollover'])
+        self.assertEqual(result['deferred_scopes'],[])
+        self.assertEqual(client.requests_made,748)
+        self.assertFalse(result['coverage_complete'])
+
     def test_global_cannot_raise_shared_ceiling_above_750(self):
         client=Client([]);client.requests_made=748
         r=run_global_discovery(None,client,DAY,registry={'scopes':[scope_row(45)]},
@@ -295,7 +316,7 @@ class RotationTests(unittest.TestCase):
         with patch('ingestion.global_discovery.run_fixture_discovery',side_effect=stage):
             r=run_global_discovery(None,client,DAY,registry=registry,discovery_started_at=353)
         self.assertEqual(client.requests_made-353,100)
-        self.assertEqual(len(r['deferred_scopes']),26)  # metadata shares, never expands, the same 100-request budget
+        self.assertEqual(len(r['deferred_scopes']),25)  # ordinary discovery precedes metadata within the same allowance
         self.assertFalse(r['coverage_complete'])
     def test_quota_exhaustion_cannot_write_or_suppress_other_reports(self):
         client=Client([]);client.quota=None
