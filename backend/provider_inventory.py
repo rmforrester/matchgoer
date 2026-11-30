@@ -14,6 +14,7 @@ def summarize(state, snapshot):
     policies = {row['fixture_id']: row for row in snapshot['policies']}
     schedules = {row['fixture_id']: row for row in snapshot['schedule']}
     scopes, cases, groups = [], {}, {}
+    retired = []
 
     def add(fid, reason, observed=None, dependency=None, reviewed=False):
         row = serving.get(fid) or {}
@@ -71,6 +72,15 @@ def summarize(state, snapshot):
                 case = add(fid, observed['location_outcome'], observed)
                 if case: case['state'] = 'PUBLIC_REVIEW'
             continue
+        observed = observed_by_id.get(fid) or {}
+        schedule = schedules.get(fid) or {}
+        prior = schedule.get('provider_observation') or {}
+        provider_teams = observed.get('teams') or {}
+        terminal = observed.get('status') in {'CANC','ABD','AWD','WO'}
+        matching_provider_identity = all((provider_teams.get(side) or {}).get('id')==prior.get(side+'_team_id') for side in ('home','away'))
+        if terminal and matching_provider_identity and not (schedule.get('evidence') or {}).get('official_schedule'):
+            retired.append(dict(fixture_id=fid,reason='PROVIDER_CANCELLED_EVENT'))
+            continue
         policy = policies.get(fid) or {}
         reviewed = (policy.get('state') in {'DISPUTED','UNRESOLVED'}
                     and bool(policy.get('source_url') or policy.get('evidence_sha256')
@@ -104,7 +114,7 @@ def summarize(state, snapshot):
     metadata_exceptions = [dict(country=name, **error) for name,value in state.get('countries',{}).items() for error in value.get('exceptions',[])]
     metadata_exceptions += [dict(country=name, **result) for name,value in state.get('countries',{}).items() for result in value.get('results',[]) if result.get('state')=='SUPPORTED_LEAGUE_METADATA_MISSING']
     metadata_pending = [name for name in state.get('supported_countries',[]) if name not in state.get('countries',{}) or (now.date()-date.fromisoformat(state['countries'][name]['checked'])).days>=7]
-    return dict(status='CHECKED', scopes=scopes, metadata_exceptions=metadata_exceptions, metadata_pending_countries=metadata_pending, cases=list(cases.values()), dependencies=dependencies,
+    return dict(status='CHECKED', scopes=scopes, retired_provider_events=retired, metadata_exceptions=metadata_exceptions, metadata_pending_countries=metadata_pending, cases=list(cases.values()), dependencies=dependencies,
         actionable_fixture_count=len({item['fixture_id'] for item in cases.values() if not item['reviewed_hold']}),
         reviewed_hold_fixture_count=len({item['fixture_id'] for item in cases.values() if item['reviewed_hold']}),
         missing_fixture_count=sum(len(scope['missing_fixture_ids']) for scope in scopes),

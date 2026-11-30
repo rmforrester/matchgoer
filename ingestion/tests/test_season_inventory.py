@@ -378,5 +378,22 @@ class SeasonInventoryTests(unittest.TestCase):
         group=next(group for group in summary['dependencies'] if group['dependency']=='NEW_TEAM_IDENTITY:999999')
         self.assertEqual(group['affected_fixture_count'],14)
 
+    def test_later_provider_cancellation_quarantines_and_retires_unknown_team_work(self):
+        promoted=event(990002,'2027-04-05T13:00:00+00:00');promoted['teams']['home']=dict(id=999999,name='Synthetic promoted')
+        first=self.run_stage(Provider([event(),promoted]))
+        state=copy.deepcopy(first['state']);state['scopes']['113/2027']['pending']=[['2027-04-01','2027-05-01']]
+        cancelled=[event(),promoted]
+        for value in cancelled:value['fixture']['status']['short']='CANC'
+        result=self.run_stage(Provider(cancelled),previous=state)
+        self.assertTrue(result['passed'],result)
+        summary=self.summary(result['state'])
+        self.assertEqual(summary['scopes'][0]['public'],0)
+        self.assertFalse(any(case['fixture_id']in (990001,990002)for case in summary['cases']))
+        self.assertIn(990002,[item['fixture_id']for item in summary['retired_provider_events']])
+        with self.engine.connect() as connection:
+            self.assertTrue(connection.execute(select(SCHEDULE.c.schedule_hold).where(SCHEDULE.c.fixture_id==990001)).scalar())
+            self.assertEqual(connection.execute(text('SELECT status FROM fixtures WHERE fixture_id=990001')).scalar(),'NS')
+            self.assertEqual(connection.execute(text('SELECT venue_id FROM fixtures WHERE fixture_id=990001')).scalar(),99001)
+
 
 if __name__=='__main__': unittest.main()

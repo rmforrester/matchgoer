@@ -780,6 +780,8 @@ def plan_fixture_discovery(connection, payloads, start, end, *, max_candidates=5
     existing = {r["fixture_id"]: dict(r) for r in connection.execute(select(tables["fixtures"])).mappings()}
     from backend.fixture_integrity import venue_decisions, verified_venue
     fixture_verifications = venue_decisions(connection)
+    from backend.fixture_integrity import SCHEDULE, available
+    schedule_states = {}
 
     venues = {r["venue_id"]: dict(r) for r in connection.execute(select(tables["venues"])).mappings()}
     refs = list(connection.execute(select(tables["venue_provider_refs"])).mappings())
@@ -814,6 +816,8 @@ def plan_fixture_discovery(connection, payloads, start, end, *, max_candidates=5
     if report["overflow"]:
         report["errors"].append("CANDIDATE_OVERFLOW_NO_DISCOVERY_WRITE")
         return report
+    if global_rules and any(getattr(scope,'retain_unresolved_teams',False) for scope in scopes.values()) and available(connection):
+        schedule_states = {r['fixture_id']:dict(r) for r in connection.execute(select(SCHEDULE).where(SCHEDULE.c.fixture_id.in_(grouped))).mappings()}
     natural = {(utc(r["fixture_date"]), r["home_team_id"], r["away_team_id"]): fid
                for fid, r in existing.items()}
     for fid, observations in sorted(grouped.items()):
@@ -995,10 +999,14 @@ def plan_fixture_discovery(connection, payloads, start, end, *, max_candidates=5
                         for city in review.get('localities',())}
                     if observed_city and stored_city and observed_city != stored_city and observed_city not in allowed and vid != bound.get('venue_id'):
                         reason = 'VENUE_LOCALITY_CONFLICT'
-                if reason:
-                    report.setdefault('existing_venue_reviews', []).append(dict(fixture_id=fid,
-                        reason=reason, venue_mapping='DISPUTED', raw_provider_venue=event,
-                        classification='NO_CHANGE'))
+                effective = schedule_states.get(fid) or {}
+                schedule_changed = (status != effective.get('effective_status',existing[fid]['status'])
+                    or kickoff != utc(effective.get('effective_kickoff',existing[fid]['fixture_date'])))
+                if reason or schedule_changed:
+                    diagnostic = dict(fixture_id=fid, reason=reason or 'PROVIDER_SCHEDULE_CHANGE',
+                        raw_provider_venue=event, classification='NO_CHANGE')
+                    if reason: diagnostic['venue_mapping']='DISPUTED'
+                    report.setdefault('existing_venue_reviews', []).append(diagnostic)
                 continue  # Never rewrite existing bindings, identities or HOME facts here.
             key = (kickoff, home, away) if home is not None and away is not None else (kickoff, "provider:"+str(teams["home"]["id"]), "provider:"+str(teams["away"]["id"]))
             if key in natural:
@@ -1137,6 +1145,17 @@ def apply_fixture_discovery_plan(engine, payloads, start, end, *, expected_rows,
         # Their exact provider identity and explicit hold commit with the event.
         from backend.fixture_integrity import SCHEDULE, identity, observation
         raw_by_id = {p['fixture']['id']: p for items in payloads.values() for p in items}
+        for diagnostic in locked.get('existing_venue_reviews', []):
+            fid = diagnostic['fixture_id']
+            incoming = observation(raw_by_id[fid])
+            if incoming['status'] not in {'CANC','ABD','AWD','WO'}:
+                continue
+            current = connection.execute(select(SCHEDULE).where(SCHEDULE.c.fixture_id==fid)).mappings().first()
+            if current and current['provider_observation']==incoming and not (current['evidence']or{}).get('official_schedule'):
+                evidence = dict(current['evidence'] or {})
+                evidence['ingestion_provider_status'] = incoming['status']
+                connection.execute(SCHEDULE.update().where(SCHEDULE.c.fixture_id==fid).values(
+                    schedule_hold=True, state='SUSPECTED_CONFLICT', evidence=evidence))
         for row in locked['rows']:
             dependencies = locked.get('identity_dependencies', {}).get(row['fixture_id'])
             if dependencies:
@@ -1145,7 +1164,8 @@ def apply_fixture_discovery_plan(engine, payloads, start, end, *, expected_rows,
                     evidence = dict(current['evidence'] or {})
                     evidence['ingestion_dependencies'] = dependencies
                     connection.execute(SCHEDULE.update().where(SCHEDULE.c.fixture_id==row['fixture_id']).values(
-                        schedule_hold=True, state='SUSPECTED_CONFLICT', evidence=evidence))
+                        schedule_hold=True, state='SUSPECTED_CONFLICT', evidence=evidence,
+                        provider_observation=observation(raw_by_id[row['fixture_id']]), observed_at=datetime.now(timezone.utc)))
                 else:
                     connection.execute(SCHEDULE.insert().values(fixture_id=row['fixture_id'],
                         identity=identity(row), state='SUSPECTED_CONFLICT',

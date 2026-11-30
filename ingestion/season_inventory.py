@@ -49,7 +49,7 @@ def usable_future(item, now):
     try:
         return (type(item['fixture']['id']) is int and item['fixture']['id'] > 0
                 and utc(item['fixture']['date']) > now
-                and (item['fixture'].get('status') or {}).get('short') not in FINISHED | {'CANC','ABD','AWD','WO'})
+                and (item['fixture'].get('status') or {}).get('short') not in FINISHED)
     except (KeyError, TypeError, ValueError):
         return False
 

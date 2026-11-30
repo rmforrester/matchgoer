@@ -6245,7 +6245,7 @@
         },
         "ingestion/pipeline.py": {
           "source": "ingestion/pipeline.py",
-          "sha256": "4eb20ccba847fec4bc8a26dbdc757f8ec8ccaf2779ad483924e9ffc550632956"
+          "sha256": "ee0231b9f2188e5c40b1684a386a135f36a492c40aad778bbae84e9ef00ebe80"
         },
         "ingestion/prepare_sweden_coordinate_review.py": {
           "source": "ingestion/prepare_sweden_coordinate_review.py",
@@ -6865,15 +6865,15 @@
         },
         "ingestion/season_inventory.py": {
           "source": "ingestion/season_inventory.py",
-          "sha256": "26be10f0bfa48baf445753570fc8833de86372387b665362744de29fb88a5dad"
+          "sha256": "cca0c00f1fd03233fd1909bed963f4cd138a22f6e91bb74ea1a867a8a7d8e5c5"
         },
         "backend/provider_inventory.py": {
           "source": "backend/provider_inventory.py",
-          "sha256": "0a85bb7a4820aa82a45b654e3584e4c89c7ee14f2085eeeefafd9e0b013c8409"
+          "sha256": "0af47006bef173e70111982e2a81511bdb7c671401da76feace709e7366ce9eb"
         },
         "ingestion/tests/test_season_inventory.py": {
           "source": "ingestion/tests/test_season_inventory.py",
-          "sha256": "008a2ddcda20be25924b16bbe51f9d899fdab8e367b2578c74f5f73e3d593058"
+          "sha256": "2112becd3ae5a34a459fc50f9d0140133b83cee1f036a7e1524e75c9aa2b43a9"
         },
         "ingestion/tests/test_season_inventory_postgres.py": {
           "source": "ingestion/tests/test_season_inventory_postgres.py",
@@ -7873,7 +7873,7 @@
         },
         "backend/provider_inventory.py": {
           "source": "backend/provider_inventory.py",
-          "sha256": "0a85bb7a4820aa82a45b654e3584e4c89c7ee14f2085eeeefafd9e0b013c8409"
+          "sha256": "0af47006bef173e70111982e2a81511bdb7c671401da76feace709e7366ce9eb"
         }
       },
       "classification": "PREPARED_NOT_DEPLOYED_SOURCE_CONTINUITY_WARNING",
