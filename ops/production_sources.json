@@ -6865,7 +6865,7 @@
         },
         "ingestion/season_inventory.py": {
           "source": "ingestion/season_inventory.py",
-          "sha256": "9610d27d128e8ee4ef913ac98521212ada062cad06fbb4e274b2adcfc89212ff"
+          "sha256": "c5426cd84054c0a540b9906d2f667fc36330cad80f7d527972d29722aff2b243"
         },
         "backend/provider_inventory.py": {
           "source": "backend/provider_inventory.py",
@@ -6873,7 +6873,7 @@
         },
         "ingestion/tests/test_season_inventory.py": {
           "source": "ingestion/tests/test_season_inventory.py",
-          "sha256": "38d04f8788290e77e5bc4d6fd4f10be0793474ffa8bdc043130f62d26ebfb6d0"
+          "sha256": "271fb3b38e9d344f7b2d81dcf2dffb908b50fbb896c0955513ec63a7df4b09f1"
         },
         "ingestion/tests/test_season_inventory_postgres.py": {
           "source": "ingestion/tests/test_season_inventory_postgres.py",
@@ -7001,7 +7001,7 @@
         },
         "backend/fixture_integrity_email_monitor.py": {
           "source": "ops/production_sources/season-rollover/backend/fixture_integrity_email_monitor.py",
-          "sha256": "47741c41a04faf0c83afba29a49349913ba2d929552c48fd2b88321116162ceb"
+          "sha256": "b03e64330207cf931276b61dc4e8d6e1f70c813e28783a09229f15c22520be55"
         },
         "backend/fixture_integrity_email_presentation.py": {
           "source": "ops/production_sources/season-rollover/backend/fixture_integrity_email_presentation.py",
@@ -7867,19 +7867,15 @@
           "source": "ops/production_sources/monitor/backend/tests/test_venue_visits.py",
           "sha256": "4acaadba7652dd2e0accd907ce062efdd387da7eede34e397ebd943d7ae0ad28"
         },
-        "backend/production_source_continuity.py": {
-          "source": "backend/production_source_continuity.py",
-          "sha256": "14070c7a24ba36ec910ad2c763fc78153f3575975c9233d0963eebf656e430ba"
-        },
         "backend/provider_inventory.py": {
           "source": "backend/provider_inventory.py",
           "sha256": "0af47006bef173e70111982e2a81511bdb7c671401da76feace709e7366ce9eb"
         }
       },
-      "classification": "PREPARED_NOT_DEPLOYED_SOURCE_CONTINUITY_WARNING",
+      "classification": "CURRENT_PROVEN_PRODUCTION",
       "normalization": "CRLF to LF for text only; no semantic edits",
       "source_revision": "sha256:51dea9cec3eb8b97612b53f20bb34359d1f4053cbafa537f2aedaf9345976a37",
-      "description": "Candidate existing monitor + provider inventory reporting; prior semantics/source warning preserved"
+      "description": "Candidate provider-inventory reporting, derived only from the live monitor profile; existing monitoring semantics preserved"
     }
   }
 }

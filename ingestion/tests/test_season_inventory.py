@@ -320,6 +320,18 @@ class SeasonInventoryTests(unittest.TestCase):
         self.assertEqual(scope['provider_future_fixture_count'],1)
         self.assertEqual(scope['ingestion_exceptions']['990001'],'INVALID_COMPLETED_FIXTURE')
 
+    def test_actual_run_clock_excludes_already_elapsed_fixture_today(self):
+        class Clock(datetime):
+            @classmethod
+            def now(cls,tz=None): return datetime(2026,11,30,4,20,tzinfo=timezone.utc)
+        client=Provider([event(990001,'2026-11-30T01:00:00+00:00'),event(990002,'2026-11-30T07:00:00+00:00')],
+            [dict(year=2027,start='2026-11-30',end='2026-12-30',current=False)])
+        with patch('ingestion.season_inventory.datetime',Clock):result=self.run_stage(client)
+        self.assertEqual(result['inserted'],1)
+        self.assertIn(dict(fixture_id=990001,reason='PROVIDER_STATUS_OR_KICKOFF_EXCLUDED'),result['accounting_exceptions'])
+        with self.engine.connect() as connection:
+            self.assertEqual(connection.execute(text('SELECT fixture_id FROM fixtures WHERE league_id=113')).scalars().all(),[990002])
+
     def test_postponed_future_fixture_stored_and_explicitly_excluded(self):
         value=event();value['fixture']['status']['short']='PST'
         result=self.run_stage(Provider([value]))

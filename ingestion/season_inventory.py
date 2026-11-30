@@ -64,7 +64,8 @@ def run_season_inventory(engine, client, day, registry, *, write=False, ceiling=
     from ingestion.pipeline import plan_fixture_discovery, apply_fixture_discovery_plan
     proofs = event_proofs(registry)
     state = deepcopy(previous) if previous is not None else load_state(engine)
-    now = datetime.combine(day, datetime.min.time(), tzinfo=timezone.utc)
+    clock = datetime.now(timezone.utc)
+    now = clock if day == clock.date() else datetime.combine(day, datetime.min.time(), tzinfo=timezone.utc)
     for entry in state['scopes'].values():
         entry['pending'] = [window for window in entry['pending'] if window[1] >= day.isoformat()]
         for fid, observed in list(entry['observations'].items()):

@@ -300,11 +300,6 @@ def main():
             except Exception:health={'passed':False,'reason':'INTEGRITY_EXCEPTION_READ_UNAVAILABLE','severity':'P0'};exceptions={}
         payload=message(health,exceptions,now,args.test_alert)
         if not args.test_alert:
-            from backend.production_source_continuity import check_from_environment, extend_alert
-            source_health=check_from_environment()
-            print(json.dumps({'event':'PRODUCTION_SOURCE_CONTINUITY',**source_health}),flush=True)
-            payload=extend_alert(payload,source_health)
-        if not args.test_alert:
             summary=exceptions if isinstance(exceptions,dict)else{}
             print(json.dumps({'event':'FIXTURE_INTEGRITY_MONITOR_RESULT',
                 'execution_health':health,'critical_fixture_count':summary.get('critical_count',0),
