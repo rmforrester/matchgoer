@@ -93,3 +93,5 @@ PY
 ditto -c -k --sequesterRsrc --keepParent evidence/Matchgoer-unsigned.xcarchive evidence/Matchgoer-unsigned.xcarchive.zip
 shasum -a 256 evidence/Matchgoer-unsigned.xcarchive.zip | tee evidence/archive-sha256.txt
 printf 'PASS: unsigned Release device archive; signing, installation, native authentication and TestFlight remain unverified\n' | tee evidence/outcome.txt
+
+# Build 21: existing unsigned archive validation only; no signing or upload.
