@@ -2,7 +2,7 @@
 # Unsigned physical-device archive only. No signing, installation or upload.
 set -euo pipefail
 archive="${1:-native-input.zip}"
-expected="1d63d9cbc0eae7ddbd5c2d08e675d3cebfc15f6a6ca5644fa766b3204caff0d2"
+expected="ea65f7725c8370e59e55b9960a778fc846af1778b57b8bbe1718294cc2163e3d"
 [[ "$(uname -s)" == Darwin ]] || { echo 'BLOCKED: macOS/Xcode required'; exit 2; }
 [[ "${DEVELOPER_DIR:-}" == /Applications/Xcode_26.3.app/Contents/Developer ]] || { echo 'STOP: explicit Xcode 26.3 selection required'; exit 2; }
 [[ -x "$DEVELOPER_DIR/usr/bin/xcodebuild" ]] || { echo 'BLOCKED: Xcode 26.3 unavailable'; exit 2; }
@@ -25,7 +25,7 @@ xcodebuild -project "$project" -scheme App -configuration Release \
   -archivePath "$PWD/evidence/Matchgoer-unsigned.xcarchive" \
   -derivedDataPath "$PWD/DerivedData-device" -clonedSourcePackagesDirPath "$PWD/SourcePackages" \
   -resultBundlePath "$PWD/evidence/DeviceArchive.xcresult" \
-  PRODUCT_BUNDLE_IDENTIFIER=com.matchgoer.app MARKETING_VERSION=0.1.2 CURRENT_PROJECT_VERSION=20 \
+  PRODUCT_BUNDLE_IDENTIFIER=com.matchgoer.app MARKETING_VERSION=0.1.2 CURRENT_PROJECT_VERSION=21 \
   CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive 2>&1 | tee evidence/device-archive.log
 app="$PWD/evidence/Matchgoer-unsigned.xcarchive/Products/Applications/App.app"
 [[ -d "$app" && -f "$app/Info.plist" ]] || { echo 'FAIL: archived application missing'; exit 4; }
@@ -39,7 +39,7 @@ python3 - "$app" <<'PY'
 import pathlib,plistlib,sys,json
 app=pathlib.Path(sys.argv[1]);info=plistlib.loads((app/'Info.plist').read_bytes())
 assert info['CFBundleIdentifier']=='com.matchgoer.app'
-assert info['CFBundleVersion']=='20' and info['CFBundleShortVersionString']=='0.1.2'
+assert info['CFBundleVersion']=='21' and info['CFBundleShortVersionString']=='0.1.2'
 assert info['UIDeviceFamily']==[1]
 assert info.get('NSCameraUsageDescription') and info.get('NSLocationWhenInUseUsageDescription')
 assert (app/'PrivacyInfo.xcprivacy').is_file()

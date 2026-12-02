@@ -1,12 +1,10 @@
 {
   "version": "0.1.2",
-  "build": "20",
+  "build": "21",
   "bundle_id": "com.matchgoer.app",
-  "zip_sha256": "1d63d9cbc0eae7ddbd5c2d08e675d3cebfc15f6a6ca5644fa766b3204caff0d2",
+  "zip_sha256": "ea65f7725c8370e59e55b9960a778fc846af1778b57b8bbe1718294cc2163e3d",
   "changed_entries": [
     "ios/App/App/Info.plist",
-    "ios/App/App/public/app.css",
-    "ios/App/App/public/bundle.css",
     "ios/App/App/public/bundle.js"
   ],
   "files": {
@@ -26,7 +24,7 @@
     "ios/App/App/Base.lproj/LaunchScreen.storyboard": "87a42e842164d75f39cca56a2cf743652f4d8e858f2eba12ae21a8ddcd9a21c6",
     "ios/App/App/Base.lproj/Main.storyboard": "7c96fe8e4700a170547019513443951aa47c87dfd1eeea139f6c63262fdc0b00",
     "ios/App/App/GoogleService-Info.plist": "d1a71a73ee41c79184b7c1a1ae01579f510813f0917ccce825ea7bb6f4013613",
-    "ios/App/App/Info.plist": "0fe652abc3a599fe3c1356c966172f03dd094a6edb768972e03c08beb5ee90ed",
+    "ios/App/App/Info.plist": "32d742b369cfdeac3f2a2de80412967e3289c23c67dd5faad43fc84ddac920b5",
     "ios/App/App/MatchgoerAnalytics.swift": "5221fa318704bf491e737463b9192ea2878ca7bafddc7d187b377eff49831708",
     "ios/App/App/MatchgoerAuth.swift": "f6a2d0262cf52b90085cdc1ffd274f663d14c067e85ba1fb3d50a503a803336a",
     "ios/App/App/MatchgoerLocation.swift": "0a1c9bde281a9ed8b8e0bc71b8d9f0a563e8d2208148dda5a8fadd53923759b8",
@@ -44,7 +42,7 @@
     "ios/App/App/public/brand/matchgoer-wordmark-primary.png": "e960566eae8ec941932211fb3aa140805c054e63e7cbc87f1dca653b40f44167",
     "ios/App/App/public/brand/matchgoer-wordmark-primary.svg": "7297449a5aacfc0068acdd2216a30f677a17f7771191074bdf599017bfb83f43",
     "ios/App/App/public/bundle.css": "e182775163021538d653b1e343428888c6702ddd74b11a916dc16e2f4d283c2e",
-    "ios/App/App/public/bundle.js": "05449baae96bc03e7e9b8a8e67b386c07aa8f63c530358678810486fbcef2f45",
+    "ios/App/App/public/bundle.js": "2469fc383992a8f520c7553ca03a2dee858689079865186f442c7c353e3a6a34",
     "ios/App/App/public/cordova.js": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ios/App/App/public/cordova_plugins.js": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ios/App/App/public/file.svg": "2b67812c325c199a02536cdbeea0c593a72f707d323b72ee3e08dbab06753bd4",
