@@ -7,3 +7,6 @@ ops/postgres_backup/recovery_acceptance_evidence/*.json -text
 
 # Preserve the exact founder-approved checker package bytes.
 **/identity_monitor.py -text
+
+# Preserve the exact already-shipped native project/resource source bytes.
+mobile-spike/ios/** -text

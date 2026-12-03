@@ -1,0 +1,14 @@
+{
+  "appId": "com.matchgoer.app",
+  "appName": "Matchgoer",
+  "webDir": "dist",
+  "packageClassList": [],
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    },
+    "CapacitorCookies": {
+      "enabled": false
+    }
+  }
+}

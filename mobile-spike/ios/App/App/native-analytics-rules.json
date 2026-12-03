@@ -1,0 +1,140 @@
+{
+  "location_search": {
+    "account_state": [
+      "guest",
+      "registered"
+    ],
+    "search_method": [
+      "location",
+      "map"
+    ],
+    "result_count_bucket": [
+      "0",
+      "1-10",
+      "11-50",
+      "51+"
+    ]
+  },
+  "fixture_view": {
+    "surface": [
+      "fixture"
+    ],
+    "account_state": [
+      "guest",
+      "registered"
+    ]
+  },
+  "decide_engagement": {
+    "section": [
+      "decide"
+    ],
+    "action": [
+      "exposure"
+    ]
+  },
+  "know_engagement": {
+    "section": [
+      "know"
+    ],
+    "action": [
+      "exposure"
+    ]
+  },
+  "ticket_selector_opened": {
+    "surface": [
+      "fixture"
+    ]
+  },
+  "ticket_click": {
+    "surface": [
+      "fixture"
+    ],
+    "source": [
+      "official",
+      "ticombo"
+    ],
+    "ticket_type": [
+      "online",
+      "information",
+      "unspecified"
+    ]
+  },
+  "signup_nudge_shown": {},
+  "signup_nudge_action": {
+    "action": [
+      "create_account",
+      "dismiss"
+    ]
+  },
+  "account_gate_shown": {
+    "gate_type": [
+      "interested",
+      "going",
+      "ground",
+      "review",
+      "mate",
+      "board"
+    ]
+  },
+  "account_gate_action": {
+    "gate_type": [
+      "interested",
+      "going",
+      "ground",
+      "review",
+      "mate",
+      "board"
+    ],
+    "action": [
+      "create_account",
+      "sign_in",
+      "dismiss"
+    ]
+  },
+  "signup_started": {
+    "source": [
+      "gate",
+      "nudge",
+      "account"
+    ]
+  },
+  "fixture_saved": {
+    "surface": [
+      "discover",
+      "fixture"
+    ]
+  },
+  "going_selected": {
+    "surface": [
+      "matchdays"
+    ]
+  },
+  "going_removed": {
+    "surface": [
+      "matchdays"
+    ]
+  },
+  "sign_up": {
+    "surface": [
+      "account"
+    ]
+  },
+  "my_grounds_engagement": {
+    "surface": [
+      "my_grounds"
+    ]
+  },
+  "page_view": {
+    "page_location": [
+      "capacitor://localhost/",
+      "capacitor://localhost/fixture",
+      "capacitor://localhost/venue",
+      "capacitor://localhost/my-football",
+      "capacitor://localhost/my-stadiums",
+      "capacitor://localhost/privacy"
+    ],
+    "page_title": [
+      "Matchgoer"
+    ]
+  }
+}
