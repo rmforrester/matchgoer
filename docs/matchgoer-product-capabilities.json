@@ -1198,11 +1198,13 @@
       ],
       "build23_approved_delta": {
         "decision": "Founder Build 23 internal delivery authorization, 2026-12-03",
-        "status": "APPROVED / PHYSICAL ACCEPTANCE PENDING",
+        "status": "FOUNDER PHYSICAL ACCEPTANCE PASSED FOR TESTED FUNCTIONALITY",
         "implementation_candidate": "015b1d0c5b941c746fa6df07cd3e6385f87f671f",
         "validation": "47 unit, 8 preservation, 18 PostgreSQL/API, 66 browser; retained local report guest-matchdays-build23-20261203",
-        "removal_authorized": false
-      }
+        "removal_authorized": false,
+        "acceptance_reference": "Founder Build 24 final visual correction request, 2026-12-03: all tested Build 23 functionality passed."
+      },
+      "build24_presentation_correction": "Shared authenticated intention/remove button presentation; no persistence/auth/transfer change. Visual acceptance pending."
     },
     {
       "id": "attendance.confirm",
@@ -2629,11 +2631,13 @@
       ],
       "build23_approved_delta": {
         "decision": "Founder Build 23 internal delivery authorization, 2026-12-03",
-        "status": "APPROVED / PHYSICAL ACCEPTANCE PENDING",
+        "status": "FOUNDER PHYSICAL ACCEPTANCE PASSED FOR TESTED FUNCTIONALITY",
         "implementation_candidate": "015b1d0c5b941c746fa6df07cd3e6385f87f671f",
         "validation": "47 unit, 8 preservation, 18 PostgreSQL/API, 66 browser; retained local report guest-matchdays-build23-20261203",
-        "removal_authorized": false
-      }
+        "removal_authorized": false,
+        "acceptance_reference": "Founder Build 24 final visual correction request, 2026-12-03: all tested Build 23 functionality passed."
+      },
+      "build24_presentation_correction": "Shared authenticated intention/remove button presentation; no persistence/auth/transfer change. Visual acceptance pending."
     },
     {
       "id": "guest.keep",
@@ -2684,10 +2688,11 @@
       ],
       "build23_approved_delta": {
         "decision": "Founder Build 23 internal delivery authorization, 2026-12-03",
-        "status": "APPROVED / PHYSICAL ACCEPTANCE PENDING",
+        "status": "FOUNDER PHYSICAL ACCEPTANCE PASSED FOR TESTED FUNCTIONALITY",
         "implementation_candidate": "015b1d0c5b941c746fa6df07cd3e6385f87f671f",
         "validation": "47 unit, 8 preservation, 18 PostgreSQL/API, 66 browser; retained local report guest-matchdays-build23-20261203",
-        "removal_authorized": false
+        "removal_authorized": false,
+        "acceptance_reference": "Founder Build 24 final visual correction request, 2026-12-03: all tested Build 23 functionality passed."
       }
     },
     {
@@ -2739,10 +2744,11 @@
       ],
       "build23_approved_delta": {
         "decision": "Founder Build 23 internal delivery authorization, 2026-12-03",
-        "status": "APPROVED / PHYSICAL ACCEPTANCE PENDING",
+        "status": "FOUNDER PHYSICAL ACCEPTANCE PASSED FOR TESTED FUNCTIONALITY",
         "implementation_candidate": "015b1d0c5b941c746fa6df07cd3e6385f87f671f",
         "validation": "47 unit, 8 preservation, 18 PostgreSQL/API, 66 browser; retained local report guest-matchdays-build23-20261203",
-        "removal_authorized": false
+        "removal_authorized": false,
+        "acceptance_reference": "Founder Build 24 final visual correction request, 2026-12-03: all tested Build 23 functionality passed."
       }
     },
     {

@@ -11,6 +11,7 @@ import api from "../../lib/api";
 import { eligibleAttendanceFixture } from "../../lib/attendance-eligibility";
 import GuestMatchdays from "./GuestMatchdays";
 import MatchdayCard from "./MatchdayCard";
+import {MatchdayIntentionButton,MatchdayRemoveButton} from "./MatchdayPlanButtons";
 import { useAuth } from "./AuthProvider";
 import TerracePhotoSubmission from "./TerracePhotoSubmission";
 import { recordedPhotoAttendance, type PhotoAttendance } from "../../lib/terraces";
@@ -199,7 +200,7 @@ function InterestedTabContent() {
     } catch (requestError) { if (active.current) setRemovalError(apiErrorMessage(requestError, "Nothing was removed. Please try again.")); }
     finally { historyWrite.current = false; setRemoving(false); }
   };
-  const removePlanButton = (fixture: InterestedFixture) => <button type="button" disabled={updatingFixtureIds.includes(fixture.fixture_id)} onClick={() => { setRemovalError(""); setRemoval({ fixtureId: fixture.fixture_id, visitId: null, venueId: fixture.venue_id, name: `${fixture.home_team} vs ${fixture.away_team}` }); }} className="tt-action tt-action-secondary mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 px-3 text-xs"><HistoryActionIcon action="matchday"/>Remove Matchday</button>;
+  const removePlanButton = (fixture: InterestedFixture) => <MatchdayRemoveButton disabled={updatingFixtureIds.includes(fixture.fixture_id)} onClick={() => { setRemovalError(""); setRemoval({ fixtureId: fixture.fixture_id, visitId: null, venueId: fixture.venue_id, name: `${fixture.home_team} vs ${fixture.away_team}` }); }} />;
   const removeRecordedButton = (visit: PhotoAttendance) => <button type="button" onClick={() => { setRemovalError(""); setRemoval({ fixtureId: visit.fixture_id, visitId: visit.visit_id, venueId: visit.venue_id, name: visit.home_team && visit.away_team ? `${visit.home_team} vs ${visit.away_team}` : visit.venue_name }); }} className="tt-action tt-action-secondary mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 px-3 text-xs"><HistoryActionIcon action="matchday"/>Remove Matchday</button>;
 
   const unlinkedAttendances = photoAttendances.filter(visit => !attendedFixtures.some(fixture => fixture.fixture_id === visit.fixture_id));
@@ -217,11 +218,9 @@ function InterestedTabContent() {
     const feedback = planFeedback[fixture.fixture_id];
     return <div><div className={`grid gap-2 ${typeof fixture.going === "boolean" ? "grid-cols-2" : "grid-cols-1"}`}>
         {linkFooter(fixture.fixture_id)}
-        {typeof fixture.going === "boolean" && <button id={`going-button-${fixture.fixture_id}`} type="button" aria-pressed={fixture.going} aria-busy={pending} aria-describedby={feedback ? `going-feedback-${fixture.fixture_id}` : undefined} disabled={pending} onClick={() => void toggleGoing(fixture)} className={`tt-going-intention min-w-0 cursor-pointer whitespace-nowrap px-2 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-interactive)] disabled:cursor-wait disabled:opacity-60 ${fixture.going
-          ? "inline-flex min-h-11 items-center justify-center border-2 border-[color-mix(in_srgb,var(--tt-gold)_70%,var(--tt-ink))] bg-[color-mix(in_srgb,var(--tt-gold)_20%,var(--tt-paper))] text-xs font-extrabold uppercase text-[var(--tt-ink)]"
-          : "tt-action tt-action-secondary"}`}>
+        {typeof fixture.going === "boolean" && <MatchdayIntentionButton selected={fixture.going} id={`going-button-${fixture.fixture_id}`} aria-busy={pending} aria-describedby={feedback ? `going-feedback-${fixture.fixture_id}` : undefined} disabled={pending} onClick={() => void toggleGoing(fixture)}>
           {pending ? "Saving..." : fixture.going ? <><span aria-hidden="true" className="mr-1">✓</span> Going</> : "I'm Going"}
-        </button>}
+        </MatchdayIntentionButton>}
     </div>{removePlanButton(fixture)}{feedback && <p id={`going-feedback-${fixture.fixture_id}`} role={feedback.error ? "alert" : "status"} className={`mt-2 text-sm font-semibold ${feedback.error ? "text-red-800" : "text-[var(--brand-interactive)]"}`}>{feedback.message}</p>}{feedback?.error && confirmedGoing.current.has(fixture.fixture_id) && <button type="button" onClick={() => void loadMatchdays()} className="min-h-11 text-sm font-bold underline">Refresh saved plan</button>}</div>;
   };
 

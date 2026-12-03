@@ -239,3 +239,8 @@ Founder confirms Account/Profile and auth choices are presented, and the Interes
 ## Founder-approved Build 23 guest Matchdays extension
 
 Guests can view and manage their device-only Going/Interested fixtures in Matchdays before the account section. The contextual popup presents the existing providers directly. Explicit authentication imports eligible multiple-device intentions with an owner-pinned, create-only guard; existing registered choices win and conflicting or failed device intent remains recoverable. No attendance, contribution or cross-device account boundary is relaxed. The 84-capability inventory and every removal prohibition remain intact. Local validation is retained in reports/guest-matchdays-build23-20261203; physical Build 23 acceptance remains pending. Founder delivery authorization: 2026-12-03.
+
+
+## Build 23 founder acceptance / Build 24 presentation correction
+
+Founder confirms all tested Build 23 functionality passed physical acceptance. Build 24 only aligns guest Matchdays intention/remove controls with the existing authenticated button presentation; persistence, transfer, conflict, auth and registered Matchdays behavior remain unchanged. The 84-capability contract is preserved. Build 24 visual acceptance is pending.
