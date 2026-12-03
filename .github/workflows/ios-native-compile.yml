@@ -35,7 +35,7 @@ jobs:
           if-no-files-found: warn
   internal-testflight:
     if: ${{ github.ref == 'refs/heads/validation/ios-native-compilation-20261028' && contains(github.event.head_commit.message, '[internal-testflight]') }}
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 30
     environment: ios-internal-testflight
     defaults:
