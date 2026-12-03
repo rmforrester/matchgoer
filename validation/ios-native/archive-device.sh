@@ -2,7 +2,7 @@
 # Unsigned physical-device archive only. No signing, installation or upload.
 set -euo pipefail
 archive="${1:-native-input.zip}"
-expected="9bce010a508d98f6f53eef8b515b367a94af27f787f2f687628dadbeb8912a35"
+expected="71191c61cd7f36ed7f77688efda2d52c515ec35b2933327c9d6c740b1c5ee902"
 [[ "$(uname -s)" == Darwin ]] || { echo 'BLOCKED: macOS/Xcode required'; exit 2; }
 [[ "${DEVELOPER_DIR:-}" == /Applications/Xcode_26.3.app/Contents/Developer ]] || { echo 'STOP: explicit Xcode 26.3 selection required'; exit 2; }
 [[ -x "$DEVELOPER_DIR/usr/bin/xcodebuild" ]] || { echo 'BLOCKED: Xcode 26.3 unavailable'; exit 2; }
@@ -25,7 +25,7 @@ xcodebuild -project "$project" -scheme App -configuration Release \
   -archivePath "$PWD/evidence/Matchgoer-unsigned.xcarchive" \
   -derivedDataPath "$PWD/DerivedData-device" -clonedSourcePackagesDirPath "$PWD/SourcePackages" \
   -resultBundlePath "$PWD/evidence/DeviceArchive.xcresult" \
-  PRODUCT_BUNDLE_IDENTIFIER=com.matchgoer.app MARKETING_VERSION=0.1.2 CURRENT_PROJECT_VERSION=22 \
+  PRODUCT_BUNDLE_IDENTIFIER=com.matchgoer.app MARKETING_VERSION=0.1.2 CURRENT_PROJECT_VERSION=23 \
   CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive 2>&1 | tee evidence/device-archive.log
 app="$PWD/evidence/Matchgoer-unsigned.xcarchive/Products/Applications/App.app"
 [[ -d "$app" && -f "$app/Info.plist" ]] || { echo 'FAIL: archived application missing'; exit 4; }
@@ -39,7 +39,7 @@ python3 - "$app" <<'PY'
 import pathlib,plistlib,sys,json
 app=pathlib.Path(sys.argv[1]);info=plistlib.loads((app/'Info.plist').read_bytes())
 assert info['CFBundleIdentifier']=='com.matchgoer.app'
-assert info['CFBundleVersion']=='22' and info['CFBundleShortVersionString']=='0.1.2'
+assert info['CFBundleVersion']=='23' and info['CFBundleShortVersionString']=='0.1.2'
 assert info['UIDeviceFamily']==[1]
 assert info.get('NSCameraUsageDescription') and info.get('NSLocationWhenInUseUsageDescription')
 assert (app/'PrivacyInfo.xcprivacy').is_file()
@@ -94,4 +94,4 @@ ditto -c -k --sequesterRsrc --keepParent evidence/Matchgoer-unsigned.xcarchive e
 shasum -a 256 evidence/Matchgoer-unsigned.xcarchive.zip | tee evidence/archive-sha256.txt
 printf 'PASS: unsigned Release device archive; signing, installation, native authentication and TestFlight remain unverified\n' | tee evidence/outcome.txt
 
-# Build 22: existing unsigned archive validation only; no signing or upload.
+# Build 23: existing unsigned archive validation only; no signing or upload.
