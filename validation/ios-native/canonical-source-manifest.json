@@ -1,5 +1,5 @@
 {
-  "canonical_commit": "58d044bdbc0775e58f7439f492b35c8ed5e057d7",
+  "canonical_commit": "a313db4c06a880eb7f606fe78896bea418464182",
   "source_files": {
     "frontend/.gitignore": "207e265ff4901f9ad9f96d8ce08530e04f9fc600815472a66d0a446096d654cd",
     "frontend/AGENTS.md": "63f2c50380ed6303237cce215ce27af1d620d094c215e28d1b1538a3c070e3bb",
@@ -59,12 +59,12 @@
     "frontend/app/components/GroundMatchdays.tsx": "3e9963138fa1fba1aa8f7df303904a0d7ed0882f08fb9b21e4b114f5c0da86e8",
     "frontend/app/components/GroundPhotograph.tsx": "8c37e49d94d292fbbe38c32b41e75f5fc45b6d7b54d410b6358be29962ed06fc",
     "frontend/app/components/GuestExperience.tsx": "49b4ac2392b8ecc2ba8b7387bc6971eb2d3c57af197cbf1d8e3d5daa5179c723",
-    "frontend/app/components/GuestMatchdays.tsx": "b5fb7da5fd5b392273a8e91d07e84cd17ea68fbadbc8770ec8c5a0ba1196d4d3",
+    "frontend/app/components/GuestMatchdays.tsx": "a35f9d3b321e891b14ae235c0d379eec2ba152441e49ade6eaf2c0aa2af3c44d",
     "frontend/app/components/GuestPlanTransfer.tsx": "9be8fee85e963595701bec973507e6b8e25291deb4c6a38a1aec30054b457d5d",
     "frontend/app/components/Header.tsx": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "frontend/app/components/HistoryActionIcon.tsx": "808b9f5b55c5de67df71daa6b5c4d83aff497d2dbbe17eef0fce22cc0e062a9d",
     "frontend/app/components/HistoryConfirmation.tsx": "b5eacb91676c96e993f3c65c0368650c7209c04780e2c15dc0f869dca315ecf6",
-    "frontend/app/components/InterestedTab.tsx": "6d0f2be64fb7c0eadf01749984dc2d954ad8611ef790d59edd865214f684c800",
+    "frontend/app/components/InterestedTab.tsx": "f5bf171359996c2e0f86312d202e01a067b88739f1fe1ecd5e8b3a66ec648137",
     "frontend/app/components/LocationAutocomplete.tsx": "b1482c0d3d0d5d202321b11f3f2ef5e1c470bceb98550f05795cd9789acac177",
     "frontend/app/components/LogoutButton.tsx": "876e688f1c42966e5369f4f1213b8222592660313e091e567f6c6419ba7457fd",
     "frontend/app/components/MapDirections.tsx": "88a5786f5b178bb69b1657880232a46537185be41c2183f3ab0b28bd5debcc61",
@@ -72,6 +72,7 @@
     "frontend/app/components/MapFixtureActions.tsx": "549b181d67380eaf979cfe127686f1b9138dae9cc7620893eabe28accadfec34",
     "frontend/app/components/MatchdayCard.tsx": "954766b31fdf9b2b8c1c909b1833cfc576a8501389cd3390e35175d43db6a8d2",
     "frontend/app/components/MatchdayHighlights.tsx": "2b9d69cadac869e1c6894ded466acb5330bd3f1f9f85b684e0c3aad3b28c2274",
+    "frontend/app/components/MatchdayPlanButtons.tsx": "38251311c0eb785fb4ea0ed4f6d93ee709b91ec3a46778598edb4f993ee8fa0d",
     "frontend/app/components/MatchdayTips.tsx": "842b9dd4c915aec2c210c897eae0cbc5edc6124ede3e16057adf609ad0a4f13a",
     "frontend/app/components/ModeratorAttentionDot.tsx": "137855279976a3b23552697fefd22a0f51f514e09068fad46d8c7306a341b46b",
     "frontend/app/components/Navigation.tsx": "793f8b014531f6b51978c47271c646358429625e218d265a0e67c1522f94bf60",
@@ -279,7 +280,7 @@
     "mobile-spike/ios/App/App/Base.lproj/LaunchScreen.storyboard": "87a42e842164d75f39cca56a2cf743652f4d8e858f2eba12ae21a8ddcd9a21c6",
     "mobile-spike/ios/App/App/Base.lproj/Main.storyboard": "7c96fe8e4700a170547019513443951aa47c87dfd1eeea139f6c63262fdc0b00",
     "mobile-spike/ios/App/App/GoogleService-Info.plist": "d1a71a73ee41c79184b7c1a1ae01579f510813f0917ccce825ea7bb6f4013613",
-    "mobile-spike/ios/App/App/Info.plist": "738db47e370b9cb485a8015aed185e3ba0d9f6b1b5bfc32e107bae6188f2bc07",
+    "mobile-spike/ios/App/App/Info.plist": "714867d74e8f0f687ac1738d78119677dd2ce570804d52de14647986905baf36",
     "mobile-spike/ios/App/App/MatchgoerAnalytics.swift": "5221fa318704bf491e737463b9192ea2878ca7bafddc7d187b377eff49831708",
     "mobile-spike/ios/App/App/MatchgoerAuth.swift": "f6a2d0262cf52b90085cdc1ffd274f663d14c067e85ba1fb3d50a503a803336a",
     "mobile-spike/ios/App/App/MatchgoerLocation.swift": "0a1c9bde281a9ed8b8e0bc71b8d9f0a563e8d2208148dda5a8fadd53923759b8",
@@ -317,6 +318,6 @@
     "mobile-spike/tests/native-analytics-browser.py": "e29eeacd7fe4e93d23d99c8d78b9cbd996d1d4a8b4c07fb514c1e8847594c1a5",
     "mobile-spike/tests/test_analytics_packaging.py": "24c04eed7feda407c577f37ab7d92913ba51427763069f6a0cd107ea285fdbbf"
   },
-  "native_input_zip_sha256": "71191c61cd7f36ed7f77688efda2d52c515ec35b2933327c9d6c740b1c5ee902",
-  "compiled_native_bundle_sha256": "75df92d4fc61e92e9535f34862d33ccc15ca146f34dc5e4f9ce439b1f97f70e9"
+  "native_input_zip_sha256": "f46b8df8c50516dc27e3ca4a2e0edc060a27d6d1773cdb996ca7bf2da1bfc762",
+  "compiled_native_bundle_sha256": "45e074d0065570defd92db44ccca847f72dafe6e47bea4daaf13ffa772e7e22a"
 }
