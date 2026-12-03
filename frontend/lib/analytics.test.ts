@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { getAnalyticsConsent, storeConsent } from "./analytics.ts";
 import { acceptAnalytics, allowedParameters, configureAnalytics, consentKey, measurementId, readConsent, registrationCompleted, registrationStarted, resultBucket, safePage, safeReferrer, setAnalyticsAudience, setAnalyticsEnabled, trackEvent, trackPage, withdrawAnalytics } from "./analytics.ts";
 
 test("only allowlisted page families, never queries, identities or callback routes", () => {
@@ -15,6 +16,14 @@ test("strict event/parameter/value allowlists discard identifying content", () =
 });
 test("result buckets are bounded", () => {
   assert.deepEqual([0, 1, 10, 11, 50, 51].map(resultBucket), ["0", "1-10", "1-10", "11-50", "11-50", "51+"]);
+});
+
+test("Account reads the same persistent choice without configuring or sending analytics", () => {
+  const values = new Map<string, string>();
+  Object.defineProperty(globalThis, "localStorage", { configurable: true, value: { getItem: (key: string) => values.get(key) ?? null, setItem: (key: string, value: string) => values.set(key, value) } });
+  assert.deepEqual(getAnalyticsConsent(), { choice: null, ready: true });
+  storeConsent("accepted"); assert.deepEqual(getAnalyticsConsent(), { choice: "accepted", ready: true });
+  storeConsent("rejected"); assert.deepEqual(getAnalyticsConsent(), { choice: "rejected", ready: true });
 });
 test("referrers preserve only external origins, never auth/query/fragment details", () => {
   assert.equal(safeReferrer("https://example.com/private?email=secret#token", "https://beta.matchgoer.com"), "https://example.com/");

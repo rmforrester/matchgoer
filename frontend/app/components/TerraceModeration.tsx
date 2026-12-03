@@ -1,4 +1,5 @@
 "use client";
+import { DeletionRequestQueue } from "./AccountDeletion";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import api from "@/lib/api";
@@ -8,7 +9,7 @@ import { MODERATION_CHANGED } from "./ModeratorAttentionDot";
 import { terracesError, type PhotoReport, type TerracePhoto } from "@/lib/terraces";
 import type { PhotoFeedback } from "@/lib/terraces-feedback";
 
-type State = "PENDING" | "APPROVED" | "REPORTS";
+type State = "PENDING" | "APPROVED" | "REJECTED" | "REPORTS";
 type ModeratorPage = { photos: TerracePhoto[]; pending_count: number; next_id: number | null };
 export function ManageSubmissionsLink() {
   const { authenticated, accountKey } = useAuth();
@@ -24,12 +25,12 @@ export function ManageSubmissionsLink() {
   return authenticated && allowedFor === accountKey ? <Link href="/account/submissions" className="block min-h-11 content-center font-bold underline underline-offset-4">Manage Submissions</Link> : null;
 }
 
-export default function TerraceModeration() {
+export default function TerraceModeration({ pendingOnly = false }: { pendingOnly?: boolean }) {
   const { accountKey } = useAuth();
-  return <TerraceModerationContent key={accountKey} />;
+  return <TerraceModerationContent key={accountKey} pendingOnly={pendingOnly} />;
 }
 
-function TerraceModerationContent() {
+function TerraceModerationContent({ pendingOnly }: { pendingOnly: boolean }) {
   const { authenticated, loading } = useAuth();
   const [allowed, setAllowed] = useState(false);
   const [tab, setTab] = useState<State>("PENDING");
@@ -118,11 +119,11 @@ function TerraceModerationContent() {
   if (!authenticated) return <p className="mt-4">Sign in to manage submissions.</p>;
   return <div className="mt-5 min-w-0">
     {busy && <p role="status">One moment…</p>}{error && <p role="alert" className="mb-3 text-sm font-bold text-red-800">{error}</p>}{message && <p role="status" className="mb-3 font-bold">{message}</p>}
-    {!allowed ? <button disabled={busy} onClick={() => void load("PENDING")} className="min-h-11 font-bold underline">Try again</button> : <>
-      <nav aria-label="Submission sections" className="my-3 grid grid-cols-3 gap-1 border-b border-[var(--tt-rule)]">
-        {([['PENDING', 'Pending'], ['APPROVED', 'Published'], ['REPORTS', 'Reported']] as const).map(([state, label]) => <button type="button" key={state} disabled={busy} aria-current={tab === state ? "page" : undefined} className={`min-h-11 min-w-0 text-xs font-extrabold uppercase ${tab === state ? "underline decoration-2 underline-offset-4" : ""}`} onClick={() => { selectedTab.current = state; setTab(state); setPhotos([]); setReports([]); setMessage(""); void load(state); }}>{label}{state === "PENDING" ? ` (${count})` : ""}</button>)}
-      </nav>
-      {tab !== "REPORTS" && !photos.length && !busy && !error && <p className="py-4">{tab === "PENDING" ? "All caught up." : "Nothing here yet."}</p>}
+    {!allowed ? <button disabled={busy} onClick={() => void load("PENDING")} className="min-h-11 font-bold underline">Try again</button> : <>{!pendingOnly && <DeletionRequestQueue />}
+      {!pendingOnly && <nav aria-label="Submission sections" className="my-3 grid grid-cols-2 gap-1 border-b border-[var(--tt-rule)]">
+        {([['PENDING', 'Pending'], ['APPROVED', 'Approved'], ['REJECTED', 'Rejected'], ['REPORTS', 'Reported']] as const).map(([state, label]) => <button type="button" key={state} disabled={busy} aria-current={tab === state ? "page" : undefined} className={`min-h-11 min-w-0 text-xs font-extrabold uppercase ${tab === state ? "underline decoration-2 underline-offset-4" : ""}`} onClick={() => { selectedTab.current = state; setTab(state); setPhotos([]); setReports([]); setMessage(""); void load(state); }}>{label}{state === "PENDING" ? ` (${count})` : ""}</button>)}
+      </nav>}
+      {tab !== "REPORTS" && !photos.length && !busy && !error && <p className="py-4">{tab === "PENDING" ? "You’re all caught up." : "Nothing here yet."}</p>}
       {tab !== "REPORTS" && photos.map(photo => <article key={photo.photo_id} className="min-w-0 border-b border-[var(--tt-rule)] py-3">
         <TerracePhotoView photo={photo} refresh={() => void load(tab)} showContext={false} showCaption={false} />
         <p className="mt-2 break-words font-bold">{photo.venue_name || "Ground not recorded"}</p>

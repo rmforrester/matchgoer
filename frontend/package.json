@@ -7,7 +7,6 @@
     "build": "next build && node scripts/check-required-routes.mjs",
     "start": "next start",
     "lint": "eslint",
-    "test:required-routes": "node --test scripts/check-required-routes.test.mjs",
     "test:pending-auth": "node --experimental-strip-types --test lib/pending-auth-action.test.ts",
     "test:auth-flow": "node --experimental-strip-types --test lib/auth-flow.test.ts",
     "test:discovery": "node --experimental-strip-types --test lib/fixtureDiscovery.test.ts",
@@ -17,7 +16,8 @@
     "test:marker-signal": "node --experimental-strip-types --test lib/markerSignal.test.ts",
     "test:competition-grouping": "node --experimental-strip-types --test lib/competitionGrouping.test.ts",
     "test:matchdays": "node --experimental-strip-types --test lib/matchdays.test.ts",
-    "test:know-v1": "node --experimental-strip-types --test lib/know-v1.test.ts"
+    "test:know-v1": "node --experimental-strip-types --test lib/know-v1.test.ts",
+    "test:required-routes": "node --test scripts/check-required-routes.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.112.3",

@@ -27,7 +27,7 @@ test("OAuth prepares cookie-bound guest transfer before redirect and sends no ac
   const requests: string[] = [];
   anonymousApi.defaults.adapter = async config => {
     requests.push(`${config.method} ${config.url}`);
-    return { data: config.url === "/session" ? { anonymous: true, anonymous_activity: true } : { handoff_token: "s".repeat(40), expires_at: new Date(Date.now() + 60000).toISOString() }, status: 200, statusText: "OK", headers: {}, config };
+    return { data: config.url === "/session" ? { user_id: 42, anonymous: true, anonymous_activity: true } : { handoff_token: "s".repeat(40), expires_at: new Date(Date.now() + 60000).toISOString() }, status: 200, statusText: "OK", headers: {}, config };
   };
   try {
     let options: unknown;

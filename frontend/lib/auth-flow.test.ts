@@ -114,17 +114,28 @@ test("prepares and stores a server-issued handoff before conversion sign-in", as
   const previous = anonymousApi.defaults.adapter;
   const requests: string[] = [];
   anonymousApi.defaults.adapter = async (config) => { requests.push(`${config.method} ${config.url}`); return ({
-    data: { handoff_token: "h".repeat(40), expires_at: "2099-01-01T00:00:00Z" },
+    data: config.url === "/session" ? { user_id: 42, anonymous: true, anonymous_activity: true } : { handoff_token: "h".repeat(40), expires_at: "2099-01-01T00:00:00Z" },
     status: 200, statusText: "OK", headers: {}, config,
   }); };
   try {
     const handoff = await prepareConversionHandoff("/fixture/42", target);
-    assert.equal(handoff.token, "h".repeat(40));
+    assert.equal(handoff?.token, "h".repeat(40));
     assert.equal(loadConversionHandoff(Date.now(), target)?.returnTo, "/fixture/42");
     assert.deepEqual(requests, ["get /session", "post /account/conversion-handoff"]);
   } finally {
     anonymousApi.defaults.adapter = previous;
   }
+});
+
+test("new local-only guest uses the existing no-handoff path without creating a session or posting", async () => {
+ const target=memoryStorage();const previous=anonymousApi.defaults.adapter;let reads=0;
+ anonymousApi.defaults.adapter=async config=>{assert.equal(config.method,"get");assert.equal(config.url,"/session");assert.deepEqual(config.params,{create:false});reads++;return {data:{user_id:null,anonymous:true,anonymous_activity:false},status:200,statusText:"OK",headers:{},config};};
+ try {assert.equal(await prepareConversionHandoff("/fixture/42",target),null);assert.equal(loadConversionHandoff(Date.now(),target),null);assert.equal(await prepareSigninConversion("/fixture/42",false,null,target),null);assert.equal(reads,2);}finally{anonymousApi.defaults.adapter=previous;}
+});
+
+test("uncertain guest session evidence never creates an anonymous handoff", async()=>{
+ const previous=anonymousApi.defaults.adapter;anonymousApi.defaults.adapter=async config=>({data:{},status:200,statusText:"OK",headers:{},config});
+ try {await assert.rejects(()=>prepareConversionHandoff("/fixture/42",memoryStorage()),/Guest session not confirmed/);}finally{anonymousApi.defaults.adapter=previous;}
 });
 
 test("anonymous Interested to existing-account sign-in replaces a stale checkpoint and claims the current handoff", async () => {

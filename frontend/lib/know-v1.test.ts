@@ -78,7 +78,7 @@ test("WHY THIS MATCH stays before KNOW and the ground stays secondary", () => {
 });
 
 test("fixture ticket action remains ahead of KNOW in the refreshed hierarchy", () => {
-  assert.match(fixturePage, /<FixtureOfficialActions ticketAction=\{data\.ticket_action\}/);
+  assert.match(fixturePage, /<FixtureOfficialActions fixtureId=\{data\.fixture\.fixture_id\} ticketAction=\{data\.ticket_action\}/);
   assert.match(fixturePage, /<FixtureKnow know=\{know\} teamName=\{data\.fixture\.home_team\}/);
 });
 

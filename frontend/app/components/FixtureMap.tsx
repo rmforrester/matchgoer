@@ -1,6 +1,7 @@
 "use client";
+import FixtureDateTime from "./FixtureDateTime";
 
-import { formatKickoffTime, formatFixtureDistance } from "../../lib/fixture-format";
+import { formatFixtureDistance } from "../../lib/fixture-format";
 
 import {
   MapContainer,
@@ -50,6 +51,10 @@ type Props = MapSaveActions & {
   visitedVenueIds: number[];
   showAllStadiums: boolean;
   radius: number;
+  searchedArea?: MapSearchArea | null;
+  initialPosition?: { latitude: number; longitude: number; zoom: number } | null;
+  onPositionChange?: (position: { latitude: number; longitude: number; zoom: number }) => void;
+  onMapReady?: () => void;
   viewportLatitude: number;
   viewportLongitude: number;
   viewportRevision: number;
@@ -133,7 +138,7 @@ function MarkerKey() {
   </details>;
 }
 
-function FixtureVenueMarker({ group, visited, icons, onFixtureSelect, onFixtureDismiss, showDistance, distanceOrigin, compactMobile, interestedFixtureIds, updatingFixtureIds, onToggleInterested }: FixtureVenueMarkerProps) {
+function FixtureVenueMarker({ group, visited, icons, onFixtureSelect, onFixtureDismiss, showDistance, distanceOrigin, compactMobile, interestedFixtureIds, updatingFixtureIds, onToggleInterested, guest = false }: FixtureVenueMarkerProps) {
   const map = useMap();
   const decision = fixtureGroupDecision(group.fixtures);
   const [fixtureIndex, setFixtureIndex] = useState(decision.initialFixtureIndex);
@@ -163,7 +168,7 @@ function FixtureVenueMarker({ group, visited, icons, onFixtureSelect, onFixtureD
       <span className="mt-2 block text-xs font-bold">
       {statusGroup === "postponed" || statusGroup === "cancelled"
         ? fixtureStatusLabel(fixture.status)
-        : <>{new Date(fixture.fixture_date).toLocaleDateString()} · {formatKickoffTime(new Date(fixture.fixture_date))}</>}
+        : <FixtureDateTime value={fixture.fixture_date} />}
       </span>
       <span className="mt-1 flex items-center gap-1 text-[0.68rem] font-extrabold uppercase tracking-[0.08em] text-[var(--brand-interactive)]"><FixtureTypeIcon type={fixtureType} />{fixture.league_name}</span>
       <span className="mt-1 block min-w-0 break-words text-xs font-bold">{fixture.venue_name}</span>
@@ -174,7 +179,7 @@ function FixtureVenueMarker({ group, visited, icons, onFixtureSelect, onFixtureD
         <span>{fixtureIndex + 1} of {fixtureCount}</span>
         <button type="button" onClick={() => move(1)} aria-label="Next fixture" className="min-h-11 px-2 text-lg">→</button>
       </div>}
-      <MapFixtureActions fixtureId={fixture.fixture_id} interestedFixtureIds={interestedFixtureIds} updatingFixtureIds={updatingFixtureIds} onToggleInterested={onToggleInterested} />
+      <MapFixtureActions fixtureId={fixture.fixture_id} guest={guest} interestedFixtureIds={interestedFixtureIds} updatingFixtureIds={updatingFixtureIds} onToggleInterested={onToggleInterested} />
     </Popup>}
   </Marker>;
 }
@@ -184,7 +189,7 @@ function MobileFixtureCard({
   group,
   onFixtureSelect,
   onFixtureDismiss,
-  interestedFixtureIds, updatingFixtureIds, onToggleInterested,
+  interestedFixtureIds, updatingFixtureIds, onToggleInterested, guest = false,
 }: MapSaveActions & {
   fixture: Fixture;
   group: FixtureVenueGroup;
@@ -201,27 +206,27 @@ function MobileFixtureCard({
   };
 
   return <article className="tt-mobile-fixture-card" aria-label="Selected fixture">
-    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_2.75rem] gap-3">
+    <div className="tt-mobile-fixture-details grid min-w-0 grid-cols-[minmax(0,1fr)_2.75rem] gap-3">
       <div className="min-w-0">
         {editorialReason && <MarkerEditorialReason fixture={fixture} />}
-        <strong className="flex min-w-0 items-start gap-1 break-words text-sm leading-tight"><FixtureTypeIcon type={fixtureType} /><span>{fixture.home_team} v {fixture.away_team}</span></strong>
+        <strong className="flex min-w-0 items-start gap-1 break-words text-sm leading-tight"><FixtureTypeIcon type={fixtureType} /><span className="min-w-0 break-words">{fixture.home_team} v {fixture.away_team}</span></strong>
         <span className="mt-1 block text-xs font-bold leading-tight">
           {statusGroup === "postponed" || statusGroup === "cancelled"
             ? fixtureStatusLabel(fixture.status)
-            : <>{new Date(fixture.fixture_date).toLocaleDateString()} · {formatKickoffTime(new Date(fixture.fixture_date))}</>}
+            : <FixtureDateTime value={fixture.fixture_date} />}
         </span>
         <span className="mt-1 block min-w-0 break-words text-xs font-bold leading-tight">{fixture.venue_name}</span>
       </div>
-      <button type="button" onClick={() => onFixtureDismiss(fixture.fixture_id)} aria-label="Dismiss selected fixture" className="grid h-11 w-11 place-items-center border-2 border-[var(--tt-ink)] bg-[var(--tt-paper)] text-2xl font-bold leading-none">×</button>
+      <button type="button" onClick={() => onFixtureDismiss(fixture.fixture_id)} aria-label="Dismiss selected fixture" className="sticky top-0 grid h-11 w-11 place-items-center border-2 border-[var(--tt-ink)] bg-[var(--tt-paper)] text-2xl font-bold leading-none">×</button>
     </div>
-    <div className="mt-1.5 flex min-w-0 items-center justify-between gap-3">
+    <div className="tt-mobile-fixture-pagination flex min-w-0 items-center justify-between">
       {group.fixtures.length > 1 && <div className="flex shrink-0 items-center gap-1" aria-label="Fixtures at this stadium">
-        <button type="button" onClick={() => move(-1)} aria-label="Previous fixture" className="grid h-10 w-10 place-items-center text-lg">←</button>
+        <button type="button" onClick={() => move(-1)} aria-label="Previous fixture" className="grid h-11 w-11 place-items-center text-lg">←</button>
         <span className="text-xs font-bold">{fixtureIndex + 1}/{group.fixtures.length}</span>
-        <button type="button" onClick={() => move(1)} aria-label="Next fixture" className="grid h-10 w-10 place-items-center text-lg">→</button>
+        <button type="button" onClick={() => move(1)} aria-label="Next fixture" className="grid h-11 w-11 place-items-center text-lg">→</button>
       </div>}
     </div>
-    <MapFixtureActions fixtureId={fixture.fixture_id} interestedFixtureIds={interestedFixtureIds} updatingFixtureIds={updatingFixtureIds} onToggleInterested={onToggleInterested} />
+    <MapFixtureActions fixtureId={fixture.fixture_id} guest={guest} interestedFixtureIds={interestedFixtureIds} updatingFixtureIds={updatingFixtureIds} onToggleInterested={onToggleInterested} />
   </article>;
 }
 
@@ -263,6 +268,14 @@ function ViewportController({
   return null;
 }
 
+function RememberMap({ onPositionChange, onReady }: { onPositionChange: Props["onPositionChange"]; onReady: Props["onMapReady"] }) {
+  const map = useMapEvents({ moveend: () => record(), zoomend: () => record() });
+  function record() { const center = map.getCenter(); onPositionChange?.({ latitude: center.lat, longitude: center.lng, zoom: map.getZoom() }); }
+  const ready = useRef(onReady);
+  useEffect(() => { const frame = requestAnimationFrame(() => ready.current?.()); return () => cancelAnimationFrame(frame); }, []);
+  return null;
+}
+
 function MapMovementMonitor({
   appliedCenter,
   radius,
@@ -296,6 +309,7 @@ export default function FixtureMap({
   visitedVenueIds = [],
   showAllStadiums,
   radius,
+  initialPosition, searchedArea, onPositionChange, onMapReady,
   viewportLatitude,
   viewportLongitude,
   viewportRevision,
@@ -308,7 +322,7 @@ export default function FixtureMap({
   onFixtureDismiss,
   showDistance,
   distanceOrigin,
-  interestedFixtureIds, updatingFixtureIds, onToggleInterested,
+  interestedFixtureIds, updatingFixtureIds, onToggleInterested, guest = false,
 }: Props) {
   const fixtureGroups = useMemo(() => groupFixturesByVenue(fixtures), [fixtures]);
   const tileLayer = useMemo(() => configuredDiscoverTileLayer(), []);
@@ -367,14 +381,21 @@ export default function FixtureMap({
 
   return (
 <div>
-<div className="relative">
+<div className="relative isolate z-0">
 <MapContainer
   ref={mapRef}
-  center={[latitude, longitude]}
-  zoom={discoveryZoomForRadius(radius)}
+  center={initialPosition ? [initialPosition.latitude, initialPosition.longitude] : [latitude, longitude]}
+  zoom={initialPosition?.zoom ?? discoveryZoomForRadius(radius)}
   closePopupOnClick
       className="tt-map"
     >
+      <RememberMap onPositionChange={onPositionChange} onReady={() => {
+        if (initialPosition && searchedArea && mapRef.current) {
+          const live = currentMapArea(mapRef.current);
+          setAreaSearchAvailable((["north", "south", "east", "west"] as const).some(edge => Math.abs(live[edge] - searchedArea[edge]) > 0.00001));
+        }
+        onMapReady?.();
+      }} />
       <ViewportController latitude={viewportLatitude} longitude={viewportLongitude} radius={radius} revision={viewportRevision} suppressMovementRef={suppressMovementRef} onViewportReady={onViewportReady} />
       <MapMovementMonitor appliedCenter={{ latitude, longitude }} radius={radius} suppressMovementRef={suppressMovementRef} onCandidateChange={setAreaSearchAvailable} />
 
@@ -485,7 +506,7 @@ export default function FixtureMap({
             createGroundMarkerIcon(visited, selected, markerSignal, fixtureGroupDecision(group.fixtures).highlighted),
           ]),
         ) as Record<MarkerSignal, L.DivIcon>;
-        return <FixtureVenueMarker key={group.key} group={group} visited={visited} icons={icons} onFixtureSelect={onFixtureSelect} onFixtureDismiss={onFixtureDismiss} showDistance={showDistance} distanceOrigin={distanceOrigin} compactMobile={compactMobile} interestedFixtureIds={interestedFixtureIds} updatingFixtureIds={updatingFixtureIds} onToggleInterested={onToggleInterested} />;
+        return <FixtureVenueMarker key={group.key} group={group} visited={visited} icons={icons} onFixtureSelect={onFixtureSelect} onFixtureDismiss={onFixtureDismiss} showDistance={showDistance} distanceOrigin={distanceOrigin} compactMobile={compactMobile} guest={guest} interestedFixtureIds={interestedFixtureIds} updatingFixtureIds={updatingFixtureIds} onToggleInterested={onToggleInterested} />;
       })}
 
     </MapContainer>
@@ -501,7 +522,7 @@ export default function FixtureMap({
       setAreaSearchAvailable(false);
     }} className="tt-action tt-map-search-action absolute left-1/2 top-3 z-[1000] -translate-x-1/2 shadow-[2px_2px_0_var(--tt-ink)] disabled:opacity-60">{searchingArea ? "Searching…" : "Search this area"}</button>}
     {compactMobile && selectedFixture && selectedFixtureGroup && <div className="tt-mobile-fixture-safe-area">
-      <MobileFixtureCard interestedFixtureIds={interestedFixtureIds} updatingFixtureIds={updatingFixtureIds} onToggleInterested={onToggleInterested} fixture={selectedFixture} group={selectedFixtureGroup} onFixtureSelect={onFixtureSelect} onFixtureDismiss={onFixtureDismiss} />
+      <MobileFixtureCard guest={guest} interestedFixtureIds={interestedFixtureIds} updatingFixtureIds={updatingFixtureIds} onToggleInterested={onToggleInterested} fixture={selectedFixture} group={selectedFixtureGroup} onFixtureSelect={onFixtureSelect} onFixtureDismiss={onFixtureDismiss} />
     </div>}
     {tileError && <p role="status" className="absolute bottom-3 left-3 right-3 z-[1000] border-2 border-[var(--tt-ink)] bg-[var(--tt-paper)] p-3 text-sm font-semibold">The map background could not load. Fixture cards and ground links are still available below.</p>}
 </div>

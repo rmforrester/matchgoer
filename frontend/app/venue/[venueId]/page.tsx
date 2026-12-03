@@ -1,4 +1,5 @@
 "use client";
+import { useGuestPlans } from "@/app/components/useGuestPlans";
 
 import TerracePublicGallery from "../../components/TerracePublicGallery";
 
@@ -14,6 +15,7 @@ import AwayDayScore from "../../components/AwayDayScore";
 import MatchdayTips from "../../components/MatchdayTips";
 import VenueGuide from "../../components/VenueGuide";
 import type { VenueGuide as VenueGuideData } from "../../../lib/venue-guide";
+import { requestAccountGate } from "@/lib/guest-discovery";
 import AccountConversionPrompt from "../../components/AccountConversionPrompt";
 import FixtureTeams from "../../components/FixtureTeams";
 import type { MyGround } from "../../types/grounds";
@@ -103,6 +105,9 @@ const [venueFixtures, setVenueFixtures] =
 
 const [interestedFixtureIds, setInterestedFixtureIds] =
   useState<number[]>([]);
+  const guestPlans = useGuestPlans();
+  const visibleInterestedFixtureIds = authenticated ? interestedFixtureIds : guestPlans.map(p=>p.fixtureId);
+
 const [updatingInterestedFixtureIds, setUpdatingInterestedFixtureIds] = useState<number[]>([]);
 const [showAccountPrompt, setShowAccountPrompt] = useState(false);
 
@@ -113,12 +118,14 @@ const [showAccountPrompt, setShowAccountPrompt] = useState(false);
 
   useEffect(() => {
   // -------------------------------------------------
-  // Establish anonymous session first
+  // Resolve an existing identity without creating one
   // -------------------------------------------------
 
+  let hasIdentity = false;
   api
-    .get("/session")
-    .then(() => {
+    .get("/session", { params: { create: false } })
+    .then((session) => {
+      hasIdentity = session.data.user_id != null;
       // -------------------------------------------------
       // Load venue
       // -------------------------------------------------
@@ -191,7 +198,7 @@ api
 // Load user's interested fixtures
 // -------------------------------------------------
 
-api
+if (hasIdentity) api
   .get("/interested")
   .then((response) => {
     const fixtureIds = response.data.map(
@@ -215,6 +222,7 @@ api
       // Load user's stadium reviews
       // -------------------------------------------------
 
+      if (!hasIdentity) return;
       return api
         .get("/my-grounds")
         .then((response) => {
@@ -266,6 +274,7 @@ api
   };
 
   const addToVisited = () => {
+    if (!authenticated) { requestAccountGate("ground", `/venue/${venueId}`); return; }
     router.push(`/my-football?tab=visited&recordVenue=${Number(venueId)}#record-matchday`);
   };
   const upcomingFixtures = venueFixtures
@@ -293,13 +302,13 @@ api
           <button type="button" onClick={openReview} className="tt-action px-5">{reviewState === "completed" ? "Edit my review" : reviewState === "partial" ? "Continue review" : "Rate this ground"}</button>
         </div>
       </section>
-        <MatchdayTips tips={tips} venueId={Number(venueId)} />
+        <MatchdayTips tips={tips} venueId={venue?.venue_id ?? Number(venueId)} />
       </>}
 
       {guide && <VenueGuide guide={guide} />}
 
       <AwayDayScore reviewCount={awayDayScore?.review_count} recommendPercentage={awayDayScore?.recommend_percentage} categoryScores={awayDayScore?.category_scores} />
-      <TerracePublicGallery key={venueId} mode="venue" venueId={Number(venueId)} />
+      <TerracePublicGallery key={venueId} mode="venue" venueId={venue?.venue_id ?? Number(venueId)} />
 
       {!hasVisited && <section className="tt-section-rule mt-10 pt-4" aria-labelledby="visit-heading">
         <p className="tt-kicker">Your visit</p>
@@ -309,14 +318,14 @@ api
         </div>
       </section>}
 
-      {!hasVisited && <MatchdayTips tips={tips} venueId={Number(venueId)} />}
+      {!hasVisited && <MatchdayTips tips={tips} venueId={venue?.venue_id ?? Number(venueId)} />}
 
       <section className="tt-section-rule mt-10 pt-4" aria-labelledby="fixtures-heading">
         <p className="tt-kicker">05 / What&apos;s on</p>
         <h2 id="fixtures-heading" className="tt-display mt-1 text-4xl leading-none sm:text-5xl">Upcoming fixtures</h2>
         {upcomingFixtures.length === 0 ? <p className="mt-4 text-sm text-[var(--tt-muted)]">Nothing scheduled here yet.</p> : <><p className="mt-2 text-xs text-[var(--tt-muted)]">Times shown in your current timezone.</p><div className="mt-5 grid gap-3 sm:grid-cols-2">{featuredFixtures.map((fixture) => {
         const isInterested =
-          interestedFixtureIds.includes(
+          visibleInterestedFixtureIds.includes(
             Number(fixture.fixture_id)
           );
 
@@ -337,6 +346,7 @@ api
             <button
               type="button"
 onClick={() => {
+  if (!authenticated) { requestAccountGate("interested", `/fixture/${fixture.fixture_id}`); return; }
   if (updatingInterestedFixtureIds.includes(fixture.fixture_id)) return;
   setUpdatingInterestedFixtureIds((current) => [...current, fixture.fixture_id]);
   if (isInterested) {

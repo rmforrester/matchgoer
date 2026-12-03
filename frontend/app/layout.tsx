@@ -1,3 +1,4 @@
+import GuestExperience from "./components/GuestExperience";
 import type { Metadata } from "next";
 import { Barlow_Condensed, Geist, Geist_Mono } from "next/font/google";
 import { Suspense } from "react";
@@ -64,6 +65,7 @@ export default function RootLayout({
           <Suspense fallback={null}>
             <Navigation />
           </Suspense>
+          <Suspense fallback={null}><GuestExperience /></Suspense>
           {children}
           <Suspense fallback={null}><AnalyticsConsent /></Suspense>
         </AuthProvider>

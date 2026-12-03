@@ -1,3 +1,4 @@
+import { safeReturnTo } from "./auth-flow.ts";
 import { parsePendingWhosGoingAction, type PendingWhosGoingAction } from "./pending-auth-action.ts";
 import { anonymousApi } from "./api.ts";
 
@@ -33,10 +34,15 @@ export function clearConversionHandoff(target = storage()) {
   target?.removeItem(HANDOFF_KEY);
 }
 
-export async function prepareConversionHandoff(returnTo: string, target = storage()): Promise<StoredHandoff> {
-  // Direct signup/resend entry may not have visited Discover to obtain a cookie.
-  // Reuse the existing anonymous session; never replace its saved ownership.
-  await anonymousApi.get("/session");
+export async function prepareConversionHandoff(returnTo: string, target = storage()): Promise<StoredHandoff | null> {
+  // Reuse the existing no-handoff claim path for a new device-only guest.
+  // Existing legacy cookie owners still receive the same verified handoff.
+  const session = (await anonymousApi.get("/session", { params: { create: false } })).data;
+  if (session.user_id == null) {
+    if (session.anonymous !== true || session.anonymous_activity !== false) throw new Error("Guest session not confirmed");
+    clearConversionHandoff(target);
+    return null;
+  }
   const response = await anonymousApi.post("/account/conversion-handoff");
   const handoff = {
     token: String(response.data.handoff_token),
@@ -54,10 +60,17 @@ export async function prepareSigninConversion(
   target = storage(),
   dependencies: {
     getAnonymousSession?: () => Promise<{ anonymous: boolean; anonymous_activity: boolean }>;
-    issueHandoff?: (returnTo: string, target: BrowserStorage | null) => Promise<StoredHandoff>;
+    issueHandoff?: (returnTo: string, target: BrowserStorage | null) => Promise<StoredHandoff | null>;
   } = {},
 ) {
   let checkpoint = loadConversionHandoff(Date.now(), target);
+  // Native navigation intent belongs to this sign-in attempt, not an older
+  // transfer checkpoint. Keep its credential and expiry unchanged; the server
+  // still validates ownership, expiry and one-time transfer.
+  if (process.env.NEXT_PUBLIC_NATIVE_AUTH === "true" && checkpoint) {
+    checkpoint = { ...checkpoint, returnTo: safeReturnTo(returnTo) };
+    saveConversionHandoff(checkpoint, target);
+  }
   if (handoffToken) return checkpoint;
 
   // A conversion explicitly initiated from an anonymous product action must be
@@ -67,7 +80,7 @@ export async function prepareSigninConversion(
 
   const session = dependencies.getAnonymousSession
     ? await dependencies.getAnonymousSession()
-    : (await anonymousApi.get("/session")).data;
+    : (await anonymousApi.get("/session", { params: { create: false } })).data;
   if (convertAnonymous || (session.anonymous && session.anonymous_activity)) {
     checkpoint = dependencies.issueHandoff
       ? await dependencies.issueHandoff(returnTo, target)

@@ -2734,7 +2734,7 @@
       ],
       "authorization": "Public reads; writes/private records require existing owner/registered/session checks. Existing compatible legacy guest behavior is not strict-cut-over here.",
       "persistence": "Existing owner-scoped backend/provider state for personal actions; trusted inventory for public reads. Guest plans use device-only storage until authenticated transfer.",
-      "expected_user_behavior": "Approved once-per-session contextual offer; not compulsory signup gate.",
+      "expected_user_behavior": "Third distinct guest fixture prompts through existing auth choices. Preserve once-only suppression persisted on the device; authenticated users and unavailable storage remain suppressed. Do not silently reset previously consumed state.",
       "known_platform_differences": "Shared web/native unless a control uses the existing platform counterpart.",
       "regression_coverage": {
         "references": [
@@ -2763,7 +2763,8 @@
         "Existing Supabase project/provider configuration",
         "Existing Apple nonce/ID-token and Google PKCE/native bridges",
         "Confirmed-session application identity mapping and protected legacy conversion handoff"
-      ]
+      ],
+      "evidence_correction": "Build19 retained source proves persistent localStorage once-only state, not once per app session. Wording correction records pre-existing behavior; it does not authorize increased frequency."
     },
     {
       "id": "photos.upload",
@@ -4197,5 +4198,11 @@
     "PROVEN LIVE": 71,
     "PROVEN ACCEPTED": 7,
     "IMPLEMENTED / PENDING ACCEPTANCE": 6
+  },
+  "approved_acceptance_delta_20261202": {
+    "founder_source": "Build21 physical acceptance corrections",
+    "account": "Remove only standalone SIGN IN and KEEP EXPLORING; email registration retains sign-in route.",
+    "nudge": "Existing providers presented directly; distinct fixture counting; preserve durable shown/dismissed state; yield to contextual dialog.",
+    "physical_confirmation": "Founder confirms Account/Profile and auth-option presentation; Interested/Going prompt observed. Real provider auth and new correction acceptance are not inferred."
   }
 }

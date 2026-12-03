@@ -5,7 +5,7 @@ import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useAuth } from "./AuthProvider";
-import { acceptAnalytics, analyticsChoiceEvent, analyticsPreferencesEvent, configureAnalytics, consentKey, measurementId, readConsent, safePage, setAnalyticsEnabled, trackPage, withdrawAnalytics, type Consent } from "../../lib/analytics";
+import { acceptAnalytics, analyticsChoiceEvent, analyticsPreferencesEvent, configureAnalytics, consentKey, measurementId, readConsent, storeConsent, safePage, setAnalyticsEnabled, trackPage, withdrawAnalytics, type Consent } from "../../lib/analytics";
 
 export default function AnalyticsConsent() {
   const { audienceClass } = useAuth();
@@ -34,15 +34,17 @@ export default function AnalyticsConsent() {
     const timer = setTimeout(() => { setConsent(readConsent()); setLoaded(true); }, 0);
     const sync = (event: StorageEvent) => { if (event.key === consentKey && readConsent() !== "accepted") withdrawAnalytics(); };
     window.addEventListener("storage", sync);
+    const syncChoice = () => setConsent(readConsent());
+    window.addEventListener(analyticsChoiceEvent, syncChoice);
     const open = (event: Event) => {
       if ((event as CustomEvent).detail === "accepted") {
         acceptAnalytics();
-        try { localStorage.setItem(consentKey, "accepted"); } catch { /* Applies to this page only. */ }
+        storeConsent("accepted");
         setConsent("accepted"); window.dispatchEvent(new Event(analyticsChoiceEvent));
       } else setConsent(null);
     };
     window.addEventListener(analyticsPreferencesEvent, open);
-    return () => { clearTimeout(timer); window.removeEventListener("storage", sync); window.removeEventListener(analyticsPreferencesEvent, open); };
+    return () => { clearTimeout(timer); window.removeEventListener("storage", sync); window.removeEventListener(analyticsChoiceEvent, syncChoice); window.removeEventListener(analyticsPreferencesEvent, open); };
   }, []);
   useEffect(() => {
     setAnalyticsEnabled(consent === "accepted" && Boolean(safePage(pathname)));
@@ -53,7 +55,7 @@ export default function AnalyticsConsent() {
     if (value === "rejected" && readConsent() === "accepted") { withdrawAnalytics(); setConsent("rejected"); return; }
     if (value === "accepted") acceptAnalytics();
     if (value === "rejected") setAnalyticsEnabled(false);
-    try { localStorage.setItem(consentKey, value); } catch { /* This choice applies to this page only. */ }
+    storeConsent(value);
     setConsent(value);
     window.dispatchEvent(new Event(analyticsChoiceEvent));
   };

@@ -89,7 +89,7 @@ Current public checks and retained deployed Build 20 source lead the evidence hi
 - **Session / identity separation**: Restore bearer session; retain owner mapping and legacy handoff conflict protections; no silent merge.
 - **Keep My Matchday**: Keep exploring or choose existing Apple/Google/email, retaining fixture intent.
 - **Authenticated intent transfer**: Claim exact owner once; atomic Going; retain on failure; prevent cross-account replay.
-- **Third-fixture signup nudge**: Approved once-per-session contextual offer; not compulsory signup gate.
+- **Third-fixture signup nudge**: Third-distinct-fixture contextual offer with durable once-only suppression on the device; not a compulsory signup gate.
 
 ### Account
 
@@ -230,3 +230,7 @@ Priority gaps: actual native navigation/auth after keyboard changes; conditional
 GO for **separately authorized internal Build 21 delivery**: no established capability is unexpectedly missing. This audit authorizes no deployment or upload. Physical acceptance, strict backend cutover and App Store submission remain separate gates.
 
 Complete records: [machine-readable baseline](matchgoer-product-capabilities.json). Each includes roles, entry points, dependencies, authorization, persistence, platform differences, expected behavior, evidence hashes and regression references.
+
+## Build 21 physical-acceptance clarification
+
+Founder confirms Account/Profile and auth choices are presented, and the Interested/Going prompt appears. The approved local delta removes only redundant signed-out Account links and reuses existing auth directly in the nudge. Retained Build 19 code proves the nudge has persistent localStorage once-only suppression, not once per session. Preserve previously consumed/dismissed state; do not increase frequency to make a test prompt appear. New local corrections still require physical acceptance.

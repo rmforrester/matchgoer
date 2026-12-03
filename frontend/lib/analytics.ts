@@ -5,15 +5,30 @@ export type Consent = "accepted" | "rejected";
 export type AudienceClass = "internal" | "external" | "unclassified";
 export const analyticsChoiceEvent = "matchgoer-analytics-choice";
 export const analyticsPreferencesEvent = "matchgoer-analytics-preferences";
+export const analyticsStateEvent = "matchgoer-analytics-state";
+export type AnalyticsConsentState = { choice: Consent | null; ready: boolean };
+let temporaryConsent: Consent | null = null;
+export function storeConsent(choice: Consent) {
+  temporaryConsent = choice;
+  try { localStorage.setItem(consentKey, choice); temporaryConsent = null; } catch { /* Device storage unavailable: session-only choice. */ }
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(analyticsChoiceEvent));
+}
+export function getAnalyticsConsent(): AnalyticsConsentState { return { choice: readConsent(), ready: true }; }
 export function openAnalyticsPreferences(allow = false) {
   window.dispatchEvent(new CustomEvent(analyticsPreferencesEvent, { detail: allow ? "accepted" : null }));
 }
-const schema = {
-  location_search: { search_method: ["location", "map"], result_count_bucket: ["0", "1-10", "11-50", "51+"] },
-  fixture_view: { surface: ["fixture"] },
+export const schema = {
+  location_search: { account_state: ["guest", "registered"], search_method: ["location", "map"], result_count_bucket: ["0", "1-10", "11-50", "51+"] },
+  fixture_view: { surface: ["fixture"], account_state: ["guest", "registered"] },
   decide_engagement: { section: ["decide"], action: ["exposure"] },
   know_engagement: { section: ["know"], action: ["exposure"] },
-  ticket_click: { surface: ["fixture"], ticket_type: ["online", "information", "unspecified"] },
+  ticket_selector_opened: { surface: ["fixture"] },
+  ticket_click: { surface: ["fixture"], source: ["official", "ticombo"], ticket_type: ["online", "information", "unspecified"] },
+  signup_nudge_shown: {},
+  signup_nudge_action: { action: ["create_account", "dismiss"] },
+  account_gate_shown: { gate_type: ["interested", "going", "ground", "review", "mate", "board"] },
+  account_gate_action: { gate_type: ["interested", "going", "ground", "review", "mate", "board"], action: ["create_account", "sign_in", "dismiss"] },
+  signup_started: { source: ["gate", "nudge", "account"] },
   fixture_saved: { surface: ["discover", "fixture"] },
   going_selected: { surface: ["matchdays"] },
   going_removed: { surface: ["matchdays"] },
@@ -55,8 +70,9 @@ export function allowedParameters(event: string, parameters: Record<string, unkn
 }
 
 export function readConsent(): Consent | null {
+  if (temporaryConsent !== null) return temporaryConsent;
   try { const value = localStorage.getItem(consentKey); return value === "accepted" || value === "rejected" ? value : null; }
-  catch { return null; }
+  catch { return temporaryConsent; }
 }
 
 export function setAnalyticsEnabled(value: boolean) {
@@ -149,7 +165,8 @@ export function withdrawAnalytics() {
   if (typeof window === "undefined") return;
   (window as unknown as AnalyticsWindow).dataLayer = [];
   let remembered = false;
-  try { localStorage.setItem(consentKey, "rejected"); remembered = true; } catch { /* Keep the loaded document disabled if storage is unavailable. */ }
+  storeConsent("rejected");
+  try { remembered = localStorage.getItem(consentKey) === "rejected"; } catch { /* Keep the loaded document disabled if storage is unavailable. */ }
   // Remove GA cookies at host and parent-domain scopes. Reload removes the loaded tag.
   for (const entry of document.cookie.split(";")) {
     const name = entry.trim().split("=")[0];
@@ -160,3 +177,6 @@ export function withdrawAnalytics() {
   }
   if (remembered) window.location.reload();
 }
+
+// Web events enter the existing tag queue synchronously.
+export async function flushAnalytics() {}

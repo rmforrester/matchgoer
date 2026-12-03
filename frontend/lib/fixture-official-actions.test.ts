@@ -17,7 +17,10 @@ function compile(path: string, dependencies: Record<string, unknown> = {}) {
 }
 const channels = compile("./official-channels.ts");
 const visibility = compile("./fixture-ticket-visibility.ts");
-const dependencies = { "../../lib/official-channels": channels, "../../lib/analytics": { trackEvent: () => undefined }, "../../lib/fixture-ticket-visibility": visibility };
+const analytics = { trackEvent: () => undefined };
+const sources = compile("./ticket-sources.ts", { "./official-channels.ts": channels });
+const tickets = compile("../app/components/FixtureTickets.tsx", { "../../lib/analytics": analytics, "../../lib/ticket-sources": sources });
+const dependencies = { "../../lib/official-channels": channels, "../../lib/analytics": analytics, "../../lib/fixture-ticket-visibility": visibility, "../../lib/ticket-sources": sources, "./FixtureTickets": tickets };
 const component = compile("../app/components/FixtureOfficialActions.tsx", { ...dependencies, react: { ...React, useState: () => [new Date("2026-10-20T12:00:00Z"), () => undefined] } }) as { default: React.ComponentType<Record<string, unknown>> };
 
 const digital = { official_homepage_url: "https://club.test/", official_instagram_url: "https://www.instagram.com/club/" };
@@ -37,7 +40,7 @@ const cases = [
 ] as const;
 for (const [name, props, expected] of cases) test(name, () => {
   const html = render(props);
-  assert.deepEqual([...html.matchAll(/<span>([^<]+)<\/span>/g)].map(m => m[1]), expected);
+  assert.deepEqual([...html.matchAll(/<span(?: class="block")?>([^<]+)<\/span>/g)].map(m => m[1]), expected);
   assert.equal((html.match(/<nav /g) ?? []).length, expected.length ? 1 : 0);
   assert.equal((html.match(/<a /g) ?? []).length, expected.length);
   if (expected.length) { assert.match(html, /min-h-12 w-full/); assert.match(html, /rel="noopener noreferrer"/); assert.match(html, /opens in a new tab/); }
