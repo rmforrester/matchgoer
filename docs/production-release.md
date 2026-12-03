@@ -21,6 +21,12 @@ Profiles `writer`, `api`, `monitor`, `backup`, `photo-cleanup`, and `web` reprod
 5. Use the existing bounded CLI/Docker upload process on that staged context, or an explicitly configured equivalent Git build. Record canonical commit, profile, source hashes, deployment ID and image digest. Do not stage a dirty worktree or run another service's command.
 6. Verify source/configuration, health, actual product behaviour and protected controls. Retain rollback to the exact prior image/source. Do not manually run scheduled production jobs merely to validate source.
 
+## Application archive releases
+
+Web/native deliveries must also pass the existing canonical ancestry guard with `--inventory <manifest>`. The manifest records `canonical_commit` and the complete `source_files` SHA256 map using canonical Git LF bytes. Stage release sources from that commit; generated Next files and compiled bundles are generated/attested artifacts, not a substitute for committed source. The native signer verifies the bound source manifest and native ZIP hash before signing. A validation-branch commit is an execution/artifact reference, not the canonical application source revision.
+
+Build 21 exposed a gap: archive hashes were verified, but complete application-source membership in master was not checked; the capability-baseline promotion covered documentation only. Build 22 aligns the already-shipped application and adds this inventory check. Existing backend, writer and monitor profiles remain separate and unchanged. Root `AGENTS.md` applies the same release rule to future app delivery.
+
 ## Variable-only changes
 
 A Railway dashboard variable change is staged. Applying it can rebuild the configured Git branch; it does not promise to retain the previously deployed commit. For a Git-linked service, apply only after canonical master contains the proven production source and verify the planned exact commit/profile before deploying staged changes. Refuse a variable deployment when that comparison cannot be established. Never solve a source mismatch by changing a key again.

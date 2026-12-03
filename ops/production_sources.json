@@ -3075,69 +3075,501 @@
           "source": "frontend/.gitignore",
           "sha256": "207e265ff4901f9ad9f96d8ce08530e04f9fc600815472a66d0a446096d654cd"
         },
-        "frontend/eslint.config.mjs": {
-          "source": "frontend/eslint.config.mjs",
-          "sha256": "870f1adccecf3051cbcd9fd307cef51d7633cf510979c181a81f4b1797273493"
+        "frontend/CLAUDE.md": {
+          "source": "frontend/CLAUDE.md",
+          "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
         },
-        "frontend/next.config.ts": {
-          "source": "frontend/next.config.ts",
-          "sha256": "df8cf931e325b5ca4fd454c71b2d1e69fe87c12163de451124adde395629ba8c"
+        "frontend/app/account/analytics/page.tsx": {
+          "source": "frontend/app/account/analytics/page.tsx",
+          "sha256": "6db6c462ef4866164041ab71c99cbf85c8a0b63aef3c0d6152dbeb4ffbc8eb94"
         },
-        "frontend/package-lock.json": {
-          "source": "frontend/package-lock.json",
-          "sha256": "d60276a83d423f3c8b0a5926abcafb881b891c9e99ec334fec80be8c9f7c3d69"
+        "frontend/app/account/conflict/page.tsx": {
+          "source": "frontend/app/account/conflict/page.tsx",
+          "sha256": "ee01a8eac382f3ec1f5d8f1cf4c33fb04369dc7e316674cf9c5455efe76fb885"
         },
-        "frontend/package.json": {
-          "source": "frontend/package.json",
-          "sha256": "b3a05ac4e8307702763520606ca3276fb3103e4f3486edee3818fa27642a1b1a"
+        "frontend/app/account/delete/page.tsx": {
+          "source": "frontend/app/account/delete/page.tsx",
+          "sha256": "e57720f2e54d0f2c241b2ec5cb6e7f3de54442d39439c82be5357b43cf8e6d56"
         },
-        "frontend/postcss.config.mjs": {
-          "source": "frontend/postcss.config.mjs",
-          "sha256": "dfac7ac2d86d326a0e5adb024e7943c181393ed17a5fcb8f0315b24c7da6ddde"
+        "frontend/app/account/moderation/page.tsx": {
+          "source": "frontend/app/account/moderation/page.tsx",
+          "sha256": "07ea5c6058bfd87b9cbe17a8f32aac614925f21325eec4e276927ab360aaab8c"
         },
-        "frontend/README.md": {
-          "source": "frontend/README.md",
-          "sha256": "60b55ff7df79af72590f9524208e46642bc32bdc175cdad41349681c0e2f958f"
+        "frontend/app/account/onboarding/ProfileOnboarding.tsx": {
+          "source": "frontend/app/account/onboarding/ProfileOnboarding.tsx",
+          "sha256": "5b15fc2e21163dc3990eb43b8bdbe4cbe030f9bac17e62508ed20dc0511b9385"
         },
-        "frontend/tsconfig.json": {
-          "source": "frontend/tsconfig.json",
-          "sha256": "9b92cfa2e569828f8b7d14e89beadc88b56085d283976a571ca022aea0c8da23"
+        "frontend/app/account/onboarding/page.tsx": {
+          "source": "frontend/app/account/onboarding/page.tsx",
+          "sha256": "c5285dba11b1f47ed1466550e7637786eb2f9389d4022a7627c3321d6caab006"
+        },
+        "frontend/app/account/page.tsx": {
+          "source": "frontend/app/account/page.tsx",
+          "sha256": "1ff69ad3f27abd9764ff8215cd97c8f8b7e41f6fb081314d70fec20cb2c5ef49"
+        },
+        "frontend/app/account/photos/page.tsx": {
+          "source": "frontend/app/account/photos/page.tsx",
+          "sha256": "9702b97c8e4ddf61ce63060c550c51e00e4bc174ce588e13eb84a1efee0bf9da"
+        },
+        "frontend/app/account/profile/page.tsx": {
+          "source": "frontend/app/account/profile/page.tsx",
+          "sha256": "ed33dccdff1420c13181d74580b731938b220e068c71e86f3af0bc539953f8cc"
+        },
+        "frontend/app/account/ready/page.tsx": {
+          "source": "frontend/app/account/ready/page.tsx",
+          "sha256": "5e9c9253c3ebdb5938e9aa0e5febff9d2a6506a935ebe82497afaba24f58e609"
+        },
+        "frontend/app/account/safety/page.tsx": {
+          "source": "frontend/app/account/safety/page.tsx",
+          "sha256": "647738e92436cd6630fba08dba6202b3e2af93064f171c7d7f5f733ffbe09420"
+        },
+        "frontend/app/account/submissions/page.tsx": {
+          "source": "frontend/app/account/submissions/page.tsx",
+          "sha256": "9c5159fcc4b82edf87732cf79f3c4ebabf2abce1004c4061bcf142bc9b532125"
+        },
+        "frontend/app/auth-test/AuthTestClient.tsx": {
+          "source": "frontend/app/auth-test/AuthTestClient.tsx",
+          "sha256": "53bd0bdb8d288c964eeffd3daf341245609e20c897315f332f2e7591982aa2be"
+        },
+        "frontend/app/auth-test/page.tsx": {
+          "source": "frontend/app/auth-test/page.tsx",
+          "sha256": "34b5dd19e5e7b01b04a367d8cc5758f760235f0f0038aa1e553922243f5fbf2f"
+        },
+        "frontend/app/auth/callback/AuthCallback.tsx": {
+          "source": "frontend/app/auth/callback/AuthCallback.tsx",
+          "sha256": "f8e800660200bcc766f091900bc58f26b55b6c70896d9d771d2b4e93ae8c8bcc"
+        },
+        "frontend/app/auth/callback/page.tsx": {
+          "source": "frontend/app/auth/callback/page.tsx",
+          "sha256": "6873256fd4fd0c12da910de0757c8ecbf95244214a9b9c151b8182ebbff848fc"
+        },
+        "frontend/app/auth/confirm/page.tsx": {
+          "source": "frontend/app/auth/confirm/page.tsx",
+          "sha256": "0d7c1198a0a7c8d82fa598b9c8e5130cb185e819525229a9ba493b1595e04a28"
+        },
+        "frontend/app/auth/forgot-password/page.tsx": {
+          "source": "frontend/app/auth/forgot-password/page.tsx",
+          "sha256": "dfbbab6a7125a2c660bb9407330a4d304ea46c03570445cc575db944a354abd3"
+        },
+        "frontend/app/auth/recovery/Recovery.tsx": {
+          "source": "frontend/app/auth/recovery/Recovery.tsx",
+          "sha256": "5107e1efd2ea273059b3dbb18d941cdbde95378854af98618a7d215db2cb8199"
+        },
+        "frontend/app/auth/recovery/page.tsx": {
+          "source": "frontend/app/auth/recovery/page.tsx",
+          "sha256": "2a0a4cb0595a7a9f8920133ce5d4bb33ea486164ccc092d033661c14ec6e04bc"
+        },
+        "frontend/app/auth/verified/VerificationReturn.tsx": {
+          "source": "frontend/app/auth/verified/VerificationReturn.tsx",
+          "sha256": "708ef4c2177220442a35a2507480f7fe0a0af037d83d199cdde245943daa20d2"
+        },
+        "frontend/app/auth/verified/page.tsx": {
+          "source": "frontend/app/auth/verified/page.tsx",
+          "sha256": "0b29691f825178b851f820dbe4d87680b022d62e90d9106303812990e8fc3b49"
+        },
+        "frontend/app/components/AccountAuthChoices.tsx": {
+          "source": "frontend/app/components/AccountAuthChoices.tsx",
+          "sha256": "d0a5b81c2fdc20239a4525d988318cb58466958ee5952ea063894a49a4c9650b"
+        },
+        "frontend/app/components/AccountConversionPrompt.tsx": {
+          "source": "frontend/app/components/AccountConversionPrompt.tsx",
+          "sha256": "d9783c8672838d7d8e04bf60191cd16ff4f7de6425574c515ff5ae5de1eae0d4"
+        },
+        "frontend/app/components/AccountDeletion.tsx": {
+          "source": "frontend/app/components/AccountDeletion.tsx",
+          "sha256": "c95ec15ff3eec5e26ec36f3574cbd580d644215f357975f0a48abe1baf46b2c0"
+        },
+        "frontend/app/components/AccountDestinations.tsx": {
+          "source": "frontend/app/components/AccountDestinations.tsx",
+          "sha256": "d26dd9a4dd18a13201b6ce13bf3a3372159e539d9c655a88c00e2944b1dc4e5d"
+        },
+        "frontend/app/components/AccountEntryLink.tsx": {
+          "source": "frontend/app/components/AccountEntryLink.tsx",
+          "sha256": "9eaab515fd152af0eeaa08352e70c5cfc88b232ebe44a195d2c6e49c9b150c13"
+        },
+        "frontend/app/components/AccountShell.tsx": {
+          "source": "frontend/app/components/AccountShell.tsx",
+          "sha256": "7afd08a08240b60b698a1a2524fb1338657af4b6660cb0c958634f37feb5c3b1"
+        },
+        "frontend/app/components/AnalyticsConsent.tsx": {
+          "source": "frontend/app/components/AnalyticsConsent.tsx",
+          "sha256": "d8a7c41e256d24fbacb35f7260512b5e654cab7a3e16a0bf1751d0acd4fbdd43"
+        },
+        "frontend/app/components/AnalyticsExposure.tsx": {
+          "source": "frontend/app/components/AnalyticsExposure.tsx",
+          "sha256": "25c3dc9f7eed9b71bc31e6ee51a3b8f25d55f3581d3099bb8f8587930f67beb2"
+        },
+        "frontend/app/components/AnalyticsPreferences.tsx": {
+          "source": "frontend/app/components/AnalyticsPreferences.tsx",
+          "sha256": "7aaeb7153fc69f08c4aec85e8f6c3737400a13b1a789413448c82155c361bbde"
+        },
+        "frontend/app/components/AppleSignInButton.tsx": {
+          "source": "frontend/app/components/AppleSignInButton.tsx",
+          "sha256": "170562e1398492e0fe9f8d5323fd38f078bf2422dbe6a0032ca147c10f149c91"
+        },
+        "frontend/app/components/AuthEmailForm.tsx": {
+          "source": "frontend/app/components/AuthEmailForm.tsx",
+          "sha256": "2a772ffd47bc6ab4ca46362c0616f83ca47b41370b1ae3f958f6480c4a27dd2f"
+        },
+        "frontend/app/components/AuthProvider.tsx": {
+          "source": "frontend/app/components/AuthProvider.tsx",
+          "sha256": "57e6b6238d5c4e22ed9d9ec1e2fb5ca86e086d348cc93629292867a3105b4a1a"
+        },
+        "frontend/app/components/AwayDayScore.tsx": {
+          "source": "frontend/app/components/AwayDayScore.tsx",
+          "sha256": "846882658a1b94c8bb065e4ae0913169853f02a6ed2e2faacdadd5611b5cce69"
+        },
+        "frontend/app/components/DeleteTerracePhoto.tsx": {
+          "source": "frontend/app/components/DeleteTerracePhoto.tsx",
+          "sha256": "994aa847b4bc885ba0b40bb326805e4f9e35588b0f90e7199a937afc2eec683c"
+        },
+        "frontend/app/components/DestinationLink.tsx": {
+          "source": "frontend/app/components/DestinationLink.tsx",
+          "sha256": "0ddb2bc5d65748b6ae7751d614f958a561dce2fbc25587223be60cdd12c5b9d6"
+        },
+        "frontend/app/components/DiscoverShortlist.tsx": {
+          "source": "frontend/app/components/DiscoverShortlist.tsx",
+          "sha256": "188b2aa6855f993bcc92ede2abac61a849451eeb915ce888b1737d50b0214a46"
+        },
+        "frontend/app/components/Filters.tsx": {
+          "source": "frontend/app/components/Filters.tsx",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "frontend/app/components/FixtureCard.tsx": {
+          "source": "frontend/app/components/FixtureCard.tsx",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "frontend/app/components/FixtureDateTime.tsx": {
+          "source": "frontend/app/components/FixtureDateTime.tsx",
+          "sha256": "0e6a618786262c580dad9540ec9728ef7ee23baf6ae9541df94c617a63dbb8d7"
+        },
+        "frontend/app/components/FixtureDirections.tsx": {
+          "source": "frontend/app/components/FixtureDirections.tsx",
+          "sha256": "92b6eb29d1457e154e64ec8845f0a2df10d015aedf50993f78a7ccfab880badd"
+        },
+        "frontend/app/components/FixtureKnow.tsx": {
+          "source": "frontend/app/components/FixtureKnow.tsx",
+          "sha256": "302f6aafaadee565b9436f2179c9ed7553714bfcde1aac6201bb01aaca54acfc"
+        },
+        "frontend/app/components/FixtureMap.tsx": {
+          "source": "frontend/app/components/FixtureMap.tsx",
+          "sha256": "f28912c4587e22d04d7bbbfc9bd7e7f1dd69fc011d82f23694c2c89995078e81"
+        },
+        "frontend/app/components/FixtureOfficialActions.tsx": {
+          "source": "frontend/app/components/FixtureOfficialActions.tsx",
+          "sha256": "a8dc1e16569d1a3ddf2b59d8e99e9d124029e9cb80a2884a754c8bcfadd53641"
+        },
+        "frontend/app/components/FixturePhotoSharing.tsx": {
+          "source": "frontend/app/components/FixturePhotoSharing.tsx",
+          "sha256": "155b068aae3ed755398d66024d1a949959f17fc8abac362991f6a915be3e8c70"
+        },
+        "frontend/app/components/FixtureTeams.tsx": {
+          "source": "frontend/app/components/FixtureTeams.tsx",
+          "sha256": "00a270fe0d0c789ab60f663d8f5a63b86eac12784bbd4ebc19f7374f75aecc48"
+        },
+        "frontend/app/components/FixtureTickets.tsx": {
+          "source": "frontend/app/components/FixtureTickets.tsx",
+          "sha256": "c92614a2a4383e51a9cae03ac335bd2db5ec5c80d55f75243ae0505a8656c6a0"
+        },
+        "frontend/app/components/FootprintLeagues.tsx": {
+          "source": "frontend/app/components/FootprintLeagues.tsx",
+          "sha256": "20caa7aabbb7c8bf40b85b878495a9cfa0e90ba4e3656ba1af22b8d15e3ede2b"
+        },
+        "frontend/app/components/GoogleSignInButton.module.css": {
+          "source": "frontend/app/components/GoogleSignInButton.module.css",
+          "sha256": "76453d3212df3f6cc168ac483949782cee66de2a025a9a63b389ae9693112c1f"
+        },
+        "frontend/app/components/GoogleSignInButton.tsx": {
+          "source": "frontend/app/components/GoogleSignInButton.tsx",
+          "sha256": "c3fc9fa1461a7799085b7238a6e36c961120dd52711fdd46ab6400e85d9658bf"
+        },
+        "frontend/app/components/GroundMatchdays.tsx": {
+          "source": "frontend/app/components/GroundMatchdays.tsx",
+          "sha256": "3e9963138fa1fba1aa8f7df303904a0d7ed0882f08fb9b21e4b114f5c0da86e8"
+        },
+        "frontend/app/components/GroundPhotograph.tsx": {
+          "source": "frontend/app/components/GroundPhotograph.tsx",
+          "sha256": "8c37e49d94d292fbbe38c32b41e75f5fc45b6d7b54d410b6358be29962ed06fc"
+        },
+        "frontend/app/components/GuestExperience.tsx": {
+          "source": "frontend/app/components/GuestExperience.tsx",
+          "sha256": "df689cb2cebad7ad718d9953f807b117f2f469ded1aceadfbae47cce22612bbe"
+        },
+        "frontend/app/components/GuestPlanTransfer.tsx": {
+          "source": "frontend/app/components/GuestPlanTransfer.tsx",
+          "sha256": "9f2f31e9cf189a46a57a603ad2ea9c63d595b945bf4975b3db34f592fd597b80"
+        },
+        "frontend/app/components/Header.tsx": {
+          "source": "frontend/app/components/Header.tsx",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "frontend/app/components/HistoryActionIcon.tsx": {
+          "source": "frontend/app/components/HistoryActionIcon.tsx",
+          "sha256": "808b9f5b55c5de67df71daa6b5c4d83aff497d2dbbe17eef0fce22cc0e062a9d"
+        },
+        "frontend/app/components/HistoryConfirmation.tsx": {
+          "source": "frontend/app/components/HistoryConfirmation.tsx",
+          "sha256": "b5eacb91676c96e993f3c65c0368650c7209c04780e2c15dc0f869dca315ecf6"
+        },
+        "frontend/app/components/InterestedTab.tsx": {
+          "source": "frontend/app/components/InterestedTab.tsx",
+          "sha256": "550d7651ab7e8aa131a35adf01195ed72f422a6ffbba11f33b550bbf52bb95e9"
+        },
+        "frontend/app/components/LocationAutocomplete.tsx": {
+          "source": "frontend/app/components/LocationAutocomplete.tsx",
+          "sha256": "b1482c0d3d0d5d202321b11f3f2ef5e1c470bceb98550f05795cd9789acac177"
+        },
+        "frontend/app/components/LogoutButton.tsx": {
+          "source": "frontend/app/components/LogoutButton.tsx",
+          "sha256": "876e688f1c42966e5369f4f1213b8222592660313e091e567f6c6419ba7457fd"
+        },
+        "frontend/app/components/MapDirections.tsx": {
+          "source": "frontend/app/components/MapDirections.tsx",
+          "sha256": "88a5786f5b178bb69b1657880232a46537185be41c2183f3ab0b28bd5debcc61"
+        },
+        "frontend/app/components/MapFixtureActions.module.css": {
+          "source": "frontend/app/components/MapFixtureActions.module.css",
+          "sha256": "4e871457d0cc38a38374f2c2d57bc5ee6401f703af12e36bd94a14bc30557b08"
+        },
+        "frontend/app/components/MapFixtureActions.tsx": {
+          "source": "frontend/app/components/MapFixtureActions.tsx",
+          "sha256": "549b181d67380eaf979cfe127686f1b9138dae9cc7620893eabe28accadfec34"
+        },
+        "frontend/app/components/MatchdayHighlights.tsx": {
+          "source": "frontend/app/components/MatchdayHighlights.tsx",
+          "sha256": "2b9d69cadac869e1c6894ded466acb5330bd3f1f9f85b684e0c3aad3b28c2274"
+        },
+        "frontend/app/components/MatchdayTips.tsx": {
+          "source": "frontend/app/components/MatchdayTips.tsx",
+          "sha256": "842b9dd4c915aec2c210c897eae0cbc5edc6124ede3e16057adf609ad0a4f13a"
+        },
+        "frontend/app/components/ModeratorAttentionDot.tsx": {
+          "source": "frontend/app/components/ModeratorAttentionDot.tsx",
+          "sha256": "137855279976a3b23552697fefd22a0f51f514e09068fad46d8c7306a341b46b"
+        },
+        "frontend/app/components/Navigation.tsx": {
+          "source": "frontend/app/components/Navigation.tsx",
+          "sha256": "793f8b014531f6b51978c47271c646358429625e218d265a0e67c1522f94bf60"
+        },
+        "frontend/app/components/NearbyFixtureCarousel.tsx": {
+          "source": "frontend/app/components/NearbyFixtureCarousel.tsx",
+          "sha256": "ed7d3f67654106c16f5cf358dd7c0d97637a69b45e5dcc5daba5f72c9b8a933a"
+        },
+        "frontend/app/components/OwnPhotoSubmissions.tsx": {
+          "source": "frontend/app/components/OwnPhotoSubmissions.tsx",
+          "sha256": "d74500d47f3c786dd51b15f64763fb49a36745bd90d249245f5fcdc24038eb30"
+        },
+        "frontend/app/components/PassportGroundRating.tsx": {
+          "source": "frontend/app/components/PassportGroundRating.tsx",
+          "sha256": "bebfa6c3b6e297994d194c5a74b4a59a03851dd978a60811dcde926e13cd0b8b"
+        },
+        "frontend/app/components/PasswordUpdateForm.tsx": {
+          "source": "frontend/app/components/PasswordUpdateForm.tsx",
+          "sha256": "084b20b82254ede8ab897781dbd721f3894be97af69264e3deb41661d2f2ab0a"
+        },
+        "frontend/app/components/PersonalGroundMap.tsx": {
+          "source": "frontend/app/components/PersonalGroundMap.tsx",
+          "sha256": "5e4c648fec27242270799cfdb64466e284a7031e6edf8de2d9f8fcce26f15086"
+        },
+        "frontend/app/components/PrivacyContent.tsx": {
+          "source": "frontend/app/components/PrivacyContent.tsx",
+          "sha256": "f047f6dfcaa9e29a800e5d8dfd325670f83aeda9958834b82a882cf3144fc579"
+        },
+        "frontend/app/components/ProfilePrompt.tsx": {
+          "source": "frontend/app/components/ProfilePrompt.tsx",
+          "sha256": "8278e1ab866cbd0610af5435d8c7f616f4aa653b7db95e133c3a72c1ee7ee700"
+        },
+        "frontend/app/components/ProfileScreen.tsx": {
+          "source": "frontend/app/components/ProfileScreen.tsx",
+          "sha256": "52152bae68e04e229f5301e1c15ad1e26115626a4ec89692a5ea0ac287e0a9ac"
+        },
+        "frontend/app/components/SearchBar.tsx": {
+          "source": "frontend/app/components/SearchBar.tsx",
+          "sha256": "ebaca32284731fbd0aa78ab41b874abbc18bb6059d7bb07c740c3f98efbc3923"
+        },
+        "frontend/app/components/TeamBadge.tsx": {
+          "source": "frontend/app/components/TeamBadge.tsx",
+          "sha256": "99f5e5ae0eddeca11005df6d6ff61f097b08fc82d5d35a89c031086dbcb22030"
+        },
+        "frontend/app/components/TerraceFixtureGallery.tsx": {
+          "source": "frontend/app/components/TerraceFixtureGallery.tsx",
+          "sha256": "9c2cef001d4eb53ace20f24f516bd2d5d5e97b002a1344988d903a874b7db445"
+        },
+        "frontend/app/components/TerraceModeration.tsx": {
+          "source": "frontend/app/components/TerraceModeration.tsx",
+          "sha256": "4666d428d041bbbbb82a0dc84bd7ae47b15bc5952cfcd277584ba990e0f8e3e0"
+        },
+        "frontend/app/components/TerracePhotoPreview.tsx": {
+          "source": "frontend/app/components/TerracePhotoPreview.tsx",
+          "sha256": "dfa5f8eb3951d4a608e9d075f5075ce24adebf93f8f394d7cbc6f8d64ab03175"
+        },
+        "frontend/app/components/TerracePhotoSubmission.tsx": {
+          "source": "frontend/app/components/TerracePhotoSubmission.tsx",
+          "sha256": "7c0b512b84715cf6e4ed7bc1a463c2f6b31b2d845318cf0610c8ab323e731606"
+        },
+        "frontend/app/components/TerracePhotoView.tsx": {
+          "source": "frontend/app/components/TerracePhotoView.tsx",
+          "sha256": "63c86fcb44f18b9f32f1870e910d4e455b08cccc10c6a7c0119b47d0eb6891c5"
+        },
+        "frontend/app/components/TerracePublicGallery.tsx": {
+          "source": "frontend/app/components/TerracePublicGallery.tsx",
+          "sha256": "acfa0febdae2a6cda7e8d76641aed9a2a8da9630a2ceb2dad44ef4a1e7d943e9"
+        },
+        "frontend/app/components/TipReviews.tsx": {
+          "source": "frontend/app/components/TipReviews.tsx",
+          "sha256": "0be6c95c5681dc1c5b9bb56ace1c8af96d192924bc4ddbacb421d1ada764a269"
+        },
+        "frontend/app/components/VenueGuide.tsx": {
+          "source": "frontend/app/components/VenueGuide.tsx",
+          "sha256": "cfa09385745f4efdd725abdf0ed5a0c0d2d25c65642204de6d89b3e0003abc5e"
+        },
+        "frontend/app/components/VenueHeader.tsx": {
+          "source": "frontend/app/components/VenueHeader.tsx",
+          "sha256": "d139953da572726dd66a3b858ea5e3987908006a4618e935ee8acc3d75a7f863"
+        },
+        "frontend/app/components/VisitedTab.tsx": {
+          "source": "frontend/app/components/VisitedTab.tsx",
+          "sha256": "a93f7738c0579fb4e73f39f77fa42c45615df40f0020d5dc6afabad987895f16"
+        },
+        "frontend/app/components/WorthTheTrip.tsx": {
+          "source": "frontend/app/components/WorthTheTrip.tsx",
+          "sha256": "9b6513a543a68e7945b75f6f2526c8088b3177f40d0ce6733adfce90a0578d1b"
+        },
+        "frontend/app/components/groundMarkerIcon.ts": {
+          "source": "frontend/app/components/groundMarkerIcon.ts",
+          "sha256": "55f68ee36b2a6db3c9734b0e58a2a5400911a01dd5087593b6d2f4b07005e4f9"
+        },
+        "frontend/app/components/useGuestPlans.ts": {
+          "source": "frontend/app/components/useGuestPlans.ts",
+          "sha256": "d38bc0e3f94f2bac87d9874d17e49717001f5488c521a98b9cf129dce7029a67"
+        },
+        "frontend/app/components/usePhotoModerationCapability.ts": {
+          "source": "frontend/app/components/usePhotoModerationCapability.ts",
+          "sha256": "ffb6554236c8794645508da6af883a7cadbe2b2ecce985f80fb93f0c57c599c5"
         },
         "frontend/app/favicon.ico": {
           "source": "frontend/app/favicon.ico",
           "sha256": "37629103dab9197a9d3b902a2ed6d19735ad7192d2410fa3ab93815fd1144460"
         },
+        "frontend/app/fixture/[fixtureId]/page.tsx": {
+          "source": "frontend/app/fixture/[fixtureId]/page.tsx",
+          "sha256": "9413004f48b5ac9dfda57ca17166c4dbb4492e6777c8c9efa2a2dfdabcb076bf"
+        },
+        "frontend/app/fonts/google-sans-OFL.txt": {
+          "source": "frontend/app/fonts/google-sans-OFL.txt",
+          "sha256": "65ca17f235e1d9adaf2e25fd14d0929c75521ac1e063a48d6824a8e7b7e4466a"
+        },
+        "frontend/app/fonts/google-sans-medium.ttf": {
+          "source": "frontend/app/fonts/google-sans-medium.ttf",
+          "sha256": "81af36b42b8c5f66fb29fe04995d43ba3c6589b62ad34e9fe428fb2c162715a5"
+        },
+        "frontend/app/from-the-terraces/page.tsx": {
+          "source": "frontend/app/from-the-terraces/page.tsx",
+          "sha256": "af333217b2030e186811b2ec1243fda2fd5a976d9548493caaea95a3b3110157"
+        },
         "frontend/app/globals.css": {
           "source": "frontend/app/globals.css",
-          "sha256": "6cec28b0376d95a8e0c12be3e7b25c1b177c200fb34887d542674e6aa1df3bb4"
+          "sha256": "7c15e7b4094fb5d2efe0486cf5c66ca7d57816a482012aa7b6550f5738287ba9"
+        },
+        "frontend/app/interested/page.tsx": {
+          "source": "frontend/app/interested/page.tsx",
+          "sha256": "035da2c140823766628a80d20dd62457b49e01f5cb93e60b3bf41c0d52401239"
         },
         "frontend/app/layout.tsx": {
           "source": "frontend/app/layout.tsx",
-          "sha256": "2e40d4a7d585444e9b5b46e9d3ea5214cf200e4e3e250caa7bf2ffe5c8eef629"
+          "sha256": "776c74d36a55bf711c6a3b574035336efe6b855df56490e89b21b5e06834ab87"
+        },
+        "frontend/app/my-football/page.tsx": {
+          "source": "frontend/app/my-football/page.tsx",
+          "sha256": "0cc0f8dcec4f1e14cecb52012f8d8f9e76f591ddf950d45ce650a410eaa26688"
+        },
+        "frontend/app/my-stadiums/page.tsx": {
+          "source": "frontend/app/my-stadiums/page.tsx",
+          "sha256": "f65d928bc8aed2d01ea5795c5a6914a5dea31f2f2505a6463d23481e2b0f5837"
         },
         "frontend/app/page.tsx": {
           "source": "frontend/app/page.tsx",
-          "sha256": "190c720c416c3b8be44e6d317f44e7b00d38287dc01f926c3acb88b96933d6f3"
+          "sha256": "678f9c231e6ee6e4079edc79b31c35dcfd6374fdc3d95f895344ee1bebb9b0c5"
+        },
+        "frontend/app/privacy/page.tsx": {
+          "source": "frontend/app/privacy/page.tsx",
+          "sha256": "4231d3b2434c5f15434f5641a42b4d0c592a90644d8808df62fd04081fb7ab0d"
+        },
+        "frontend/app/services/api.ts": {
+          "source": "frontend/app/services/api.ts",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "frontend/app/signin/SigninForm.tsx": {
+          "source": "frontend/app/signin/SigninForm.tsx",
+          "sha256": "91203240f1549a57e14bce70f21a520dee1270f23d4200875842127943970fb3"
+        },
+        "frontend/app/signin/page.tsx": {
+          "source": "frontend/app/signin/page.tsx",
+          "sha256": "28904c6289f7006d7016356489f944b3b43361c1cd0ba723cba1c0358adb4527"
+        },
+        "frontend/app/signup/SignupForm.tsx": {
+          "source": "frontend/app/signup/SignupForm.tsx",
+          "sha256": "843364219cdf0e2be12ce9c5565394a3bb9977c07af5a24290195bbeeab22fd1"
+        },
+        "frontend/app/signup/page.tsx": {
+          "source": "frontend/app/signup/page.tsx",
+          "sha256": "08504e88fae874262711f3f1065668748be5d36bfccf062babcd76e6e8d72561"
+        },
+        "frontend/app/support/page.tsx": {
+          "source": "frontend/app/support/page.tsx",
+          "sha256": "7f410b277d3a99ecf5a1e6a81e8da13efba136fc7bc87eef86532b5dfdaccf0c"
+        },
+        "frontend/app/types/fixture.ts": {
+          "source": "frontend/app/types/fixture.ts",
+          "sha256": "c3bfb557b683b1142019192440cae8b97126f8030aea727c8ac752627b1739a8"
+        },
+        "frontend/app/types/grounds.ts": {
+          "source": "frontend/app/types/grounds.ts",
+          "sha256": "53f0ca1bef33b67385faf9674c9a5c05819fea6286e252dfc194caf1385957b0"
+        },
+        "frontend/app/types/interested.ts": {
+          "source": "frontend/app/types/interested.ts",
+          "sha256": "55b5d1cae592d911bb0f580ddc9a289ef29151f2d97a3c31d6f654758404913e"
+        },
+        "frontend/app/venue/[venueId]/page.tsx": {
+          "source": "frontend/app/venue/[venueId]/page.tsx",
+          "sha256": "85d11120173b1fc84beca698728ac4f9b74965ee9f26b28956a03eef8b364db2"
+        },
+        "frontend/eslint.config.mjs": {
+          "source": "frontend/eslint.config.mjs",
+          "sha256": "870f1adccecf3051cbcd9fd307cef51d7633cf510979c181a81f4b1797273493"
+        },
+        "frontend/lib/acceptance-presentation.test.ts": {
+          "source": "frontend/lib/acceptance-presentation.test.ts",
+          "sha256": "5f5aae9233fa2c1c85360e8cb07aba558e1e5b0953f0ab1c26d594f282e8555b"
         },
         "frontend/lib/account-conversion-checkpoint.ts": {
           "source": "frontend/lib/account-conversion-checkpoint.ts",
-          "sha256": "cec9f77796a0ad93f69743f2fc9d474a53741c6ce9596865229323ac994bdf0e"
+          "sha256": "8310f8f99d0bb16d07faac63cbac8ea761ed4828919bb2241cf2c93512889842"
         },
         "frontend/lib/analytics.test.ts": {
           "source": "frontend/lib/analytics.test.ts",
-          "sha256": "f60452c4e3a2635d3bbd4a5398a2d07224f5fd5274e08da2505093fac062bc74"
+          "sha256": "6be76a7287dba9ec61c832dfbb0b59a1e4ab35944ad02915392e6dbc7b614d01"
         },
         "frontend/lib/analytics.ts": {
           "source": "frontend/lib/analytics.ts",
-          "sha256": "91fd9dc3e17436561076d27c436c6049e497af50acab3d58b06d6b007fd3ffcc"
+          "sha256": "381bb131796edc82304faeeb46bf792b5734d63d32002c58bdb4d73ed93cbb20"
+        },
+        "frontend/lib/api-error.test.ts": {
+          "source": "frontend/lib/api-error.test.ts",
+          "sha256": "574e00d569a4a9902c8e9836e3731008fc90f4f3fd0f3bf7941ff4421699807d"
         },
         "frontend/lib/api-error.ts": {
           "source": "frontend/lib/api-error.ts",
-          "sha256": "44a97d21122b647313e3b7a7b3bd486c71823a52ad06421905e8af61d5486507"
+          "sha256": "c4a23a8111958c494f9d962b50fa7e7f9a943241572ea666d7173f0d435cc019"
         },
         "frontend/lib/api.ts": {
           "source": "frontend/lib/api.ts",
-          "sha256": "dc1dbc2110ced7f3f87256444080ef5522629b2cea0f18d858c081e9fd37db08"
+          "sha256": "ff29eddadb8312dc1536d79630409d8d372de2773567de5336316dccd3a0f245"
+        },
+        "frontend/lib/apple-signin.ts": {
+          "source": "frontend/lib/apple-signin.ts",
+          "sha256": "bad0baec9ce5212e80fd629f1ba835c4216ce6f615a1c084f5ba0c2ce707c649"
         },
         "frontend/lib/attendance-eligibility.test.ts": {
           "source": "frontend/lib/attendance-eligibility.test.ts",
@@ -3147,13 +3579,17 @@
           "source": "frontend/lib/attendance-eligibility.ts",
           "sha256": "2b5f240cea82f22d853728ada3f08055731db573c1454f922542820b1701f67f"
         },
+        "frontend/lib/auth-entry-capabilities.test.ts": {
+          "source": "frontend/lib/auth-entry-capabilities.test.ts",
+          "sha256": "cd357273642133e66f3bf2b48cf7516e045928880328c09a0ae45edda161630a"
+        },
         "frontend/lib/auth-flow.test.ts": {
           "source": "frontend/lib/auth-flow.test.ts",
-          "sha256": "aa46904266c8d23743cdf5479cba7253d6792500ce52ee2ecc81d51fb3bc74e7"
+          "sha256": "a32df4207f487308dc19c28f522fbb72c3bfb735084874eed82f09adffe21c19"
         },
         "frontend/lib/auth-flow.ts": {
           "source": "frontend/lib/auth-flow.ts",
-          "sha256": "88a81faba8ef585296264be802c1e9525a8f9b9c24db1c018ff09105aaa9c17d"
+          "sha256": "e3cdb6c0a96e09d94d1bf37b9382a8aae56642e5e364754958f23584d3d9361d"
         },
         "frontend/lib/auth-reliability.test.ts": {
           "source": "frontend/lib/auth-reliability.test.ts",
@@ -3163,6 +3599,10 @@
           "source": "frontend/lib/auth-reliability.ts",
           "sha256": "555396ee4348f98720798ac6a9f72167f0a438e9765b1f8934b41e4df0baff2a"
         },
+        "frontend/lib/build12-cleanup.test.ts": {
+          "source": "frontend/lib/build12-cleanup.test.ts",
+          "sha256": "cae55554c43af9c78ab821480449d5b3e6ffcd4189b268ddc3b6787087cbc584"
+        },
         "frontend/lib/competitionGrouping.test.ts": {
           "source": "frontend/lib/competitionGrouping.test.ts",
           "sha256": "4b0b4f8081cf216b1a51ddd8f1b6d7cbf5fd775ab521a06454017bf1377f081d"
@@ -3171,9 +3611,25 @@
           "source": "frontend/lib/competitionGrouping.ts",
           "sha256": "be6084381fdbe600928092c20c271516bceee7b19fca2070b51dbcfab0a0c5a3"
         },
+        "frontend/lib/current-location.ts": {
+          "source": "frontend/lib/current-location.ts",
+          "sha256": "db936de53cc070429cd0f61be2c95a990fdffe75f58aace03354b434d83cbd72"
+        },
+        "frontend/lib/discover-state.test.ts": {
+          "source": "frontend/lib/discover-state.test.ts",
+          "sha256": "664aaef29645c8d7ba07e45ed20b449a8c6bfded4630c0baf08f53fe99262795"
+        },
+        "frontend/lib/discover-state.ts": {
+          "source": "frontend/lib/discover-state.ts",
+          "sha256": "9dc75bde6bd1d4bbce6274d2133bd0a6cb89e36fb2152fcf14816e6f40f29da5"
+        },
         "frontend/lib/discoverMapTiles.ts": {
           "source": "frontend/lib/discoverMapTiles.ts",
           "sha256": "2ba6f4bc2d18f7756ee2752b9ed9f8d34a60746397481300d9f0321d964d03e9"
+        },
+        "frontend/lib/email-verification.test.ts": {
+          "source": "frontend/lib/email-verification.test.ts",
+          "sha256": "24a105e3e8675c9fd7e3fbad324d2606c3525fc4e47bfcd8dbb038ecec068b2b"
         },
         "frontend/lib/email-verification.ts": {
           "source": "frontend/lib/email-verification.ts",
@@ -3181,19 +3637,19 @@
         },
         "frontend/lib/fixture-directions.test.ts": {
           "source": "frontend/lib/fixture-directions.test.ts",
-          "sha256": "0757c1b990ab53769695f62bb045892be70dbfe420c1ab6a995d4fa590921e97"
+          "sha256": "a613b7f0b5e05bdf919721bdddd6529080b1ba7b75c34ba427682266da998c0d"
         },
         "frontend/lib/fixture-editorial.test.ts": {
           "source": "frontend/lib/fixture-editorial.test.ts",
-          "sha256": "a6d3bd2125aee31f4464e271a384ac6923e8d71eb19209f0f7462f67b0784699"
+          "sha256": "d8239386836eade27ac135b8973237698daa0191c94b03a718e93a6403a6a88a"
         },
         "frontend/lib/fixture-format.test.ts": {
           "source": "frontend/lib/fixture-format.test.ts",
-          "sha256": "a95f122e9f11f8914f4c9bb83ef5d0948935d652bc71177e88e61a90862037d3"
+          "sha256": "52cb6d6a3e3dd7c71facce95ea44d3480e99fd39e9ebd005fceae4938594007a"
         },
         "frontend/lib/fixture-format.ts": {
           "source": "frontend/lib/fixture-format.ts",
-          "sha256": "51cd69ee8bddfb9712ad241e5868547c05f4159795021f229fa070e71c26e801"
+          "sha256": "52f43901c1ef16a89dc52799eb372c6437cc71fb8ae0ff656b873436a2dad4fc"
         },
         "frontend/lib/fixture-kickoff.test.ts": {
           "source": "frontend/lib/fixture-kickoff.test.ts",
@@ -3205,7 +3661,7 @@
         },
         "frontend/lib/fixture-official-actions.test.ts": {
           "source": "frontend/lib/fixture-official-actions.test.ts",
-          "sha256": "d01a9f12b09f37afa009437ffcc5d69afeec306e3c6717eeed585c2b62992661"
+          "sha256": "97d576300201c2fc5379934bb7a763646b607ba007ca316d0c4742a2529be682"
         },
         "frontend/lib/fixture-status.ts": {
           "source": "frontend/lib/fixture-status.ts",
@@ -3221,11 +3677,11 @@
         },
         "frontend/lib/fixtureDiscovery.test.ts": {
           "source": "frontend/lib/fixtureDiscovery.test.ts",
-          "sha256": "5052c83fcac0d51f0c0cf9fbe0c2b67812295d1c4d0b5b65df092b9de46bd975"
+          "sha256": "873cd45050ed95cb997c8e430476673e471547f06b72867bfeb029a7e21f7000"
         },
         "frontend/lib/fixtureDiscovery.ts": {
           "source": "frontend/lib/fixtureDiscovery.ts",
-          "sha256": "e0df62c6affdcdd131939608aa717856aec56a69a42fc9663d923df408c35970"
+          "sha256": "d9f5d08caea24e8b4177e9fd4607f64f1d8dc432250d35912b73cab10864ad57"
         },
         "frontend/lib/fixtureType.test.ts": {
           "source": "frontend/lib/fixtureType.test.ts",
@@ -3241,11 +3697,15 @@
         },
         "frontend/lib/football-footprint.ts": {
           "source": "frontend/lib/football-footprint.ts",
-          "sha256": "5d9a03cf411b816efca2bd29c944c694b975cd252a3d6745eb1c4a8ebd82fae9"
+          "sha256": "63767170c1576380cf1d0507052bea5501f8387f5bd414d3940b266a14759ba3"
+        },
+        "frontend/lib/footprint-current-season.test.ts": {
+          "source": "frontend/lib/footprint-current-season.test.ts",
+          "sha256": "1471c0d5365b7483b6f30dbb771a349bbaf4248030209e014c1ed664b81aaf29"
         },
         "frontend/lib/google-signin.test.ts": {
           "source": "frontend/lib/google-signin.test.ts",
-          "sha256": "5ba403fb4dbf895897497ec08d11eb1fe809de53b79ac3940adaebf2983e4e9c"
+          "sha256": "3cd9f84090ab68ff35eaa7abab4b790610f51b0b136d102cb7a5e6e9043e56dd"
         },
         "frontend/lib/google-signin.ts": {
           "source": "frontend/lib/google-signin.ts",
@@ -3267,9 +3727,25 @@
           "source": "frontend/lib/ground-photographs.ts",
           "sha256": "af2a26cbe1700decf5b74aa42f44145fd95b5136110facee7005b8e6757fba02"
         },
+        "frontend/lib/guest-discovery.test.ts": {
+          "source": "frontend/lib/guest-discovery.test.ts",
+          "sha256": "2251b5c42f5c5f178e06abf5aa664abd9484713de18ccd7f90615f88568261fe"
+        },
+        "frontend/lib/guest-discovery.ts": {
+          "source": "frontend/lib/guest-discovery.ts",
+          "sha256": "9dad168c98d09551b4e839c2b32db8ef6924a797d44129e2b4733dfd6bb4cf74"
+        },
+        "frontend/lib/guest-plans.test.ts": {
+          "source": "frontend/lib/guest-plans.test.ts",
+          "sha256": "b7343566123b3df251d8fbd77ebd02df920a75869d4ba07b45adb5e6479511c8"
+        },
+        "frontend/lib/guest-plans.ts": {
+          "source": "frontend/lib/guest-plans.ts",
+          "sha256": "abd4d1f2879d8a62364ceed7dd7b1416ff71129a0de3db2bd8ab9fd51846077f"
+        },
         "frontend/lib/know-v1.test.ts": {
           "source": "frontend/lib/know-v1.test.ts",
-          "sha256": "36ebdf0f5844bb1b71b9ebbd067a8a8d8c1c34a73cfe33ee6e11c389d7cb3793"
+          "sha256": "f83f6001235fc11bc6a3bbe1a1582f253af463317671b8bd7c7a5405ed95d5ac"
         },
         "frontend/lib/know-v1.ts": {
           "source": "frontend/lib/know-v1.ts",
@@ -3281,7 +3757,11 @@
         },
         "frontend/lib/location-autocomplete.ts": {
           "source": "frontend/lib/location-autocomplete.ts",
-          "sha256": "b255461083c3cf7005758a290e7e60175d24ce61faed49cc42152866ad39b0c5"
+          "sha256": "d1a61ab13a62fd1dafe30c1626d91528cd4a23f2ffef6d98251b573f1c8b9fa0"
+        },
+        "frontend/lib/map-destination.ts": {
+          "source": "frontend/lib/map-destination.ts",
+          "sha256": "1a8fd4a0f453384275b3a4fd798677c6cd47837a5e25905f4ece1e3fafecb55c"
         },
         "frontend/lib/map-fixture-actions.test.ts": {
           "source": "frontend/lib/map-fixture-actions.test.ts",
@@ -3305,11 +3785,11 @@
         },
         "frontend/lib/matchdays.ts": {
           "source": "frontend/lib/matchdays.ts",
-          "sha256": "f534937b9758914734cc2c2adcd29000740c1b37984fe3ce8edbe91cbbd1cd39"
+          "sha256": "2163a1abc6b2e34ec89d56dc4759c5da729543dc24aedc80af17fa57a84893af"
         },
         "frontend/lib/my-grounds.test.ts": {
           "source": "frontend/lib/my-grounds.test.ts",
-          "sha256": "889e8e29fbf00a94f52c2caeb3a6c3a2c8ea71b75f00114ed57b214ebff2429f"
+          "sha256": "5608fe30d5179eafec80a1fe76a1db2fe3ba504c44d3f4176a1ee9f8b613a666"
         },
         "frontend/lib/my-grounds.ts": {
           "source": "frontend/lib/my-grounds.ts",
@@ -3317,23 +3797,51 @@
         },
         "frontend/lib/navigation-hydration.test.ts": {
           "source": "frontend/lib/navigation-hydration.test.ts",
-          "sha256": "c596b64be666383e3c827d50ee2989fcc9e5179bda4daf4e16460367814e7b1b"
+          "sha256": "19ff93844a9c505d3c4d1b30528b8d3576a962187aa8ea10cf19ce110b7eb879"
+        },
+        "frontend/lib/navigation-scroll.ts": {
+          "source": "frontend/lib/navigation-scroll.ts",
+          "sha256": "74558ef40e063ee37539a41d061ef822268fa041b10c675314931c25cbaf47ea"
         },
         "frontend/lib/official-channels.ts": {
           "source": "frontend/lib/official-channels.ts",
           "sha256": "2de596f9ebc8a35e39a8e9eb06dfdc85e371533b443b1d7332a363b4796320ac"
         },
+        "frontend/lib/passport-progress.test.ts": {
+          "source": "frontend/lib/passport-progress.test.ts",
+          "sha256": "5063fbf9ead542b6f9b05389eb3e04735f2520f68fc5aabf1ccabc3a4d49b2d6"
+        },
         "frontend/lib/pending-auth-action.test.ts": {
           "source": "frontend/lib/pending-auth-action.test.ts",
-          "sha256": "d0de631c36bbfa7b09fb35a102ef72a62a58c97467e207645d01997f86d1e3e6"
+          "sha256": "6172c77d0e3929e98bde44266d4c24d20dbf00f017c1081fd3360d6b892c80a9"
         },
         "frontend/lib/pending-auth-action.ts": {
           "source": "frontend/lib/pending-auth-action.ts",
           "sha256": "24110dc7903be3e50d7054bbd8bb55be910e14c2b67ffce3cfcbc7dff1a605ad"
         },
+        "frontend/lib/personal-history.ts": {
+          "source": "frontend/lib/personal-history.ts",
+          "sha256": "bb9ee50de6a90324e07b7a2c7a7087262919a89216195e85fd718175672421e6"
+        },
+        "frontend/lib/photo-submissions.test.ts": {
+          "source": "frontend/lib/photo-submissions.test.ts",
+          "sha256": "8299b7f1c57d545cad81b34b4ff38bcef52b10daf4412676ce3f940a077ea256"
+        },
+        "frontend/lib/photo-submissions.ts": {
+          "source": "frontend/lib/photo-submissions.ts",
+          "sha256": "870806c65d4f8d4e1e2d314d3e774fe7eeb5aeea81f56c204c8752cf1228d47c"
+        },
+        "frontend/lib/poi-destination.test.ts": {
+          "source": "frontend/lib/poi-destination.test.ts",
+          "sha256": "9a46e90c2c1bb625fd6b5495245fa8ea02ca11a7203b499f5185259890161f55"
+        },
+        "frontend/lib/poi-destination.ts": {
+          "source": "frontend/lib/poi-destination.ts",
+          "sha256": "d5084c9b7752afae48628d3a83988729d09a5338a1ca282ebe79811066314221"
+        },
         "frontend/lib/supabase.ts": {
           "source": "frontend/lib/supabase.ts",
-          "sha256": "64cfb82f1cf11a0700189a9928977e2397e3cfdc4bb6d0007fada906effb32ec"
+          "sha256": "242f730e9bbfc5312c7cffc84db5dbd95fe93dba65643eb171551d759d5b3b3e"
         },
         "frontend/lib/team-badge.test.ts": {
           "source": "frontend/lib/team-badge.test.ts",
@@ -3385,7 +3893,19 @@
         },
         "frontend/lib/terraces.ts": {
           "source": "frontend/lib/terraces.ts",
-          "sha256": "d1f9184d1202ccc2f18a688a617037766832df14cafba0322c1f3d648c00cd01"
+          "sha256": "0b96fd6c5e02734bbb05a8de3808a30448fb8fb102bee1e108527664f150edf8"
+        },
+        "frontend/lib/ticket-sources.test.ts": {
+          "source": "frontend/lib/ticket-sources.test.ts",
+          "sha256": "23718e25ba6b74ec52664a020886d70271999af9afc12e2f40d03d45801f914b"
+        },
+        "frontend/lib/ticket-sources.ts": {
+          "source": "frontend/lib/ticket-sources.ts",
+          "sha256": "b4b90722d5142397589c4179792758fcfdf87513bdd76a934735b1707da07ddd"
+        },
+        "frontend/lib/use-device-day.ts": {
+          "source": "frontend/lib/use-device-day.ts",
+          "sha256": "f826cfa133a0a094b08412f3e29dfda8084d5516a006476629d9185a9d83b432"
         },
         "frontend/lib/use-email-cooldown.ts": {
           "source": "frontend/lib/use-email-cooldown.ts",
@@ -3393,11 +3913,11 @@
         },
         "frontend/lib/venue-guide.test.ts": {
           "source": "frontend/lib/venue-guide.test.ts",
-          "sha256": "1c2f31017f0582585f42a43b6a4a4c9d9d6e768e48dabceb1713e163a01d0bdc"
+          "sha256": "89721e095954816f3cfc0f55ba528233e88cdf0f16734693ad74f0b84de5cfe3"
         },
         "frontend/lib/venue-guide.ts": {
           "source": "frontend/lib/venue-guide.ts",
-          "sha256": "ff3a6ca8a1b595053b09fa0437990f648e4278889bb999f101a1d06e501aac38"
+          "sha256": "9391f4a6a0b7710546e6efb433b8fa514fdfd6535a8d8f8ef14099f1a38e5acd"
         },
         "frontend/lib/visited-marker.test.ts": {
           "source": "frontend/lib/visited-marker.test.ts",
@@ -3406,6 +3926,50 @@
         "frontend/lib/worthTheTrip.ts": {
           "source": "frontend/lib/worthTheTrip.ts",
           "sha256": "170f38e9e068879eb6dc5c9f4970bad8fbf2ea34bdb2c2006e1a9234921326ff"
+        },
+        "frontend/next.config.ts": {
+          "source": "frontend/next.config.ts",
+          "sha256": "df8cf931e325b5ca4fd454c71b2d1e69fe87c12163de451124adde395629ba8c"
+        },
+        "frontend/package-lock.json": {
+          "source": "frontend/package-lock.json",
+          "sha256": "d60276a83d423f3c8b0a5926abcafb881b891c9e99ec334fec80be8c9f7c3d69"
+        },
+        "frontend/package.json": {
+          "source": "frontend/package.json",
+          "sha256": "ea2f6ca5acb6baea19743e6bf51bdf815cd22975df87c94de7cc005682c13e76"
+        },
+        "frontend/postcss.config.mjs": {
+          "source": "frontend/postcss.config.mjs",
+          "sha256": "dfac7ac2d86d326a0e5adb024e7943c181393ed17a5fcb8f0315b24c7da6ddde"
+        },
+        "frontend/public/apple-signin-logo.png": {
+          "source": "frontend/public/apple-signin-logo.png",
+          "sha256": "43c22306ee0209137630d1c5a4de504ddaefff7bf8749e0dd84841c183ff20ad"
+        },
+        "frontend/public/brand/matchgoer-ball-mark-512.png": {
+          "source": "frontend/public/brand/matchgoer-ball-mark-512.png",
+          "sha256": "7ab5edf4fba32f0fe6a9861580f81d137766a3865d0977c437858ba50ddd98fe"
+        },
+        "frontend/public/brand/matchgoer-social-preview.png": {
+          "source": "frontend/public/brand/matchgoer-social-preview.png",
+          "sha256": "5bc5db3772a1b6d7060f52dd4720250e5a55cfa5c07cd3d11058bed59f988807"
+        },
+        "frontend/public/brand/matchgoer-wordmark-320w.png": {
+          "source": "frontend/public/brand/matchgoer-wordmark-320w.png",
+          "sha256": "6625f0b74abb34515f66077399e7bb833423ac7e1f5cd642a722cd7b3c57cb55"
+        },
+        "frontend/public/brand/matchgoer-wordmark-640w.png": {
+          "source": "frontend/public/brand/matchgoer-wordmark-640w.png",
+          "sha256": "0473fb6cffa0eb62d7ad99ec93a5e8d12164b8bee0a3f0a267c1c8e8a19e4ded"
+        },
+        "frontend/public/brand/matchgoer-wordmark-primary.png": {
+          "source": "frontend/public/brand/matchgoer-wordmark-primary.png",
+          "sha256": "e960566eae8ec941932211fb3aa140805c054e63e7cbc87f1dca653b40f44167"
+        },
+        "frontend/public/brand/matchgoer-wordmark-primary.svg": {
+          "source": "frontend/public/brand/matchgoer-wordmark-primary.svg",
+          "sha256": "cfe13557435b9f4ac0f7d86997e52f26fe9696886b1625f985acf62952e8af02"
         },
         "frontend/public/file.svg": {
           "source": "frontend/public/file.svg",
@@ -3439,366 +4003,30 @@
           "source": "frontend/scripts/check-required-routes.test.mjs",
           "sha256": "79cad7c89f690ac98f0ac7ea687a927e652d037d4582c60756fdf98c3fd9c849"
         },
-        "frontend/public/brand/matchgoer-ball-mark-512.png": {
-          "source": "frontend/public/brand/matchgoer-ball-mark-512.png",
-          "sha256": "7ab5edf4fba32f0fe6a9861580f81d137766a3865d0977c437858ba50ddd98fe"
-        },
-        "frontend/public/brand/matchgoer-social-preview.png": {
-          "source": "frontend/public/brand/matchgoer-social-preview.png",
-          "sha256": "5bc5db3772a1b6d7060f52dd4720250e5a55cfa5c07cd3d11058bed59f988807"
-        },
-        "frontend/public/brand/matchgoer-wordmark-320w.png": {
-          "source": "frontend/public/brand/matchgoer-wordmark-320w.png",
-          "sha256": "6625f0b74abb34515f66077399e7bb833423ac7e1f5cd642a722cd7b3c57cb55"
-        },
-        "frontend/public/brand/matchgoer-wordmark-640w.png": {
-          "source": "frontend/public/brand/matchgoer-wordmark-640w.png",
-          "sha256": "0473fb6cffa0eb62d7ad99ec93a5e8d12164b8bee0a3f0a267c1c8e8a19e4ded"
-        },
-        "frontend/public/brand/matchgoer-wordmark-primary.png": {
-          "source": "frontend/public/brand/matchgoer-wordmark-primary.png",
-          "sha256": "e960566eae8ec941932211fb3aa140805c054e63e7cbc87f1dca653b40f44167"
-        },
-        "frontend/public/brand/matchgoer-wordmark-primary.svg": {
-          "source": "frontend/public/brand/matchgoer-wordmark-primary.svg",
-          "sha256": "cfe13557435b9f4ac0f7d86997e52f26fe9696886b1625f985acf62952e8af02"
-        },
-        "frontend/app/account/page.tsx": {
-          "source": "frontend/app/account/page.tsx",
-          "sha256": "8a8dd690533a8537c92b7df27c453c739d228a6c19d9e32e0052a4af8c6700e5"
-        },
-        "frontend/app/auth-test/AuthTestClient.tsx": {
-          "source": "frontend/app/auth-test/AuthTestClient.tsx",
-          "sha256": "53bd0bdb8d288c964eeffd3daf341245609e20c897315f332f2e7591982aa2be"
-        },
-        "frontend/app/auth-test/page.tsx": {
-          "source": "frontend/app/auth-test/page.tsx",
-          "sha256": "34b5dd19e5e7b01b04a367d8cc5758f760235f0f0038aa1e553922243f5fbf2f"
-        },
-        "frontend/app/components/AccountConversionPrompt.tsx": {
-          "source": "frontend/app/components/AccountConversionPrompt.tsx",
-          "sha256": "7467da02a7635cd3d6eedb9d0673d1f2afb08980505b5cc1d3a91fa30a522861"
-        },
-        "frontend/app/components/AccountShell.tsx": {
-          "source": "frontend/app/components/AccountShell.tsx",
-          "sha256": "b5d97b2290f79521b01db6c3a602ed32afce1b0d14933570a207eaa288c9c18d"
-        },
-        "frontend/app/components/AnalyticsConsent.tsx": {
-          "source": "frontend/app/components/AnalyticsConsent.tsx",
-          "sha256": "396dbcce459faf6f1af8b7012d567c18028104fad531aa94b6d058483454b740"
-        },
-        "frontend/app/components/AnalyticsExposure.tsx": {
-          "source": "frontend/app/components/AnalyticsExposure.tsx",
-          "sha256": "25c3dc9f7eed9b71bc31e6ee51a3b8f25d55f3581d3099bb8f8587930f67beb2"
-        },
-        "frontend/app/components/AnalyticsPreferences.tsx": {
-          "source": "frontend/app/components/AnalyticsPreferences.tsx",
-          "sha256": "74e87d806070b234864b81320fb5035c67d1dddd989ca9fd6f5c196da934c3ab"
-        },
-        "frontend/app/components/AuthEmailForm.tsx": {
-          "source": "frontend/app/components/AuthEmailForm.tsx",
-          "sha256": "a9b3fcf45a3a5afff777e9b9064392d07ed28ecdd60dcb9abee7583441f853ad"
-        },
-        "frontend/app/components/AuthProvider.tsx": {
-          "source": "frontend/app/components/AuthProvider.tsx",
-          "sha256": "9e03b085923fb97bed8c6ff9503ba0659b84a4a7849d20bcc2c783f87a7a7cc3"
-        },
-        "frontend/app/components/AwayDayScore.tsx": {
-          "source": "frontend/app/components/AwayDayScore.tsx",
-          "sha256": "846882658a1b94c8bb065e4ae0913169853f02a6ed2e2faacdadd5611b5cce69"
-        },
-        "frontend/app/components/DiscoverShortlist.tsx": {
-          "source": "frontend/app/components/DiscoverShortlist.tsx",
-          "sha256": "4065a6f4c44a5f2a154387a1f7b8ae496f3adbddf86a4359e167e07b70bd77b3"
-        },
-        "frontend/app/components/Filters.tsx": {
-          "source": "frontend/app/components/Filters.tsx",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        "frontend/app/components/FixtureCard.tsx": {
-          "source": "frontend/app/components/FixtureCard.tsx",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        "frontend/app/components/FixtureDirections.tsx": {
-          "source": "frontend/app/components/FixtureDirections.tsx",
-          "sha256": "d31b1beabdf58b1d57544bad2e62c4746041d2604113cf91c6e4773747c08cfb"
-        },
-        "frontend/app/components/FixtureKnow.tsx": {
-          "source": "frontend/app/components/FixtureKnow.tsx",
-          "sha256": "9354ea8fa3d0ceb2c1e56038ae3269a3d16244de0e3fb3f29f69271c249a2e1d"
-        },
-        "frontend/app/components/FixtureMap.tsx": {
-          "source": "frontend/app/components/FixtureMap.tsx",
-          "sha256": "a3a6353e81a5020a0534586460e1ffb1fcdd507153fb1a58f5eeb233d0e10837"
-        },
-        "frontend/app/components/FixtureOfficialActions.tsx": {
-          "source": "frontend/app/components/FixtureOfficialActions.tsx",
-          "sha256": "e29037d11acd4844f7ea88937a8aef4b21cbba1b056fcccc1ab2d6be320a897f"
-        },
-        "frontend/app/components/FixturePhotoSharing.tsx": {
-          "source": "frontend/app/components/FixturePhotoSharing.tsx",
-          "sha256": "155b068aae3ed755398d66024d1a949959f17fc8abac362991f6a915be3e8c70"
-        },
-        "frontend/app/components/FixtureTeams.tsx": {
-          "source": "frontend/app/components/FixtureTeams.tsx",
-          "sha256": "00a270fe0d0c789ab60f663d8f5a63b86eac12784bbd4ebc19f7374f75aecc48"
-        },
-        "frontend/app/components/FootprintLeagues.tsx": {
-          "source": "frontend/app/components/FootprintLeagues.tsx",
-          "sha256": "a7417d2e99ba67ff88621b096bd5665ac6c8c1e4bc6d2ea20755fefe9c10b433"
-        },
-        "frontend/app/components/GoogleSignInButton.module.css": {
-          "source": "frontend/app/components/GoogleSignInButton.module.css",
-          "sha256": "76453d3212df3f6cc168ac483949782cee66de2a025a9a63b389ae9693112c1f"
-        },
-        "frontend/app/components/GoogleSignInButton.tsx": {
-          "source": "frontend/app/components/GoogleSignInButton.tsx",
-          "sha256": "312352336018dbd655dca7ec2622a8114d4925d9bb29565b122ccb679817b2dd"
-        },
-        "frontend/app/components/groundMarkerIcon.ts": {
-          "source": "frontend/app/components/groundMarkerIcon.ts",
-          "sha256": "55f68ee36b2a6db3c9734b0e58a2a5400911a01dd5087593b6d2f4b07005e4f9"
-        },
-        "frontend/app/components/GroundMatchdays.tsx": {
-          "source": "frontend/app/components/GroundMatchdays.tsx",
-          "sha256": "2f946afada176393a154327398687499fd185861d69ad2b91cdab9bb9983c5b7"
-        },
-        "frontend/app/components/GroundPhotograph.tsx": {
-          "source": "frontend/app/components/GroundPhotograph.tsx",
-          "sha256": "8c37e49d94d292fbbe38c32b41e75f5fc45b6d7b54d410b6358be29962ed06fc"
-        },
-        "frontend/app/components/Header.tsx": {
-          "source": "frontend/app/components/Header.tsx",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        "frontend/app/components/InterestedTab.tsx": {
-          "source": "frontend/app/components/InterestedTab.tsx",
-          "sha256": "ed68469755e28b0bc31e85fbf0d224fce51a70ae0bf9ed029057c90c3bfb5642"
-        },
-        "frontend/app/components/LocationAutocomplete.tsx": {
-          "source": "frontend/app/components/LocationAutocomplete.tsx",
-          "sha256": "189ff337e007285d82c1528d29bd6c619663eb5c831923b0d90f07009ebdaff0"
-        },
-        "frontend/app/components/LogoutButton.tsx": {
-          "source": "frontend/app/components/LogoutButton.tsx",
-          "sha256": "f90534c7fa958698f18b80380f02711381b20aa97b92818aec177f1774336c0c"
-        },
-        "frontend/app/components/MapFixtureActions.module.css": {
-          "source": "frontend/app/components/MapFixtureActions.module.css",
-          "sha256": "4a4b2377be0c46ac01da0e2448e0a2c9c0bcd53d7a49e083e1a3e82cc122f4a4"
-        },
-        "frontend/app/components/MapFixtureActions.tsx": {
-          "source": "frontend/app/components/MapFixtureActions.tsx",
-          "sha256": "99737343a3e85234ee048d372cfee9463d62edc119d8c0bf2e81de9fb54fd287"
-        },
-        "frontend/app/components/MatchdayHighlights.tsx": {
-          "source": "frontend/app/components/MatchdayHighlights.tsx",
-          "sha256": "2b9d69cadac869e1c6894ded466acb5330bd3f1f9f85b684e0c3aad3b28c2274"
-        },
-        "frontend/app/components/MatchdayTips.tsx": {
-          "source": "frontend/app/components/MatchdayTips.tsx",
-          "sha256": "59023e51b6bb6a20a67e5532f75f871a7a2a22ccdbdd00e433711be18ead8755"
-        },
-        "frontend/app/components/ModeratorAttentionDot.tsx": {
-          "source": "frontend/app/components/ModeratorAttentionDot.tsx",
-          "sha256": "ce3f619f6238ee49b0d34e9d7fd8f44b6b8a0e4870f676101eaf2f6b12127eec"
-        },
-        "frontend/app/components/Navigation.tsx": {
-          "source": "frontend/app/components/Navigation.tsx",
-          "sha256": "7a4ea7c0aae140c97d1b4f7946030c7529669a1276d490216cd73d2e2d10ba6b"
-        },
-        "frontend/app/components/NearbyFixtureCarousel.tsx": {
-          "source": "frontend/app/components/NearbyFixtureCarousel.tsx",
-          "sha256": "2cfec51f5824d6438fd8f9eccb5c0968be71c0ea2a0fdb37eab6024d22fe4649"
-        },
-        "frontend/app/components/PasswordUpdateForm.tsx": {
-          "source": "frontend/app/components/PasswordUpdateForm.tsx",
-          "sha256": "084b20b82254ede8ab897781dbd721f3894be97af69264e3deb41661d2f2ab0a"
-        },
-        "frontend/app/components/PersonalGroundMap.tsx": {
-          "source": "frontend/app/components/PersonalGroundMap.tsx",
-          "sha256": "5e4c648fec27242270799cfdb64466e284a7031e6edf8de2d9f8fcce26f15086"
-        },
-        "frontend/app/components/ProfilePrompt.tsx": {
-          "source": "frontend/app/components/ProfilePrompt.tsx",
-          "sha256": "8278e1ab866cbd0610af5435d8c7f616f4aa653b7db95e133c3a72c1ee7ee700"
-        },
-        "frontend/app/components/SearchBar.tsx": {
-          "source": "frontend/app/components/SearchBar.tsx",
-          "sha256": "ebaca32284731fbd0aa78ab41b874abbc18bb6059d7bb07c740c3f98efbc3923"
-        },
-        "frontend/app/components/TeamBadge.tsx": {
-          "source": "frontend/app/components/TeamBadge.tsx",
-          "sha256": "99f5e5ae0eddeca11005df6d6ff61f097b08fc82d5d35a89c031086dbcb22030"
-        },
-        "frontend/app/components/TerraceFixtureGallery.tsx": {
-          "source": "frontend/app/components/TerraceFixtureGallery.tsx",
-          "sha256": "ae297b205671dec2ce08e595d80d7b4fb08ca7458798fd01dd8577b9ac1dcb08"
-        },
-        "frontend/app/components/TerraceModeration.tsx": {
-          "source": "frontend/app/components/TerraceModeration.tsx",
-          "sha256": "7f23a310615757ccc10b3b03c32850efe4ef15e61b49128f601a24f78d99f1b1"
-        },
-        "frontend/app/components/TerracePhotoPreview.tsx": {
-          "source": "frontend/app/components/TerracePhotoPreview.tsx",
-          "sha256": "dfa5f8eb3951d4a608e9d075f5075ce24adebf93f8f394d7cbc6f8d64ab03175"
-        },
-        "frontend/app/components/TerracePhotoSubmission.tsx": {
-          "source": "frontend/app/components/TerracePhotoSubmission.tsx",
-          "sha256": "7c0b512b84715cf6e4ed7bc1a463c2f6b31b2d845318cf0610c8ab323e731606"
-        },
-        "frontend/app/components/TerracePhotoView.tsx": {
-          "source": "frontend/app/components/TerracePhotoView.tsx",
-          "sha256": "63c86fcb44f18b9f32f1870e910d4e455b08cccc10c6a7c0119b47d0eb6891c5"
-        },
-        "frontend/app/components/TerracePublicGallery.tsx": {
-          "source": "frontend/app/components/TerracePublicGallery.tsx",
-          "sha256": "43e73e34ef23ab436ce8fbd67301110c860cc7f295cd2846381ceed87ff754ed"
-        },
-        "frontend/app/components/VenueGuide.tsx": {
-          "source": "frontend/app/components/VenueGuide.tsx",
-          "sha256": "e1d3c8fe62d5d6a04b915c5970a0f3c0d8c2d7263e9ec28ad34d0c978538c2e9"
-        },
-        "frontend/app/components/VenueHeader.tsx": {
-          "source": "frontend/app/components/VenueHeader.tsx",
-          "sha256": "656b1a06a43eb8a4bc2528f3ea04b1ec9b7eafa6483da0941e4f2a688629d769"
-        },
-        "frontend/app/components/VisitedTab.tsx": {
-          "source": "frontend/app/components/VisitedTab.tsx",
-          "sha256": "7273b2a74b6366cb4b169c6c5509b6a4edfd846217ba8dcf981df9c16d02d927"
-        },
-        "frontend/app/components/WorthTheTrip.tsx": {
-          "source": "frontend/app/components/WorthTheTrip.tsx",
-          "sha256": "93f1728cbf4c1e79d9cf2e47e5b63f3ddcfa23268a6ef54cb1a5f1c84488fbef"
-        },
-        "frontend/app/fonts/google-sans-medium.ttf": {
-          "source": "frontend/app/fonts/google-sans-medium.ttf",
-          "sha256": "81af36b42b8c5f66fb29fe04995d43ba3c6589b62ad34e9fe428fb2c162715a5"
-        },
-        "frontend/app/fonts/google-sans-OFL.txt": {
-          "source": "frontend/app/fonts/google-sans-OFL.txt",
-          "sha256": "65ca17f235e1d9adaf2e25fd14d0929c75521ac1e063a48d6824a8e7b7e4466a"
-        },
-        "frontend/app/from-the-terraces/page.tsx": {
-          "source": "frontend/app/from-the-terraces/page.tsx",
-          "sha256": "af333217b2030e186811b2ec1243fda2fd5a976d9548493caaea95a3b3110157"
-        },
-        "frontend/app/interested/page.tsx": {
-          "source": "frontend/app/interested/page.tsx",
-          "sha256": "035da2c140823766628a80d20dd62457b49e01f5cb93e60b3bf41c0d52401239"
-        },
-        "frontend/app/my-football/page.tsx": {
-          "source": "frontend/app/my-football/page.tsx",
-          "sha256": "0cc0f8dcec4f1e14cecb52012f8d8f9e76f591ddf950d45ce650a410eaa26688"
-        },
-        "frontend/app/my-stadiums/page.tsx": {
-          "source": "frontend/app/my-stadiums/page.tsx",
-          "sha256": "f65d928bc8aed2d01ea5795c5a6914a5dea31f2f2505a6463d23481e2b0f5837"
-        },
-        "frontend/app/privacy/page.tsx": {
-          "source": "frontend/app/privacy/page.tsx",
-          "sha256": "b0d8b8ab720c0dd22e6c2b592c863acc5397ee5d0c2469c7da55bc6c501476f6"
-        },
-        "frontend/app/services/api.ts": {
-          "source": "frontend/app/services/api.ts",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        "frontend/app/signin/page.tsx": {
-          "source": "frontend/app/signin/page.tsx",
-          "sha256": "28904c6289f7006d7016356489f944b3b43361c1cd0ba723cba1c0358adb4527"
-        },
-        "frontend/app/signin/SigninForm.tsx": {
-          "source": "frontend/app/signin/SigninForm.tsx",
-          "sha256": "2af036184ea2b5701fb9978ea3658719906aab560a2dd0b16741f3e411e1406b"
-        },
-        "frontend/app/signup/page.tsx": {
-          "source": "frontend/app/signup/page.tsx",
-          "sha256": "08504e88fae874262711f3f1065668748be5d36bfccf062babcd76e6e8d72561"
-        },
-        "frontend/app/signup/SignupForm.tsx": {
-          "source": "frontend/app/signup/SignupForm.tsx",
-          "sha256": "ebd1230c0ea75aa519179a2a4aaff6beb770088705ab0437b55a57de48bce1a1"
-        },
-        "frontend/app/support/page.tsx": {
-          "source": "frontend/app/support/page.tsx",
-          "sha256": "7f410b277d3a99ecf5a1e6a81e8da13efba136fc7bc87eef86532b5dfdaccf0c"
-        },
-        "frontend/app/types/fixture.ts": {
-          "source": "frontend/app/types/fixture.ts",
-          "sha256": "c3bfb557b683b1142019192440cae8b97126f8030aea727c8ac752627b1739a8"
-        },
-        "frontend/app/types/grounds.ts": {
-          "source": "frontend/app/types/grounds.ts",
-          "sha256": "0369ddcec53856afd6a2ef8e121b3d93f01afb73adeeba38acef66adbc38daee"
-        },
-        "frontend/app/types/interested.ts": {
-          "source": "frontend/app/types/interested.ts",
-          "sha256": "55b5d1cae592d911bb0f580ddc9a289ef29151f2d97a3c31d6f654758404913e"
-        },
-        "frontend/app/venue/[venueId]/page.tsx": {
-          "source": "frontend/app/venue/[venueId]/page.tsx",
-          "sha256": "8eeca6adf6b2ed0777845f0c715550bb54ecd2b3c300d3e61ce1c90cf8e4367b"
-        },
-        "frontend/app/fixture/[fixtureId]/page.tsx": {
-          "source": "frontend/app/fixture/[fixtureId]/page.tsx",
-          "sha256": "8c09e2058a34b9ff9909e293d952c663907e2ed60d7d4cd689f5a0a2c1ae9e43"
-        },
-        "frontend/app/auth/callback/AuthCallback.tsx": {
-          "source": "frontend/app/auth/callback/AuthCallback.tsx",
-          "sha256": "3bc135c9f2b4796e63bd73e52f7cfec935bd0d78c50fac6c9a4d1e610a6d8f13"
-        },
-        "frontend/app/auth/callback/page.tsx": {
-          "source": "frontend/app/auth/callback/page.tsx",
-          "sha256": "6873256fd4fd0c12da910de0757c8ecbf95244214a9b9c151b8182ebbff848fc"
-        },
-        "frontend/app/auth/confirm/page.tsx": {
-          "source": "frontend/app/auth/confirm/page.tsx",
-          "sha256": "0d7c1198a0a7c8d82fa598b9c8e5130cb185e819525229a9ba493b1595e04a28"
-        },
-        "frontend/app/auth/forgot-password/page.tsx": {
-          "source": "frontend/app/auth/forgot-password/page.tsx",
-          "sha256": "dfbbab6a7125a2c660bb9407330a4d304ea46c03570445cc575db944a354abd3"
-        },
-        "frontend/app/auth/recovery/page.tsx": {
-          "source": "frontend/app/auth/recovery/page.tsx",
-          "sha256": "2a0a4cb0595a7a9f8920133ce5d4bb33ea486164ccc092d033661c14ec6e04bc"
-        },
-        "frontend/app/auth/recovery/Recovery.tsx": {
-          "source": "frontend/app/auth/recovery/Recovery.tsx",
-          "sha256": "5107e1efd2ea273059b3dbb18d941cdbde95378854af98618a7d215db2cb8199"
-        },
-        "frontend/app/auth/verified/page.tsx": {
-          "source": "frontend/app/auth/verified/page.tsx",
-          "sha256": "0b29691f825178b851f820dbe4d87680b022d62e90d9106303812990e8fc3b49"
-        },
-        "frontend/app/auth/verified/VerificationReturn.tsx": {
-          "source": "frontend/app/auth/verified/VerificationReturn.tsx",
-          "sha256": "708ef4c2177220442a35a2507480f7fe0a0af037d83d199cdde245943daa20d2"
-        },
-        "frontend/app/account/conflict/page.tsx": {
-          "source": "frontend/app/account/conflict/page.tsx",
-          "sha256": "8f63bebbd8ec728b24fe548a179bca6677cf4d2a2916295bdefb4527312e0e6f"
-        },
-        "frontend/app/account/onboarding/page.tsx": {
-          "source": "frontend/app/account/onboarding/page.tsx",
-          "sha256": "c5285dba11b1f47ed1466550e7637786eb2f9389d4022a7627c3321d6caab006"
-        },
-        "frontend/app/account/onboarding/ProfileOnboarding.tsx": {
-          "source": "frontend/app/account/onboarding/ProfileOnboarding.tsx",
-          "sha256": "5b15fc2e21163dc3990eb43b8bdbe4cbe030f9bac17e62508ed20dc0511b9385"
-        },
-        "frontend/app/account/ready/page.tsx": {
-          "source": "frontend/app/account/ready/page.tsx",
-          "sha256": "5e9c9253c3ebdb5938e9aa0e5febff9d2a6506a935ebe82497afaba24f58e609"
-        },
-        "frontend/app/account/submissions/page.tsx": {
-          "source": "frontend/app/account/submissions/page.tsx",
-          "sha256": "716fcf1c44be46d428bfb50ba496b5622492eef34a44a31bcc132deb76fd8a2d"
+        "frontend/tests/fixture-detail-responsive.py": {
+          "source": "frontend/tests/fixture-detail-responsive.py",
+          "sha256": "bb4f0aadc4b1d19181ebebe79dad874fadcd7e9b55b484da8fc39ab54f73fdc4"
+        },
+        "frontend/tests/guest-account-copy-browser.py": {
+          "source": "frontend/tests/guest-account-copy-browser.py",
+          "sha256": "09433f91593f8199d45c96118b010b0a300b1a3dc7707678d0b036a22ed5df0d"
+        },
+        "frontend/tests/maintenance-0.1.1-browser.py": {
+          "source": "frontend/tests/maintenance-0.1.1-browser.py",
+          "sha256": "969a413bb57121e5cb148eea53e2ab3854d9d1b723c7de031eacc0adb76dabc3"
+        },
+        "frontend/tsconfig.json": {
+          "source": "frontend/tsconfig.json",
+          "sha256": "9b92cfa2e569828f8b7d14e89beadc88b56085d283976a571ca022aea0c8da23"
+        },
+        "frontend/vercel.json": {
+          "source": "frontend/vercel.json",
+          "sha256": "3d10276acf2852066b24a621d3ca979a92e2b7d4e55381dd54962dd96878cd24"
         }
       },
-      "classification": "CURRENT_PROVEN_PRODUCTION",
-      "normalization": "CRLF to LF for text only; no semantic edits",
-      "source_revision": "deployment:dpl_5S46r916wRPL3AMF1LThXmzU9p29"
+      "classification": "APPROVED_BUILD22_WEB",
+      "normalization": "Canonical Git LF bytes; original delivered artifact hashes retained in release evidence.",
+      "source_revision": "add26aaef7fb8c6636fe1232e847873ae2fc42fa"
     },
     "photo-cleanup": {
       "files": {

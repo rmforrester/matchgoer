@@ -12,3 +12,7 @@ For any task modifying an existing Matchgoer surface:
 Absence from a task specification is never permission to remove existing functionality. A regression must never be normalized by changing the baseline. Baseline changes require an explicit founder-approved product decision, or retained evidence of a newly discovered pre-existing capability. Removal authorization defaults to **NO**.
 
 The focused repository contract is `python scripts/test_product_capability_baseline.py`. Also run the existing behavioral tests applicable to the affected surface. Do not broaden testing or redesign unrelated capabilities solely to satisfy documentation.
+
+## Application release source continuity
+
+Before any web/native release, promote the complete application source inventory to canonical master. A sealed archive or successful validation-branch build alone does not prove canonical source continuity. Use the existing `scripts/production_source_guard.py <commit> --inventory <release-manifest>` after fetching master. Stage application inputs from that verified Git commit, not a dirty worktree. Bind the native input hash and canonical source inventory into the existing signed workflow and receipt. Keep service-specific backend/writer/monitor profiles separate. Missing committed application dependencies or inventory mismatches mean HOLD.

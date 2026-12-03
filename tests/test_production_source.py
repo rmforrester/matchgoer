@@ -10,7 +10,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
-from production_source_guard import require_canonical
+from production_source_guard import require_canonical, require_inventory
 from stage_production_source import verify_files, stage
 from backend.production_source_continuity import assess, check_from_environment, extend_alert
 
@@ -68,6 +68,28 @@ class AncestryGuard(unittest.TestCase):
         destination = self.root / "staged"
         self.assertEqual(stage(self.repo, self.base, "writer", destination), 1)
         self.assertEqual((destination / "source.txt").read_bytes(), b"canonical\n")
+
+    def test_release_inventory_accepts_committed_bytes_not_dirty_source(self):
+        (self.repo / "source.txt").write_text("dirty archive input\n")
+        inventory = {"canonical_commit": self.base, "source_files": {
+            "source.txt": hashlib.sha256(b"canonical\n").hexdigest()}}
+        self.assertEqual(require_inventory(self.repo, self.base, inventory), 1)
+
+    def test_release_inventory_rejects_uncommitted_archive_bytes(self):
+        inventory = {"canonical_commit": self.base, "source_files": {
+            "source.txt": hashlib.sha256(b"dirty archive input\n").hexdigest()}}
+        with self.assertRaisesRegex(ValueError, "RELEASE_SOURCE_NOT_CANONICAL"):
+            require_inventory(self.repo, self.base, inventory)
+
+    def test_release_inventory_rejects_missing_path(self):
+        inventory = {"canonical_commit": self.base, "source_files": {"missing.txt": "a" * 64}}
+        with self.assertRaisesRegex(ValueError, "COMMITTED_SOURCE_MISSING"):
+            require_inventory(self.repo, self.base, inventory)
+
+    def test_release_inventory_rejects_wrong_revision(self):
+        with self.assertRaisesRegex(ValueError, "EXACT_CANONICAL_SOURCE_INVENTORY_REQUIRED"):
+            require_inventory(self.repo, self.base, {"canonical_commit": self.candidate,
+                "source_files": {"source.txt": "a" * 64}})
 
 
 class SourceProfiles(unittest.TestCase):
