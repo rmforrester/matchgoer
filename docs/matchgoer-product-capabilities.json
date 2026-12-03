@@ -1169,7 +1169,7 @@
       ],
       "authorization": "Public reads; writes/private records require existing owner/registered/session checks. Existing compatible legacy guest behavior is not strict-cut-over here.",
       "persistence": "Existing owner-scoped backend/provider state for personal actions; trusted inventory for public reads. Guest plans use device-only storage until authenticated transfer.",
-      "expected_user_behavior": "Show owner plans and refresh after account/state changes.",
+      "expected_user_behavior": "Guests view/manage device-local Going and Interested before account conversion; registered Matchdays and attendance preserved.",
       "known_platform_differences": "Shared web/native unless a control uses the existing platform counterpart.",
       "regression_coverage": {
         "references": [
@@ -1195,7 +1195,14 @@
       "dependency_contract": [
         "Existing owner identity/session and fixture eligibility",
         "Registered Interested/Going atomic API; device-only guest plans until authenticated transfer"
-      ]
+      ],
+      "build23_approved_delta": {
+        "decision": "Founder Build 23 internal delivery authorization, 2026-12-03",
+        "status": "APPROVED / PHYSICAL ACCEPTANCE PENDING",
+        "implementation_candidate": "015b1d0c5b941c746fa6df07cd3e6385f87f671f",
+        "validation": "47 unit, 8 preservation, 18 PostgreSQL/API, 66 browser; retained local report guest-matchdays-build23-20261203",
+        "removal_authorized": false
+      }
     },
     {
       "id": "attendance.confirm",
@@ -2591,7 +2598,7 @@
       ],
       "authorization": "Public reads; writes/private records require existing owner/registered/session checks. Existing compatible legacy guest behavior is not strict-cut-over here.",
       "persistence": "Existing owner-scoped backend/provider state for personal actions; trusted inventory for public reads. Guest plans use device-only storage until authenticated transfer.",
-      "expected_user_behavior": "Temporary local plans; no anonymous persistent plan write.",
+      "expected_user_behavior": "View, open, change and remove device-only saves in guest Matchdays; survive relaunch where storage is available.",
       "known_platform_differences": "Shared web/native unless a control uses the existing platform counterpart.",
       "regression_coverage": {
         "references": [
@@ -2619,7 +2626,14 @@
       "dependency_contract": [
         "Existing owner identity/session and fixture eligibility",
         "Registered Interested/Going atomic API; device-only guest plans until authenticated transfer"
-      ]
+      ],
+      "build23_approved_delta": {
+        "decision": "Founder Build 23 internal delivery authorization, 2026-12-03",
+        "status": "APPROVED / PHYSICAL ACCEPTANCE PENDING",
+        "implementation_candidate": "015b1d0c5b941c746fa6df07cd3e6385f87f671f",
+        "validation": "47 unit, 8 preservation, 18 PostgreSQL/API, 66 browser; retained local report guest-matchdays-build23-20261203",
+        "removal_authorized": false
+      }
     },
     {
       "id": "guest.keep",
@@ -2638,7 +2652,7 @@
       ],
       "authorization": "Public reads; writes/private records require existing owner/registered/session checks. Existing compatible legacy guest behavior is not strict-cut-over here.",
       "persistence": "Existing owner-scoped backend/provider state for personal actions; trusted inventory for public reads. Guest plans use device-only storage until authenticated transfer.",
-      "expected_user_behavior": "Keep exploring or choose existing Apple/Google/email, retaining fixture intent.",
+      "expected_user_behavior": "Direct existing Apple/Google/email choices in the native contextual popup; Keep Exploring retains device intent. Existing web provider availability preserved.",
       "known_platform_differences": "Shared web/native unless a control uses the existing platform counterpart.",
       "regression_coverage": {
         "references": [
@@ -2667,7 +2681,14 @@
         "Existing Supabase project/provider configuration",
         "Existing Apple nonce/ID-token and Google PKCE/native bridges",
         "Confirmed-session application identity mapping and protected legacy conversion handoff"
-      ]
+      ],
+      "build23_approved_delta": {
+        "decision": "Founder Build 23 internal delivery authorization, 2026-12-03",
+        "status": "APPROVED / PHYSICAL ACCEPTANCE PENDING",
+        "implementation_candidate": "015b1d0c5b941c746fa6df07cd3e6385f87f671f",
+        "validation": "47 unit, 8 preservation, 18 PostgreSQL/API, 66 browser; retained local report guest-matchdays-build23-20261203",
+        "removal_authorized": false
+      }
     },
     {
       "id": "guest.transfer",
@@ -2686,7 +2707,7 @@
       ],
       "authorization": "Public reads; writes/private records require existing owner/registered/session checks. Existing compatible legacy guest behavior is not strict-cut-over here.",
       "persistence": "Existing owner-scoped backend/provider state for personal actions; trusted inventory for public reads. Guest plans use device-only storage until authenticated transfer.",
-      "expected_user_behavior": "Claim exact owner once; atomic Going; retain on failure; prevent cross-account replay.",
+      "expected_user_behavior": "Transfer multiple eligible device plans after explicit authentication; pin whole batch to verified owner; preserve established account choices; retain failures/conflicts; confirm persistence and return once.",
       "known_platform_differences": "Shared web/native unless a control uses the existing platform counterpart.",
       "regression_coverage": {
         "references": [
@@ -2715,7 +2736,14 @@
         "Existing Supabase project/provider configuration",
         "Existing Apple nonce/ID-token and Google PKCE/native bridges",
         "Confirmed-session application identity mapping and protected legacy conversion handoff"
-      ]
+      ],
+      "build23_approved_delta": {
+        "decision": "Founder Build 23 internal delivery authorization, 2026-12-03",
+        "status": "APPROVED / PHYSICAL ACCEPTANCE PENDING",
+        "implementation_candidate": "015b1d0c5b941c746fa6df07cd3e6385f87f671f",
+        "validation": "47 unit, 8 preservation, 18 PostgreSQL/API, 66 browser; retained local report guest-matchdays-build23-20261203",
+        "removal_authorized": false
+      }
     },
     {
       "id": "guest.nudge",

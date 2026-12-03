@@ -234,3 +234,8 @@ Complete records: [machine-readable baseline](matchgoer-product-capabilities.jso
 ## Build 21 physical-acceptance clarification
 
 Founder confirms Account/Profile and auth choices are presented, and the Interested/Going prompt appears. The approved local delta removes only redundant signed-out Account links and reuses existing auth directly in the nudge. Retained Build 19 code proves the nudge has persistent localStorage once-only suppression, not once per session. Preserve previously consumed/dismissed state; do not increase frequency to make a test prompt appear. New local corrections still require physical acceptance.
+
+
+## Founder-approved Build 23 guest Matchdays extension
+
+Guests can view and manage their device-only Going/Interested fixtures in Matchdays before the account section. The contextual popup presents the existing providers directly. Explicit authentication imports eligible multiple-device intentions with an owner-pinned, create-only guard; existing registered choices win and conflicting or failed device intent remains recoverable. No attendance, contribution or cross-device account boundary is relaxed. The 84-capability inventory and every removal prohibition remain intact. Local validation is retained in reports/guest-matchdays-build23-20261203; physical Build 23 acceptance remains pending. Founder delivery authorization: 2026-12-03.
