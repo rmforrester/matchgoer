@@ -1,52 +1,32 @@
 "use client";
 
-import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import HistoryConfirmation from "./HistoryConfirmation";
 import HistoryActionIcon from "./HistoryActionIcon";
 import { PERSONAL_HISTORY_CHANGED } from "../../lib/personal-history";
 import { scrollExpandedHeading } from "../../lib/navigation-scroll";
 import { apiErrorMessage, emptyGuestHistory, historyLoadError } from "../../lib/api-error";
-import api, { apiAssetUrl } from "../../lib/api";
-import FixtureTeams from "./FixtureTeams";
+import api from "../../lib/api";
 import { eligibleAttendanceFixture } from "../../lib/attendance-eligibility";
-import { retainedMatchMessage } from "../../lib/fixture-status";
-import { GuestPersonalPage } from "./GuestExperience";
+import GuestMatchdays from "./GuestMatchdays";
+import MatchdayCard from "./MatchdayCard";
 import { useAuth } from "./AuthProvider";
 import TerracePhotoSubmission from "./TerracePhotoSubmission";
 import { recordedPhotoAttendance, type PhotoAttendance } from "../../lib/terraces";
 import { trackEvent } from "../../lib/analytics";
-import { trustworthyScore, partitionMatchdays, reconcileGoingRead, type ConfirmedGoing } from "../../lib/matchdays";
+import { partitionMatchdays, reconcileGoingRead, type ConfirmedGoing } from "../../lib/matchdays";
 import type { InterestedFixture } from "../types/interested";
-import FixtureDateTime from "./FixtureDateTime";
 import { type FootprintPeriod } from "../../lib/football-footprint";
 import type { FootprintSummary, MyGroundFootprint } from "../types/grounds";
 import type { AttendedFixture, MyGround } from "../types/grounds";
 
 type Removal = { fixtureId: number | null; visitId: number | null; venueId: number | null; name: string };
 type AttendedMatch = AttendedFixture & { venue_id: number; venue_name: string; venue_city: string | null };
-type CardFixture = Pick<InterestedFixture, "fixture_id" | "fixture_date" | "home_team" | "away_team" | "home_team_badge_url" | "away_team_badge_url"> & Partial<Pick<AttendedFixture, "league_name" | "status" | "home_goals" | "away_goals">>;
-
-const displayDate = (value: string, includeTime = false) => new Date(value).toLocaleDateString(undefined, includeTime
-  ? { weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true }
-  : { day: "numeric", month: "short", year: "numeric" });
-
-function MatchdayCard({ fixture, venueName, venueCity, state, footer }: { fixture: CardFixture; venueName: string | null; venueCity: string | null; state: "upcoming" | "answer" | "attended"; footer: ReactNode }) {
-  const score = state === "attended" ? trustworthyScore(fixture) : null;
-  return <article className={`tt-panel min-w-0 p-4 sm:p-5 ${state === "answer" ? "border-l-4 border-l-[var(--brand-interactive)]" : ""}`}>
-    <p className="text-sm font-bold uppercase tracking-[0.08em] text-[var(--tt-muted)]">{state === "attended" ? displayDate(fixture.fixture_date) : <FixtureDateTime value={fixture.fixture_date} />}{fixture.league_name ? <span className="mt-1 block">{fixture.league_name}</span> : null}</p>
-    <Link href={`/fixture/${fixture.fixture_id}`} className="mt-3 block min-w-0 hover:text-[var(--brand-interactive)]">
-      <FixtureTeams compact homeTeam={fixture.home_team} awayTeam={fixture.away_team} homeBadgeSrc={apiAssetUrl(fixture.home_team_badge_url)} awayBadgeSrc={apiAssetUrl(fixture.away_team_badge_url)} teamClassName="text-xl leading-tight sm:text-2xl" separatorClassName="text-xs" />
-      {score && <p className="mt-2 text-center font-extrabold text-[var(--brand-interactive)]">{score}</p>}
-    </Link>
-    {state !== "attended" && retainedMatchMessage(fixture.status) && <p className="mt-2 text-sm text-[var(--tt-muted)]">{retainedMatchMessage(fixture.status)}</p>}
-    <p className="mt-3 min-w-0 break-words text-base text-[var(--tt-muted)]">{venueName ?? "Ground to be confirmed"}{venueCity ? ` · ${venueCity}` : ""}</p><footer className="mt-2">{footer}</footer>
-  </article>;
-}
 
 export default function InterestedTab() {
   const { accountKey, authenticated, loading } = useAuth();
-  if (!loading && !authenticated) return <GuestPersonalPage ground={false} />;
+  if (!loading && !authenticated) return <GuestMatchdays />;
   return <InterestedTabContent key={accountKey} />;
 }
 

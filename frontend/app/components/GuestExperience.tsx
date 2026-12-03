@@ -1,6 +1,7 @@
 "use client";
 import GuestPlanTransfer from "./GuestPlanTransfer";
 import { useGuestPlans } from "./useGuestPlans";
+import {guestMatchdaysRoute,guestTransferDestination} from "@/lib/guest-plans";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -15,7 +16,7 @@ export default function GuestExperience() {
  const { authenticated, loading } = useAuth(); const path=usePathname();const plans=useGuestPlans();const returning=plans.find(p=>p.pending&&!p.owner);
  const [gate,setGate]=useState<{kind:GateKind;returnTo:string;path:string}|null>(null);
  useEffect(()=>{const receive=(e:Event)=>{const d=(e as CustomEvent).detail;if(!loading&&!authenticated&&d?.kind)setGate({...d,path});};window.addEventListener(accountGateEvent,receive);return()=>window.removeEventListener(accountGateEvent,receive);},[authenticated,loading,path]);
- return <><GuestPlanTransfer/>{!authenticated&&returning&&(path==="/signup"||path==="/signin")&&<aside className="mx-auto max-w-xl px-4 pt-3 text-sm"><Link href={returning.returnTo} className="inline-flex min-h-11 items-center font-bold underline">Keep exploring — return to your fixture</Link><p>Your choice stays on this device while you sign in.</p></aside>}<AccountConversionPrompt open={!loading&&!authenticated&&gate!==null&&gate.path===path} kind={gate?.kind??"interested"} returnTo={gate?.returnTo} onDismiss={()=>setGate(null)}/></>;
+ return <><GuestPlanTransfer/>{!authenticated&&returning&&(path==="/signup"||path==="/signin")&&<aside className="mx-auto max-w-xl px-4 pt-3 text-sm"><Link href={guestTransferDestination(returning)} className="inline-flex min-h-11 items-center font-bold underline">{guestTransferDestination(returning)===guestMatchdaysRoute?"Keep exploring \u2014 return to your matchdays":"Keep exploring \u2014 return to your fixture"}</Link><p>Your choice stays on this device while you sign in.</p></aside>}<AccountConversionPrompt open={!loading&&!authenticated&&gate!==null&&gate.path===path} kind={gate?.kind??"interested"} returnTo={gate?.returnTo} onDismiss={()=>setGate(null)}/></>;
 }
 export function GuestFixtureNudge({fixtureId}:{fixtureId:number}) {
  const {authenticated,loading}=useAuth();const [open,setOpen]=useState(false);const seen=useRef<number|null>(null);

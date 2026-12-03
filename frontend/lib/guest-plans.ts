@@ -1,5 +1,5 @@
 /** Local device intent only. This module never calls an API or creates an identity. */
-export type GuestPlan = {fixtureId:number;status:"interested"|"going";returnTo:string;revision:string;pending:boolean;owner:string|null};
+export type GuestPlan = {fixtureId:number;status:"interested"|"going";returnTo:string;revision:string;pending:boolean;owner:string|null;destination?:string};
 export const guestPlansKey="matchgoer.guest-plans.v1";
 export const guestPlansChanged="matchgoer-guest-plans-changed";
 let memory="[]";
@@ -21,9 +21,28 @@ export function retainGuestPlan(kind:string,returnTo:string) {
  const plans=readPlans();const existing=plans.find(p=>p.fixtureId===fixtureId);
  // Never hand an in-flight account-owned intent to a different account.
  if(existing?.owner)return;
- writePlans([...plans.filter(p=>p.fixtureId!==fixtureId).slice(-49),{fixtureId,status:kind,returnTo,revision:crypto.randomUUID(),pending:false,owner:null}]);
+ const retained=plans.filter(p=>p.fixtureId!==fixtureId);
+ if(retained.length>=50){const disposable=retained.findIndex(p=>!p.owner);if(disposable<0)return;retained.splice(disposable,1);}
+ writePlans([...retained,{fixtureId,status:kind,returnTo,revision:crypto.randomUUID(),pending:false,owner:null}]);
 }
 export function queueGuestPlan(returnTo:string) {writePlans(readPlans().map(p=>p.returnTo===returnTo&&!p.owner?{...p,pending:true}:p));}
+export const guestMatchdaysRoute="/my-football?tab=interested";
+export function guestTransferDestination(plan:GuestPlan){return plan.destination&&(plan.destination===guestMatchdaysRoute||/^\/fixture\/[1-9][0-9]*$/.test(plan.destination))?plan.destination:plan.returnTo;}
+/** Explicit existing auth choices queue the device's plans; no identity/API call. */
+export function queueGuestPlans(destination:string){
+ const route=destination===guestMatchdaysRoute?destination:/^\/fixture\/[1-9][0-9]*$/.test(destination)?destination:guestMatchdaysRoute;
+ writePlans(readPlans().map(p=>!p.owner?{...p,pending:true,destination:route}:p));
+}
+export function removeGuestPlan(fixtureId:number){writePlans(readPlans().filter(p=>p.fixtureId!==fixtureId||p.owner!==null));}
+/** Pin the entire batch before the first request, including on an account switch. */
+export function claimGuestPlans(plans:GuestPlan[],owner:string):boolean {
+ const current=readPlans();
+ if(!plans.every(plan=>current.some(p=>p.fixtureId===plan.fixtureId&&p.revision===plan.revision&&p.pending&&(!p.owner||p.owner===owner))))return false;
+ return writePlans(current.map(p=>plans.some(plan=>plan.fixtureId===p.fixtureId&&plan.revision===p.revision)?{...p,owner}:p));
+}
+export function completeGuestPlans(plans:GuestPlan[],owner:string){
+ writePlans(readPlans().filter(p=>!(p.owner===owner&&plans.some(plan=>plan.fixtureId===p.fixtureId&&plan.revision===p.revision))));
+}
 export function claimGuestPlan(plan:GuestPlan,owner:string):boolean {
  const current=readPlans().find(p=>p.fixtureId===plan.fixtureId&&p.revision===plan.revision);
  if(!current?.pending||(current.owner&&current.owner!==owner))return false;

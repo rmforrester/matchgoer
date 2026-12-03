@@ -1,0 +1,10 @@
+{
+  "file": "matchday-stadium.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Meadowbank_Stadium_Dorking_Wanderers_May_2021.jpg",
+  "author": "Mertbiol",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "approved_catalogue": "frontend/lib/ground-photographs.ts / ground 6189",
+  "display": "Decorative header crop via CSS; not the fixture ground.",
+  "sha256": "ae7530395e73397c41aa4f3ccef338e7c134fdea90fc3b7d86be0a179b103b88"
+}

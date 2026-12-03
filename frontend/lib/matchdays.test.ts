@@ -4,6 +4,7 @@ import test from "node:test";
 import { trustworthyScore, canConfirmAttendance, partitionMatchdays, formatMatchdayKickoff, reconcileGoingRead, type ConfirmedGoing } from "./matchdays.ts";
 
 const matchdaysPage = readFileSync(new URL("../app/components/InterestedTab.tsx", import.meta.url), "utf8");
+const matchdayCard = readFileSync(new URL("../app/components/MatchdayCard.tsx", import.meta.url), "utf8");
 const navigation = readFileSync(new URL("../app/components/Navigation.tsx", import.meta.url), "utf8");
 
 test("shows only complete final scores", () => {
@@ -13,8 +14,10 @@ test("shows only complete final scores", () => {
 });
 
 test("matchday occasions use editorial cards with a graceful score fallback", () => {
-  assert.match(matchdaysPage, /tt-panel min-w-0 p-4 sm:p-5/);
-  assert.match(matchdaysPage, /FixtureTeams compact/);
+  assert.match(matchdaysPage, /import MatchdayCard from "\.\/MatchdayCard"/);
+  assert.match(matchdaysPage, /<MatchdayCard/);
+  assert.match(matchdayCard, /tt-panel min-w-0 p-4 sm:p-5/);
+  assert.match(matchdayCard, /FixtureTeams compact/);
   assert.doesNotMatch(matchdaysPage, /previewItems|PREVIEW_LIMIT|ExpandButton|showAll/);
 });
 

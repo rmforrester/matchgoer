@@ -1,45 +1,70 @@
 "use client";
-import {useEffect,useState} from "react";
+import {useEffect,useRef,useState} from "react";
 import {usePathname,useRouter} from "next/navigation";
 import {useAuth} from "./AuthProvider";
 import {useGuestPlans} from "./useGuestPlans";
-import {claimGuestPlan,completeGuestPlan,readPlans} from "@/lib/guest-plans";
+import {claimGuestPlans,completeGuestPlans,guestTransferDestination,readPlans,type GuestPlan} from "@/lib/guest-plans";
 import {getSupabaseBrowserClient} from "@/lib/supabase";
+import {fixtureStatusGroup} from "@/lib/fixture-status";
 import api from "@/lib/api";
 import {notifyPersonalHistoryChanged} from "@/lib/personal-history";
 
-// One global handoff per account; backend writes are also idempotent.
-const running=new Set<string>();
 export default function GuestPlanTransfer(){
  const {authenticated,loading,accountKey,issue,passwordRecovery}=useAuth();const router=useRouter();const pathname=usePathname();const plans=useGuestPlans();
  const [failure,setFailure]=useState<{owner:string;text:string}|null>(null);const [attempt,setAttempt]=useState(0);
+ const tried=useRef(new Set<string>());
  const pending=plans.filter(p=>p.pending&&(!p.owner||p.owner===accountKey));
  const signature=pending.map(p=>p.revision).join(":");
  useEffect(()=>{
-  // Existing auth owns its verification/claim screens. Transfer only after it returns.
   if(!authenticated||loading||issue||passwordRecovery||!signature||pathname.startsWith("/auth/")||pathname==="/signup"||pathname==="/signin"||pathname==="/account/conflict")return;
-  let active=true;const controller=new AbortController();const lock=accountKey;
+  // Store updates during partial completion must not automatically retry failures.
+  const ticket=`${accountKey}:${attempt}`;
+  if(!signature.split(":").some(revision=>!tried.current.has(`${ticket}:${revision}`)))return;
+  let active=true;const controller=new AbortController();
   const work=async()=>{
-   if(running.has(lock))return;running.add(lock);
+   const confirmed:GuestPlan[]=[];const retained:number[]=[];
    try{
-    for(const plan of readPlans().filter(p=>p.pending&&(!p.owner||p.owner===accountKey))){
-     if(!active)return;
+    const batch=readPlans().filter(p=>p.pending&&(!p.owner||p.owner===accountKey)&&!tried.current.has(`${ticket}:${p.revision}`));
+    const sessionForOwner=async()=>{
      const result=await getSupabaseBrowserClient()?.auth.getSession();const session=result?.data.session;
+     if(!active||result?.error||!session?.access_token||session.user.id!==accountKey||session.user.is_anonymous)throw new Error("Session not ready");
+     return {signal:controller.signal,headers:{Authorization:`Bearer ${session.access_token}`}};
+    };
+    await sessionForOwner();
+    if(!claimGuestPlans(batch,accountKey))throw new Error("Device choices could not be safely claimed");
+    const destination=batch[0]?guestTransferDestination(batch[0]):null;
+    for(const plan of batch){
      if(!active)return;
-     if(result?.error||!session?.access_token||session.user.id!==accountKey||session.user.is_anonymous)throw new Error("Session not ready");
-     if(!claimGuestPlan(plan,accountKey))throw new Error("Intent could not be safely claimed");
-     // Pin the verified account's token. An account switch cannot retarget this write.
-     const config={signal:controller.signal,headers:{Authorization:`Bearer ${session.access_token}`}};
-     const response=plan.status==="going"?await api.put(`/fixtures/${plan.fixtureId}/going`,{going:true},config):await api.post(`/fixtures/${plan.fixtureId}/interested`,undefined,config);
-     if(!active)return;
-     if(response.data.fixture_id!==plan.fixtureId||response.data.interested!==true||(plan.status==="going"&&response.data.going!==true))throw new Error("Plan not confirmed");
-     completeGuestPlan(plan,accountKey);notifyPersonalHistoryChanged();router.replace(plan.returnTo);
+     try{
+      const config=await sessionForOwner();
+      const {data}=await api.get(`/fixtures/${plan.fixtureId}/social`,config);
+      if(!active)return;
+      const f=data.fixture;
+      if(f?.fixture_id!==plan.fixtureId||!(new Date(f.fixture_date).getTime()>Date.now())||!["upcoming","postponed"].includes(fixtureStatusGroup(f.status))||data.own_attendance?.attended)throw new Error("Fixture no longer eligible");
+      if(data.interested===true){
+       if(data.going!==(plan.status==="going"))throw new Error("Existing account choice retained");
+       confirmed.push(plan);continue;
+      }
+      if(data.interested!==false)throw new Error("Account choice unavailable");
+      // This guarded method is unsupported by older APIs (405/404), so even a
+      // backend rollback cannot turn a create-only import into an ordinary toggle.
+      const freshConfig=await sessionForOwner();
+      const response=await api.post(`/fixtures/${plan.fixtureId}/going`,{going:plan.status==="going",create_only:true},freshConfig);
+      if(!active)return;
+      if(response.data.fixture_id!==plan.fixtureId||response.data.interested!==true||response.data.going!==(plan.status==="going"))throw new Error("Plan not confirmed");
+      const check=await api.get(`/fixtures/${plan.fixtureId}/social`,await sessionForOwner());
+      if(!active)return;
+      if(check.data.fixture?.fixture_id!==plan.fixtureId||check.data.interested!==true||check.data.going!==(plan.status==="going")||check.data.own_attendance?.attended)throw new Error("Persistence not confirmed");
+      confirmed.push(plan);
+     }catch{if(!active)return;retained.push(plan.fixtureId);}
     }
-    if(active)setFailure(null);
-   }catch{if(active)setFailure({owner:accountKey,text:"Your choice is still on this device. We couldn't keep it in your account yet."});}
-   finally{running.delete(lock);}
+    if(!active)return;
+    for(const plan of readPlans().filter(p=>p.pending&&p.owner===accountKey))tried.current.add(`${ticket}:${plan.revision}`);
+    setFailure(retained.length?{owner:accountKey,text:`${retained.length} device choice${retained.length===1?" is":"s are"} still waiting (${retained.join(", ")}). Existing account choices have been kept. Review them in Matchdays; retry after a temporary failure.`}:null);
+    // One removal/notification/navigation after the complete batch, never mid-loop.
+    if(confirmed.length){completeGuestPlans(confirmed,accountKey);notifyPersonalHistoryChanged();if(destination)router.replace(destination);}
+   }catch{if(active){for(const plan of readPlans().filter(p=>p.pending&&p.owner===accountKey))tried.current.add(`${ticket}:${plan.revision}`);setFailure({owner:accountKey,text:"Your choices are still on this device. We couldn't safely keep them in your account yet."});}}
   };
-  // Let React's development remount finish before taking the per-account lock.
   const timer=window.setTimeout(()=>void work(),0);
   return()=>{active=false;clearTimeout(timer);controller.abort();};
  },[authenticated,loading,accountKey,issue,passwordRecovery,signature,attempt,router,pathname]);

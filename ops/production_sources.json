@@ -8104,6 +8104,1082 @@
       "normalization": "CRLF to LF for text only; no semantic edits",
       "source_revision": "sha256:51dea9cec3eb8b97612b53f20bb34359d1f4053cbafa537f2aedaf9345976a37",
       "description": "Candidate provider-inventory reporting, derived only from the live monitor profile; existing monitoring semantics preserved"
+    },
+    "api-guest-matchdays": {
+      "files": {
+        ".dockerignore": {
+          "source": ".dockerignore",
+          "sha256": "a877f057cd67b0c7106d8c5cb308d2f426e8da679b76762c532f1ccdd2a8f197"
+        },
+        "Dockerfile.backend": {
+          "source": "Dockerfile.backend",
+          "sha256": "8b8feb1072f348b40998429e832cb0b0bc05ab2203636b6d8dbf4409c5fa2b6a"
+        },
+        "backend/account_claim.py": {
+          "source": "backend/account_claim.py",
+          "sha256": "6373f31559ffc616238c24d24fbc2780548faa8a82b2660b0aaf0f576d919635"
+        },
+        "backend/account_deletion.py": {
+          "source": "backend/account_deletion.py",
+          "sha256": "431261f78f7d03cae42c6f186af0824a6cdfce75d0681a84cb39128cf9b52c11"
+        },
+        "backend/apple_deletion.py": {
+          "source": "backend/apple_deletion.py",
+          "sha256": "85099df98cfc9e5890a4fa39513097b7f2e9a7f4847d5a2bad0daa99b5a7e481"
+        },
+        "backend/apply_club_venue_backfill.py": {
+          "source": "backend/apply_club_venue_backfill.py",
+          "sha256": "4a5fda2ef37d6e43f3671d49af3ae7342102892389e9799f7db6db2eaf82db06"
+        },
+        "backend/apply_decide_publication.py": {
+          "source": "backend/apply_decide_publication.py",
+          "sha256": "6f1548587a17535bff881f0bfd1f78def838764e64946f778051b11fbcff3a08"
+        },
+        "backend/apply_english_know_batch2.py": {
+          "source": "backend/apply_english_know_batch2.py",
+          "sha256": "2e0db949e5e2fed602bf184e0038d234d009728bd58bc2a03aea90f6895db094"
+        },
+        "backend/apply_know_btm_publication.py": {
+          "source": "backend/apply_know_btm_publication.py",
+          "sha256": "98c8341e5c68cf6fc14d0053715f8316964d5915741b8dba1c0bd4c743b70029"
+        },
+        "backend/before_match_destination_cleanup.py": {
+          "source": "backend/before_match_destination_cleanup.py",
+          "sha256": "4dc72411589ec0e59bca9a73b21caf9257333db479ccf73320f06556a8b88e3a"
+        },
+        "backend/btm_navigation.py": {
+          "source": "backend/btm_navigation.py",
+          "sha256": "5d19371a54b3b57e320bee0942a2672373a7b3f9f6426d06d567b0f94dbc82d5"
+        },
+        "backend/build_italy_v1_manifest.py": {
+          "source": "backend/build_italy_v1_manifest.py",
+          "sha256": "2daf49801776cfe79928d1a15f08316c3b5b0c9dd75e8420424c93dbc2fd709d"
+        },
+        "backend/build_know_copy_manifest.py": {
+          "source": "backend/build_know_copy_manifest.py",
+          "sha256": "d6cf9bde9677e36052b7c9efa7984e42c8ecc3761049a59453e18d9635300411"
+        },
+        "backend/club_venue_know.py": {
+          "source": "backend/club_venue_know.py",
+          "sha256": "3c24714836cb6eb2794c87b865f9022fbf51bb1385df1211b2b89bd0d8842d6f"
+        },
+        "backend/database.py": {
+          "source": "backend/database.py",
+          "sha256": "918e4f03bd19f76863783e94e569a33f320234e180bb1d2b1ac11637772b05d2"
+        },
+        "backend/database_target.py": {
+          "source": "backend/database_target.py",
+          "sha256": "cf1afbe349c6d511aa51ee5a38fc3975383767663d3896510ccd8a50ae50fac5"
+        },
+        "backend/decide_inventory.py": {
+          "source": "backend/decide_inventory.py",
+          "sha256": "387a276e3f662a792895d5aa26443b50011c717b702168598c2f2b1b963db01d"
+        },
+        "backend/decision.py": {
+          "source": "backend/decision.py",
+          "sha256": "514947b86285657e71d5822fc93eda4eebeb6cb6e28a89e9fc2ed58b336e34f1"
+        },
+        "backend/docs/terraces-b1.md": {
+          "source": "backend/docs/terraces-b1.md",
+          "sha256": "90fb50c06e59b01aa38480e9772b21e76867efb3a9b6c33d58906642ae45e0b3"
+        },
+        "backend/docs/venue-equivalence.md": {
+          "source": "backend/docs/venue-equivalence.md",
+          "sha256": "10a175f547e78b05753b178dba7b0b2507943e06b0af5460c4a5cfdcebc66b46"
+        },
+        "backend/editorial_contract.py": {
+          "source": "backend/editorial_contract.py",
+          "sha256": "35b421d7802c69d44408edab8575d58effd31fd886b0d507b22063b52014fc14"
+        },
+        "backend/english_know_batch2_population.py": {
+          "source": "backend/english_know_batch2_population.py",
+          "sha256": "70a9337fea87b62ae80cf5984eea69ee7cb66b00f124ebc55444e9b844da2c79"
+        },
+        "backend/fixture_catalogue_recheck.py": {
+          "source": "backend/fixture_catalogue_recheck.py",
+          "sha256": "8e70494e7abbc65144e2213b3e5bee3c0f697a21b6781816bfd8326c4be46676"
+        },
+        "backend/fixture_coverage.py": {
+          "source": "backend/fixture_coverage.py",
+          "sha256": "23bcf05cf79617c675fd42c883ccca2d52c45538fd98b4c9cd2abba08ae59fcf"
+        },
+        "backend/fixture_integrity.py": {
+          "source": "backend/fixture_integrity.py",
+          "sha256": "aa6e3b84ef6dd807bd40de39a1c2f0bed06a5b2e8838c8b192e05d981d84bc37"
+        },
+        "backend/fixture_integrity_email_monitor.py": {
+          "source": "backend/fixture_integrity_email_monitor.py",
+          "sha256": "2579e13e93033959458b796dd9314c1317f006fb43d96810e0a1061809795b2f"
+        },
+        "backend/fixture_integrity_email_presentation.py": {
+          "source": "backend/fixture_integrity_email_presentation.py",
+          "sha256": "45106c8ebc60bb6435411329e478f9f91efd740883fd4c79c8ad5ed328ccd1b4"
+        },
+        "backend/fixture_tickets.py": {
+          "source": "backend/fixture_tickets.py",
+          "sha256": "e23764fe842b1bea1af8690e52d4fe86d0b86ec30fc6015d683fc9a4f79a49ae"
+        },
+        "backend/fixture_time.py": {
+          "source": "backend/fixture_time.py",
+          "sha256": "f4c4e0549a7a290eaed4948c35ca778d8c6d03f7ac0b9f23a166b489f0b8d46d"
+        },
+        "backend/fixture_type.py": {
+          "source": "backend/fixture_type.py",
+          "sha256": "d87ee75c22a3f20fae264194798a444ecea87f363854f650d88dce77f7af2fb3"
+        },
+        "backend/football_footprint.py": {
+          "source": "backend/football_footprint.py",
+          "sha256": "93ed7fe57e23477de745389a5a5aad33097653968c6463ed2ac374df64163dd2"
+        },
+        "backend/footprint_membership.json": {
+          "source": "backend/footprint_membership.json",
+          "sha256": "b3842e62a347c26007a4db2bca497db134fc95f46a53698b85df605bafb8ff38"
+        },
+        "backend/france_know_decide_dry_run.py": {
+          "source": "backend/france_know_decide_dry_run.py",
+          "sha256": "81def1439cbe8a17cb94ef6a5641eb3fe84672c2aa9a19335cfb7bee8bdd0edc"
+        },
+        "backend/france_know_decide_publication.py": {
+          "source": "backend/france_know_decide_publication.py",
+          "sha256": "ba4cefbe172acc8b23a5648808fa0d873feccf19cdf30b03711803b004912c02"
+        },
+        "backend/identity.py": {
+          "source": "ops/production_sources/api-guest-matchdays/backend/identity.py",
+          "sha256": "71eb065e143a8ea26f9c3a2ab4e89bd62b5d0b31712e6df731751927e53e6c3b"
+        },
+        "backend/italy_v1_hosted_acceptance.py": {
+          "source": "backend/italy_v1_hosted_acceptance.py",
+          "sha256": "42c1a60a59607159a9ce1d853991a6a8595e5500956058e5a773b8a191401d82"
+        },
+        "backend/italy_v1_hosted_backup.py": {
+          "source": "backend/italy_v1_hosted_backup.py",
+          "sha256": "22c074b5fd2efc0aed01ec7b926523d2c71b5259ab2c8f0ae359bbef1f753908"
+        },
+        "backend/italy_v1_local_backup.py": {
+          "source": "backend/italy_v1_local_backup.py",
+          "sha256": "c93a0628716956a7baa78103e2d8dd9bd1db0920a9b19e7070bdbac5bfcbaed3"
+        },
+        "backend/italy_v1_publication.py": {
+          "source": "backend/italy_v1_publication.py",
+          "sha256": "c18e6efb03adacb6f43499c260d522291967e21a12a322562b82c2c10e72c679"
+        },
+        "backend/know_btm_remediation.py": {
+          "source": "backend/know_btm_remediation.py",
+          "sha256": "b8018ce276531479954edfa0252fc88df2a659a82ed66b12b3c8c94f122371a8"
+        },
+        "backend/know_copy_cleanup.py": {
+          "source": "backend/know_copy_cleanup.py",
+          "sha256": "07f3074bb7e87263121645036c7d21e7c624af50c28f05b9b8645aa99f71132f"
+        },
+        "backend/know_population.py": {
+          "source": "backend/know_population.py",
+          "sha256": "e88244e67a8ca390454232c4b8c524dd291e2e7bc6bb1d4158bfea3cbbbded50"
+        },
+        "backend/know_review_queue.py": {
+          "source": "backend/know_review_queue.py",
+          "sha256": "1655d6105eab72059d48fd24f3fd00cacd23a4087986174fccc23e099d80e2c8"
+        },
+        "backend/know_v1.py": {
+          "source": "backend/know_v1.py",
+          "sha256": "9d84dedd46c90421b795b41f89432a1d1cb7fdfef562ccfbec6b5a1bb15ff568"
+        },
+        "backend/know_v1_legacy_inventory.py": {
+          "source": "backend/know_v1_legacy_inventory.py",
+          "sha256": "39ac564d0752eb82e754469b8504bf5813cf3aa57d7518d9f2baec6f37f1b289"
+        },
+        "backend/know_v1_local_acceptance.py": {
+          "source": "backend/know_v1_local_acceptance.py",
+          "sha256": "78e7c410bdbb9a76204fb415eec5b13ddf2d6c74d74bd1b97b098e0957c3d6df"
+        },
+        "backend/know_v1_publication.py": {
+          "source": "backend/know_v1_publication.py",
+          "sha256": "0eed697967a2b736eeba1db77ced28049fb7241b4da39f6dff04ed84cc9671a8"
+        },
+        "backend/location_safety.py": {
+          "source": "backend/location_safety.py",
+          "sha256": "cfe375b617f306416596827cf51e96ba75dd368f8239e210a36e3f67a5c42dc1"
+        },
+        "backend/main.py": {
+          "source": "ops/production_sources/api-guest-matchdays/backend/main.py",
+          "sha256": "6af5a8c44167cbb1e447e60713a988032e1bd0941bad84ebc7055cd7507a6d42"
+        },
+        "backend/matchday_highlights.py": {
+          "source": "backend/matchday_highlights.py",
+          "sha256": "849b72bf1f9780d7558de4fc0874b4eef745218d35ae444316c578cce0fc82e9"
+        },
+        "backend/migrations/20260813_social_mvp_v1.sql": {
+          "source": "backend/migrations/20260813_social_mvp_v1.sql",
+          "sha256": "69d68e519d5fcf7ed4c92998551b053668ad330edbd1e18914bad8b42e6b9063"
+        },
+        "backend/migrations/20260813_social_mvp_v1_rollback.sql": {
+          "source": "backend/migrations/20260813_social_mvp_v1_rollback.sql",
+          "sha256": "f9e5ee221b1581aafea5232a7f60a8f17b2ff4c23b716d89a527dd7d4e969754"
+        },
+        "backend/migrations/20260814_venue_identity.sql": {
+          "source": "backend/migrations/20260814_venue_identity.sql",
+          "sha256": "64efb61505aab5e6400a94e3f2f1abc2ccc22b0207b59f692a47484efefce767"
+        },
+        "backend/migrations/20260817_venue_visits.sql": {
+          "source": "backend/migrations/20260817_venue_visits.sql",
+          "sha256": "08eb9400c1569343802fbd8124483e1f51e64c145ed17e2c083d27f0b22c0c39"
+        },
+        "backend/migrations/20260817_venue_visits_rollback.sql": {
+          "source": "backend/migrations/20260817_venue_visits_rollback.sql",
+          "sha256": "a5a6bc46da5dcc2519552b2878882bb02be6d9ae4b8bfd3459b1e8642012cb75"
+        },
+        "backend/migrations/20260818_phase_4a_identity_foundation.sql": {
+          "source": "backend/migrations/20260818_phase_4a_identity_foundation.sql",
+          "sha256": "e7ce28da2744d924c8e2a0091f651ba1c2a9ff06d51317601cb8c272c975bdf8"
+        },
+        "backend/migrations/20260818_phase_4a_identity_foundation_rollback.sql": {
+          "source": "backend/migrations/20260818_phase_4a_identity_foundation_rollback.sql",
+          "sha256": "b6020310e54c76a25bb9c091e5b033c5e54b448ba8d5cd039ea2a0d90dbb99ed"
+        },
+        "backend/migrations/20260819_phase_4c_session_revocation.sql": {
+          "source": "backend/migrations/20260819_phase_4c_session_revocation.sql",
+          "sha256": "ccd29aff9f49cb484280140be4fff1db11b9bdd3b25ec207196a1f03c1a82a5c"
+        },
+        "backend/migrations/20260819_phase_4c_session_revocation_rollback.sql": {
+          "source": "backend/migrations/20260819_phase_4c_session_revocation_rollback.sql",
+          "sha256": "34fdab6c641eacc1a99ad72e735a637fd4dd967c972b1086ff51610f23600d9d"
+        },
+        "backend/migrations/20260820_fixture_datetime_utc.sql": {
+          "source": "backend/migrations/20260820_fixture_datetime_utc.sql",
+          "sha256": "e917d2f030d8b4093a86213d62ee8131757c5c1becd741bc632f740c7d9db6d2"
+        },
+        "backend/migrations/20260820_fixture_datetime_utc_rollback.sql": {
+          "source": "backend/migrations/20260820_fixture_datetime_utc_rollback.sql",
+          "sha256": "fff92fd2e963b4c0b699e40abcf2dcef4c0085f0dd11478f3367957e4f45246b"
+        },
+        "backend/migrations/20260821_account_conversion_handoffs.sql": {
+          "source": "backend/migrations/20260821_account_conversion_handoffs.sql",
+          "sha256": "06a981eb24e8a987e61b1b4995a5e581673fd44574e364408c049abd64a5c4d1"
+        },
+        "backend/migrations/20260821_account_conversion_handoffs_rollback.sql": {
+          "source": "backend/migrations/20260821_account_conversion_handoffs_rollback.sql",
+          "sha256": "3711bfc6ce7e7d4cdbbabe6313bf70f565ddc945cdad95b365a90ec91a617d16"
+        },
+        "backend/migrations/20260821_venue_guide_facts.sql": {
+          "source": "backend/migrations/20260821_venue_guide_facts.sql",
+          "sha256": "92b4acde3907cd5234a6b6376ffb8bb0b82d9be063e4c5cf9c7d85223574fade"
+        },
+        "backend/migrations/20260821_venue_guide_facts_rollback.sql": {
+          "source": "backend/migrations/20260821_venue_guide_facts_rollback.sql",
+          "sha256": "f647cd55d8aedbfbe7c6e0f489855c789d63f8a8743cb95e78e79216f90e7940"
+        },
+        "backend/migrations/20260826_club_venue_know.sql": {
+          "source": "backend/migrations/20260826_club_venue_know.sql",
+          "sha256": "740bb7a2efaafc0fe5e0548037ab17c8518bb2c4062fd5ee1a516627ded82c38"
+        },
+        "backend/migrations/20260826_club_venue_know_rollback.sql": {
+          "source": "backend/migrations/20260826_club_venue_know_rollback.sql",
+          "sha256": "adb813467dd5f95e53c7a09c66be1938de4302699648aa7600a6d49030087f97"
+        },
+        "backend/migrations/20260902_decide_v1.sql": {
+          "source": "backend/migrations/20260902_decide_v1.sql",
+          "sha256": "1089f6b94d0d13892e3d15d93b71ae66b5e74704825aa1d68a3feb5ae28df90c"
+        },
+        "backend/migrations/20260902_decide_v1_rollback.sql": {
+          "source": "backend/migrations/20260902_decide_v1_rollback.sql",
+          "sha256": "08d12cd4d4b8cd3e3ea1253d2fde47e494601b13b9abaabb8ff0bca5d2c06fd6"
+        },
+        "backend/migrations/20260903_decide_team_priority.sql": {
+          "source": "backend/migrations/20260903_decide_team_priority.sql",
+          "sha256": "f2dd0420d241a6ea8cad8f4d1a6afa272df1ffca310a8cfbf60eac184115f891"
+        },
+        "backend/migrations/20260903_decide_team_priority_rollback.sql": {
+          "source": "backend/migrations/20260903_decide_team_priority_rollback.sql",
+          "sha256": "b937dce7bc48761d65fe5b650c86304b6fd1a56f9a5e520259244b73673f0508"
+        },
+        "backend/migrations/20260906_btm_supporting_line_capacity.sql": {
+          "source": "backend/migrations/20260906_btm_supporting_line_capacity.sql",
+          "sha256": "40ddd4e6fa9d727c5ac03d21130132bb4e75c6ff109f62515aa4edbe023d70f1"
+        },
+        "backend/migrations/20260906_btm_supporting_line_capacity_rollback.sql": {
+          "source": "backend/migrations/20260906_btm_supporting_line_capacity_rollback.sql",
+          "sha256": "6cd7820225f48ae3902b14df41d95690bbafd35a00aa84ca72d99a2d9f356042"
+        },
+        "backend/migrations/20260908_btm_serving_safety.sql": {
+          "source": "backend/migrations/20260908_btm_serving_safety.sql",
+          "sha256": "073100b3a12bcefeb5f347adc5a2a252eb14ec1a9f43838cdd9c679eebbbd4dd"
+        },
+        "backend/migrations/20260908_btm_serving_safety_rollback.sql": {
+          "source": "backend/migrations/20260908_btm_serving_safety_rollback.sql",
+          "sha256": "59e41ce3956e1c7117a0270d7ac73bf5ea94151de56bba84d984428466532f42"
+        },
+        "backend/migrations/20260910_know_v1.sql": {
+          "source": "backend/migrations/20260910_know_v1.sql",
+          "sha256": "397438ccf1ee94218e50aac5d48884cf76784467c8b42c7480aee1115c4f5f95"
+        },
+        "backend/migrations/20260910_know_v1_rollback.sql": {
+          "source": "backend/migrations/20260910_know_v1_rollback.sql",
+          "sha256": "209b44f3fd4c869be405048b82d87f35b83b8f8419dfb979a37fe28c6092760c"
+        },
+        "backend/migrations/20260920_team_identity_option1.sql": {
+          "source": "backend/migrations/20260920_team_identity_option1.sql",
+          "sha256": "c4d35b0cda2be2d7226b5ff7d3b46cb281b38f0fae39c07bbf4f562dd558e812"
+        },
+        "backend/migrations/20260920_team_identity_option1_rollback.sql": {
+          "source": "backend/migrations/20260920_team_identity_option1_rollback.sql",
+          "sha256": "bb4ca2ce29a292b480b6b3f940396b3766f9806802b86c131a6edb17132d5681"
+        },
+        "backend/migrations/20260927_ticketing_v2_t1.sql": {
+          "source": "backend/migrations/20260927_ticketing_v2_t1.sql",
+          "sha256": "881d513a5c390a54de77b63b596ace024eca79d6ba4bdd4b519ea5b9862b147f"
+        },
+        "backend/migrations/20260927_ticketing_v2_t1_rollback.sql": {
+          "source": "backend/migrations/20260927_ticketing_v2_t1_rollback.sql",
+          "sha256": "f55026f7d0ada732639c51052b61d46e9652a7faa63184993e9395939ad60c6a"
+        },
+        "backend/migrations/20261001_btm_location_coordinates.sql": {
+          "source": "backend/migrations/20261001_btm_location_coordinates.sql",
+          "sha256": "f12676dba8143881b931bf526cd920bd63f9e4473e51524ba3b429ac48e78155"
+        },
+        "backend/migrations/20261001_btm_location_coordinates_rollback.sql": {
+          "source": "backend/migrations/20261001_btm_location_coordinates_rollback.sql",
+          "sha256": "6e36ea1c85334137d91dadbb49565bfef3e6070c9fdf39a400ba64117dd2301b"
+        },
+        "backend/migrations/20261003_ticket_sources_team_owner.sql": {
+          "source": "backend/migrations/20261003_ticket_sources_team_owner.sql",
+          "sha256": "3c58458400ce65a689f505d6b8217e5efa8d632fc16c139b226f2306395dd1c7"
+        },
+        "backend/migrations/20261003_ticket_sources_team_owner_rollback.sql": {
+          "source": "backend/migrations/20261003_ticket_sources_team_owner_rollback.sql",
+          "sha256": "4b7b0f3c525fdb2242d5c55b462c8f41cd3588dbe8f81feffa871c23f2ca1024"
+        },
+        "backend/migrations/20261009_matchdays_going.sql": {
+          "source": "backend/migrations/20261009_matchdays_going.sql",
+          "sha256": "7a59f540bddcb64ad69b8ec5a09d88bdf0210c8a888a3533bb2f6ab846a32ba1"
+        },
+        "backend/migrations/20261013_terrace_photo_b1.sql": {
+          "source": "backend/migrations/20261013_terrace_photo_b1.sql",
+          "sha256": "cebf3433451a635208021fd49bd6786025cfb75b3fe1260415c7660874d07fe5"
+        },
+        "backend/migrations/20261013_terrace_photo_b1_rollback.sql": {
+          "source": "backend/migrations/20261013_terrace_photo_b1_rollback.sql",
+          "sha256": "7f221759ada9746330d0a83a7eb9a7028251173ad01f96626485ac669aafa5de"
+        },
+        "backend/migrations/20261013_terrace_photo_foundation.sql": {
+          "source": "backend/migrations/20261013_terrace_photo_foundation.sql",
+          "sha256": "2434dfd6e6384b1e5c23d0c2dcff86cfb1962135a498f956bf8300df935cffb7"
+        },
+        "backend/migrations/20261013_terrace_photo_foundation_rollback.sql": {
+          "source": "backend/migrations/20261013_terrace_photo_foundation_rollback.sql",
+          "sha256": "ad3c78416df8311e2a608fd08295c3218b0a25188590eb41596eca2e2dba2b61"
+        },
+        "backend/migrations/20261018_venue_equivalence.sql": {
+          "source": "backend/migrations/20261018_venue_equivalence.sql",
+          "sha256": "8138830334e81340ad10d48e68e6a412744987ae63dae5cccbe79b8c78366a5a"
+        },
+        "backend/migrations/20261018_venue_equivalence_rollback.sql": {
+          "source": "backend/migrations/20261018_venue_equivalence_rollback.sql",
+          "sha256": "8a0fc826e5cc922d4c21a92aaad5c192df1b435a35804a056137fd578cc407aa"
+        },
+        "backend/migrations/20261022_fixture_event_snapshots.sql": {
+          "source": "backend/migrations/20261022_fixture_event_snapshots.sql",
+          "sha256": "02f829f496f01345f25a49978fd3a085d82d53e2914a1bba4a1d0766d852bea8"
+        },
+        "backend/migrations/20261022_fixture_event_snapshots_rollback.sql": {
+          "source": "backend/migrations/20261022_fixture_event_snapshots_rollback.sql",
+          "sha256": "91b5593b3e31e4c5f9876debd4bb69d114db0e4b64fb960364b266e93d426531"
+        },
+        "backend/migrations/20261101_account_deletion_requests.sql": {
+          "source": "backend/migrations/20261101_account_deletion_requests.sql",
+          "sha256": "65748e6ed4c2e15b1f2fa81e77495d99afac8cb40827d52d36615ea5a2ac1db3"
+        },
+        "backend/migrations/20261101_supporter_blocks.sql": {
+          "source": "backend/migrations/20261101_supporter_blocks.sql",
+          "sha256": "e17af6605693e29c54614442ed7cab3d5b22df178e9349c8553a4f2d07c42572"
+        },
+        "backend/migrations/20261110_fixture_integrity.sql": {
+          "source": "backend/migrations/20261110_fixture_integrity.sql",
+          "sha256": "784b06d5920b8c4bd1c17aca330806622051a98ea5f9a49c49cac5161f286dcc"
+        },
+        "backend/migrations/20261110_fixture_integrity_rollback.sql": {
+          "source": "backend/migrations/20261110_fixture_integrity_rollback.sql",
+          "sha256": "d3beb27cfd20dde2f99a8db2aeafb62c197fb78f4235eb2eaebecefcf885fb0e"
+        },
+        "backend/models.py": {
+          "source": "backend/models.py",
+          "sha256": "ea99a0149b1fcfbe893a4bc6b7a36e6964c88c5e1b8eb7b60ae58aef391e90a7"
+        },
+        "backend/official_channels.py": {
+          "source": "backend/official_channels.py",
+          "sha256": "05eb6e2f4c1928ab6d0ce7346da5e3b222d6b865b34a70ad95423f67eb4b141e"
+        },
+        "backend/prepare_club_venue_backfill.py": {
+          "source": "backend/prepare_club_venue_backfill.py",
+          "sha256": "476954d7fdd463cad3a0bdf9284f66ed1061910402581d4390dc0314c830d329"
+        },
+        "backend/prepare_decide_release.py": {
+          "source": "backend/prepare_decide_release.py",
+          "sha256": "272c57c908fac25ff9c36b1620dc898bdbc8c1eb2e59489c52b9e06d1cdb7cfd"
+        },
+        "backend/production_source_continuity.py": {
+          "source": "backend/production_source_continuity.py",
+          "sha256": "14070c7a24ba36ec910ad2c763fc78153f3575975c9233d0963eebf656e430ba"
+        },
+        "backend/provider_identity_guard.py": {
+          "source": "backend/provider_identity_guard.py",
+          "sha256": "540360d2deb78cf71bca06813606aa3decb1213600f8a6fbfbc7c92deac50704"
+        },
+        "backend/provider_inventory.py": {
+          "source": "backend/provider_inventory.py",
+          "sha256": "0af47006bef173e70111982e2a81511bdb7c671401da76feace709e7366ce9eb"
+        },
+        "backend/rollback_club_venue_backfill.py": {
+          "source": "backend/rollback_club_venue_backfill.py",
+          "sha256": "5c200076dfc5c3ab5032a4f58f4ee5f26b7d00fb9f2821ce8ae6282defe15ee5"
+        },
+        "backend/rollback_english_know_batch2.py": {
+          "source": "backend/rollback_english_know_batch2.py",
+          "sha256": "934dec192d4dfa5f460590909ebc95f124cba8e237701962fd425fc0151012e4"
+        },
+        "backend/run_know_population.py": {
+          "source": "backend/run_know_population.py",
+          "sha256": "f11fe88d5c15591df1e60375c51581df6b3a6d65ff8e6b95600b1486476fae59"
+        },
+        "backend/schemas.py": {
+          "source": "ops/production_sources/api-guest-matchdays/backend/schemas.py",
+          "sha256": "5189d702ca9600402244b9ac33b359c180b0f21f7431dfcfd69b981549022cf8"
+        },
+        "backend/spain_know_decide_dry_run.py": {
+          "source": "backend/spain_know_decide_dry_run.py",
+          "sha256": "221d5bd9a556215537ad89d6f5870f8922582dfe940afd9af83c8a96a4e12397"
+        },
+        "backend/spain_know_decide_publication.py": {
+          "source": "backend/spain_know_decide_publication.py",
+          "sha256": "5adcbad7827f753dc6e951ce6debf7d27696d2912b1d7dc6a41cd7ec6796094a"
+        },
+        "backend/supporter_blocks.py": {
+          "source": "backend/supporter_blocks.py",
+          "sha256": "215ad926d117b90532178f58d56a49ba700bc18bb107f7009e2b2c449d0ede42"
+        },
+        "backend/team_badges.py": {
+          "source": "backend/team_badges.py",
+          "sha256": "c36072964a859cfda64d94f9cafb43889c70ca544b43c80a0dab97840aa67f4f"
+        },
+        "backend/terraces.py": {
+          "source": "backend/terraces.py",
+          "sha256": "5665701df5427edf43d051d76de15e2318b083dd1b20f93b32e2e97391507a1a"
+        },
+        "backend/terraces_api.py": {
+          "source": "ops/production_sources/api-guest-matchdays/backend/terraces_api.py",
+          "sha256": "0ff38621dae69e4782cbcfd4bf4d30186e16076b97f77f528eddaa2423981a0e"
+        },
+        "backend/terraces_cleanup.py": {
+          "source": "backend/terraces_cleanup.py",
+          "sha256": "17f06b52ae9673d275877fa9b3d516a4389abf044af9e84da8c5e0c5e0980fe7"
+        },
+        "backend/terraces_image_worker.py": {
+          "source": "backend/terraces_image_worker.py",
+          "sha256": "c5adc2626194426f614ee2c95a56900fd37ea00f2cf4b5bca31fe1bae6f978fe"
+        },
+        "backend/terraces_images.py": {
+          "source": "backend/terraces_images.py",
+          "sha256": "84ece23eaba2aaf968cca87a7b523adae55bbd1a42a0fe1ec028d3ef5716e8b6"
+        },
+        "backend/terraces_service.py": {
+          "source": "ops/production_sources/api-guest-matchdays/backend/terraces_service.py",
+          "sha256": "9df4525ebdf45ac7086ba6a315f3386f92984c364762591e233b1ac97e1265f5"
+        },
+        "backend/terraces_storage.py": {
+          "source": "backend/terraces_storage.py",
+          "sha256": "5c8066fbc76d99954723f0fac9b83422273acea23458a3b1f3dd64833f58551e"
+        },
+        "backend/tests/test_account_claim.py": {
+          "source": "backend/tests/test_account_claim.py",
+          "sha256": "7b053d424c6587e7364adae33dca463947cf970dba37e778b82a514841fcd51e"
+        },
+        "backend/tests/test_account_deletion.py": {
+          "source": "backend/tests/test_account_deletion.py",
+          "sha256": "2dce57518252410f92bf139e576d1918983abde846970b32b686071af70a0249"
+        },
+        "backend/tests/test_account_ux.py": {
+          "source": "backend/tests/test_account_ux.py",
+          "sha256": "c5c806ad495cb3fa14fee36356e57ec30806a004429e894ca07ce795afd621a8"
+        },
+        "backend/tests/test_analytics_audience.py": {
+          "source": "backend/tests/test_analytics_audience.py",
+          "sha256": "9f1ca85d7292ab2725d5f8c2420f0ca73b3129bba83691ec81219cb013eab4dd"
+        },
+        "backend/tests/test_apply_decide_publication.py": {
+          "source": "backend/tests/test_apply_decide_publication.py",
+          "sha256": "62b78d68364bc1b76b8846137d9ddb05ced66e30b736139e293925957bc0cf5a"
+        },
+        "backend/tests/test_apply_know_btm_publication.py": {
+          "source": "backend/tests/test_apply_know_btm_publication.py",
+          "sha256": "3ebe1efaeb0790d8ab06e5b427bbd1e53b2ef7ac3f0ca0810184f8d33fef768a"
+        },
+        "backend/tests/test_btm_navigation.py": {
+          "source": "backend/tests/test_btm_navigation.py",
+          "sha256": "46b3c2befd8581b2923055411f198b927686cfd881fd6b054456bf86cad09a86"
+        },
+        "backend/tests/test_build8_integration.py": {
+          "source": "backend/tests/test_build8_integration.py",
+          "sha256": "c9e78ef58b0ec75a5b915b05c6f684d015a7a61c52c37ff0c1d06f38b5e55452"
+        },
+        "backend/tests/test_build8_safety.py": {
+          "source": "backend/tests/test_build8_safety.py",
+          "sha256": "4be7a781aeeda8bc06be901bf6ff23f214f4d757111ecea4d34644919c2a602d"
+        },
+        "backend/tests/test_club_venue_backfill_write.py": {
+          "source": "backend/tests/test_club_venue_backfill_write.py",
+          "sha256": "10620f1e7dbcfbbb031a99fe82080af32753f42b273a0e3f27eb6775e165ca89"
+        },
+        "backend/tests/test_club_venue_know.py": {
+          "source": "backend/tests/test_club_venue_know.py",
+          "sha256": "bce8141e9100c6fe79305737efc948b1ac0caf0cffdf47479202ae3646617233"
+        },
+        "backend/tests/test_club_venue_serving.py": {
+          "source": "backend/tests/test_club_venue_serving.py",
+          "sha256": "739f27b144cedf6285be8949f21f5179970c3e1207708ff4780e11302750be82"
+        },
+        "backend/tests/test_database_target.py": {
+          "source": "backend/tests/test_database_target.py",
+          "sha256": "413839075e3218175db080bbf8cbd60fad2b05f98e50a2062896bc7fa501acd4"
+        },
+        "backend/tests/test_decide_inventory.py": {
+          "source": "backend/tests/test_decide_inventory.py",
+          "sha256": "0fec84b79ddb37df0eecb4ef9876ac0b88dd23328a081346fa69ed1c045fbcca"
+        },
+        "backend/tests/test_decision.py": {
+          "source": "backend/tests/test_decision.py",
+          "sha256": "66ef3099f61a5338c78c54a8e274b1c7e965f7d2acf36472bf0321e037c7ae46"
+        },
+        "backend/tests/test_deletion_safeguards.py": {
+          "source": "backend/tests/test_deletion_safeguards.py",
+          "sha256": "f66ad258f74ac2a32a4efdfa996ea0895b6724a1ae5c1e7dc6d4e00662dbb280"
+        },
+        "backend/tests/test_discover_bounded_release.py": {
+          "source": "ops/production_sources/api-guest-matchdays/backend/tests/test_discover_bounded_release.py",
+          "sha256": "4472af0eb5e1eb49e001946db0f4476e6bf44b9d8acef7ebee39f7963b98c610"
+        },
+        "backend/tests/test_editorial_contract.py": {
+          "source": "backend/tests/test_editorial_contract.py",
+          "sha256": "73f05dc1b7483e6eb883c8d59f9cce1059f242481f419238693180670687a88d"
+        },
+        "backend/tests/test_english_know_batch2_population.py": {
+          "source": "backend/tests/test_english_know_batch2_population.py",
+          "sha256": "d2cd7eadfd2b7280f3526825268872199fc254f5c0b049d80a076c05b6fd55ea"
+        },
+        "backend/tests/test_fixture_contract.py": {
+          "source": "backend/tests/test_fixture_contract.py",
+          "sha256": "cc700b57e488c9ac7342bdec13b41839563f4cb6bfa15568cb7abb5cd5ee4089"
+        },
+        "backend/tests/test_fixture_integrity_api.py": {
+          "source": "ops/production_sources/api/backend/tests/test_fixture_integrity_api.py",
+          "sha256": "13e7936af8e5f48ea35943c1af72fa3ee2219619945aca693c1f4829ed5b91b5"
+        },
+        "backend/tests/test_fixture_official_actions.py": {
+          "source": "backend/tests/test_fixture_official_actions.py",
+          "sha256": "454cfd8bbcbf9694ca98ac3bc8562988ef47d0f6df43e1e68a6cad447b2d52ca"
+        },
+        "backend/tests/test_fixture_tickets.py": {
+          "source": "backend/tests/test_fixture_tickets.py",
+          "sha256": "91e50f2a87af088323e4a7838da78a1b5b3da3ffbf42bb4f95b37603feab4671"
+        },
+        "backend/tests/test_fixture_type.py": {
+          "source": "backend/tests/test_fixture_type.py",
+          "sha256": "8d837939de9c8e6706b40a7c31261a59bdb70a9390e94918969794e4adc2d61c"
+        },
+        "backend/tests/test_football_footprint.py": {
+          "source": "backend/tests/test_football_footprint.py",
+          "sha256": "44aec493676bfb1c072e6ae0e7a8b2bbf7468e15d0603cc5d0c24bf4ddc4daca"
+        },
+        "backend/tests/test_footprint_catalogue_limits.py": {
+          "source": "backend/tests/test_footprint_catalogue_limits.py",
+          "sha256": "6d97955f8e6620d99c73886e9fba5d55fff4eb658cb30714daa7549f8efcf672"
+        },
+        "backend/tests/test_france_know_decide_dry_run.py": {
+          "source": "backend/tests/test_france_know_decide_dry_run.py",
+          "sha256": "9f321369e02f7a64526fdb5c00c60de2e408570220a100422690d44f7cb88bd2"
+        },
+        "backend/tests/test_guest_discovery.py": {
+          "source": "ops/production_sources/api-guest-matchdays/backend/tests/test_guest_discovery.py",
+          "sha256": "d08668ad2661fe4f0d7d6e8a576c9a8462df31546f63b9ab297262fefc7eb58f"
+        },
+        "backend/tests/test_identity.py": {
+          "source": "ops/production_sources/api-guest-matchdays/backend/tests/test_identity.py",
+          "sha256": "97466c2869eef97aad1d8a67900d7df49016f5a9cee2ba822926cedef3fb6c24"
+        },
+        "backend/tests/test_jwks_release.py": {
+          "source": "ops/production_sources/api-guest-matchdays/backend/tests/test_jwks_release.py",
+          "sha256": "74589ff8fc8750af4e15bfd3f96300306a6d8321e8c49bdb5352373b418a365a"
+        },
+        "backend/tests/test_know_btm_remediation.py": {
+          "source": "backend/tests/test_know_btm_remediation.py",
+          "sha256": "a9e28afef8d8226bd89862c31ebf85b2e500e0a6118277504647198bc157269d"
+        },
+        "backend/tests/test_know_population.py": {
+          "source": "backend/tests/test_know_population.py",
+          "sha256": "ff4d4bffa62b7567bf5a5b35a5bf16be3ba218bb131bdfa7a53110126c419398"
+        },
+        "backend/tests/test_know_v1.py": {
+          "source": "backend/tests/test_know_v1.py",
+          "sha256": "926eafb7b146f0aa26e97ef11bea08eda56abe601f96092b88c8080b97087185"
+        },
+        "backend/tests/test_know_v1_database.py": {
+          "source": "backend/tests/test_know_v1_database.py",
+          "sha256": "8e5d2929bc2f76f7144e58f77a734e384513a84fc64e6dbcc6b54a7ddc5c5379"
+        },
+        "backend/tests/test_know_v1_publication.py": {
+          "source": "backend/tests/test_know_v1_publication.py",
+          "sha256": "d0405a88add221a9107799c4768c79b052a050a60cf32f4295c23227815cd0af"
+        },
+        "backend/tests/test_location_safety.py": {
+          "source": "backend/tests/test_location_safety.py",
+          "sha256": "b285e9e6c672d1432c44cbc17bd3a2ed2ccef31527c0e5043025f32eb37bf185"
+        },
+        "backend/tests/test_matchday_highlights.py": {
+          "source": "backend/tests/test_matchday_highlights.py",
+          "sha256": "09f86b8957c4d7d18df6cbcde8b191bf3a11c5da006cbfbac00ffcfa1bdc53b4"
+        },
+        "backend/tests/test_matchdays_going.py": {
+          "source": "backend/tests/test_matchdays_going.py",
+          "sha256": "3c96478f38753407d938c79f378f69f6f478975649495910481ddf0a9f48b9c1"
+        },
+        "backend/tests/test_own_photo_submissions.py": {
+          "source": "ops/production_sources/api-guest-matchdays/backend/tests/test_own_photo_submissions.py",
+          "sha256": "4bbf91cfa98901e08b98d41cf75ab0cd6598d9bbc87a21c916e9a4f0170ff78c"
+        },
+        "backend/tests/test_personal_ratings.py": {
+          "source": "backend/tests/test_personal_ratings.py",
+          "sha256": "584c263f31d151767bb702d1469cdef3d98ea03d6cda2ab664fb4d66d6941332"
+        },
+        "backend/tests/test_prepare_club_venue_backfill.py": {
+          "source": "backend/tests/test_prepare_club_venue_backfill.py",
+          "sha256": "c5195049a35284b3475354cc9f4e7d9eaefd25f0ceb5acee6cab39e1386c856e"
+        },
+        "backend/tests/test_profile_ground_count.py": {
+          "source": "backend/tests/test_profile_ground_count.py",
+          "sha256": "73c63938d745fd75a097027a04ff99f6819e13a4804ad8f3e5e7dadc331d3a09"
+        },
+        "backend/tests/test_provider_identity_guard.py": {
+          "source": "backend/tests/test_provider_identity_guard.py",
+          "sha256": "eb50bff8a857fb4ab5bfb9172a5b210dc617afd70bf09317a355d479e9c5c57f"
+        },
+        "backend/tests/test_social_permissions.py": {
+          "source": "backend/tests/test_social_permissions.py",
+          "sha256": "8d47f75c4b3d2156218738cae781b4d5e6efac0b6610bbcbf0c61784486716de"
+        },
+        "backend/tests/test_spain_know_decide_dry_run.py": {
+          "source": "backend/tests/test_spain_know_decide_dry_run.py",
+          "sha256": "1a8bba867061238e525411f17654d468d17d98b57f5c248dc071c825e1ca1001"
+        },
+        "backend/tests/test_team_badges.py": {
+          "source": "backend/tests/test_team_badges.py",
+          "sha256": "863327460102bc3ef41804e8dc40a26376f4471c0547bfd2d2f8d67ae792425f"
+        },
+        "backend/tests/test_team_identity_option1_migration.py": {
+          "source": "backend/tests/test_team_identity_option1_migration.py",
+          "sha256": "88e1f5f36293d0d61353dfdee5d6a95bf5bc63577b2c0688cd415eca49f23b33"
+        },
+        "backend/tests/test_terraces.py": {
+          "source": "backend/tests/test_terraces.py",
+          "sha256": "f915f9e2ddb5018ea2d8a5c310fae8928d09b8413c51df4b0d34c86f41acda8f"
+        },
+        "backend/tests/test_terraces_api.py": {
+          "source": "backend/tests/test_terraces_api.py",
+          "sha256": "3f15aa906636a2f5d3538047bf91bef009d66dae13a4af2479db35c765560537"
+        },
+        "backend/tests/test_terraces_apple_hdr.py": {
+          "source": "backend/tests/test_terraces_apple_hdr.py",
+          "sha256": "3861220e9c6da14ca0348746a9b39ef2a9c57858cf676824c5c7fcc34036c79f"
+        },
+        "backend/tests/test_terraces_auto_approval.py": {
+          "source": "backend/tests/test_terraces_auto_approval.py",
+          "sha256": "fbafa7b245d6730c0c6142c27c340a3b40e3df2ae8a8f6ef2593aafcf97fb2e7"
+        },
+        "backend/tests/test_terraces_b1.py": {
+          "source": "backend/tests/test_terraces_b1.py",
+          "sha256": "1c37b7269e668b8ac0012c12083100309587233a76378d94ca52cf78990fba78"
+        },
+        "backend/tests/test_terraces_cleanup.py": {
+          "source": "backend/tests/test_terraces_cleanup.py",
+          "sha256": "be97c655dec111e94fdaf2b30054c7650c6a4a3f2b8fb83e57bf2f026759bf85"
+        },
+        "backend/tests/test_terraces_discover.py": {
+          "source": "backend/tests/test_terraces_discover.py",
+          "sha256": "0cd5a1630fbaa88c57d50065751f3faf412b1218e84f0001771758d09f867b55"
+        },
+        "backend/tests/test_terraces_image_errors.py": {
+          "source": "backend/tests/test_terraces_image_errors.py",
+          "sha256": "f03241eae9940925e3ee6046b5085cd7c901ca96b7b3c8bfd429ea0700f870bf"
+        },
+        "backend/tests/test_terraces_images.py": {
+          "source": "backend/tests/test_terraces_images.py",
+          "sha256": "ccb3bf338221cd3eb1ebaa91b7072508361e979bf34a696a929080bad8ba9eca"
+        },
+        "backend/tests/test_terraces_public.py": {
+          "source": "backend/tests/test_terraces_public.py",
+          "sha256": "92bc6b071e8c032749d3332c2f2b5751a41a8301793060c449b2a902d59f9193"
+        },
+        "backend/tests/test_terraces_request_diagnostic.py": {
+          "source": "backend/tests/test_terraces_request_diagnostic.py",
+          "sha256": "c547c8aede71ebf7698277e9eb42b11b3052c553ad076181c08f87b28572eb08"
+        },
+        "backend/tests/test_terraces_storage.py": {
+          "source": "backend/tests/test_terraces_storage.py",
+          "sha256": "6da88d2d86cc560d23d6c447142f62843328242f641541b2d3ff3d9eb277da36"
+        },
+        "backend/tests/test_ticketing_v2.py": {
+          "source": "backend/tests/test_ticketing_v2.py",
+          "sha256": "3dd3bef87b9eacedd48f81633b65d31cefd814568306a56b12b467f7b02d092b"
+        },
+        "backend/tests/test_ticketing_v2_migration.py": {
+          "source": "backend/tests/test_ticketing_v2_migration.py",
+          "sha256": "07736763701ed5d558e74fdbf0e6fc94c6f4d3187eb207dd16cf06f05a373945"
+        },
+        "backend/tests/test_venue_equivalence.py": {
+          "source": "backend/tests/test_venue_equivalence.py",
+          "sha256": "f141211a4b10d8d8fe96cf28da04a326ed0e4dec8668fba4346dde982e926408"
+        },
+        "backend/tests/test_venue_guides.py": {
+          "source": "backend/tests/test_venue_guides.py",
+          "sha256": "f3ca488d76b0f62b92346f97520c9992cc600e644d6c1fc13d02c20ba3963b04"
+        },
+        "backend/tests/test_venue_timezone.py": {
+          "source": "backend/tests/test_venue_timezone.py",
+          "sha256": "48807f6a64a158a98693a8db55129e1ac5c3b54a2d0c472e973cb74f0fb05efa"
+        },
+        "backend/tests/test_venue_visits.py": {
+          "source": "backend/tests/test_venue_visits.py",
+          "sha256": "d2473d55eee4c823ffab135f97842b8e68c657a3f8544cba7817c31bc1a1b19f"
+        },
+        "backend/ticketing_v2.py": {
+          "source": "backend/ticketing_v2.py",
+          "sha256": "4ae4e2f388e714f5c8dde499a4c4f9b1f4bf8e792dc2ef2b094275b2b5734b42"
+        },
+        "backend/venue_guides.py": {
+          "source": "backend/venue_guides.py",
+          "sha256": "625319de9a15c75494fa86abe167b3e481bb4d71ee0d1abf192814ec053369a5"
+        },
+        "backend/venue_resolution.py": {
+          "source": "ops/production_sources/api/backend/venue_resolution.py",
+          "sha256": "5a3413533d666d43e3c058af2ff106eed50321e7e6a594f3bb115eae6dccae63"
+        },
+        "backend/venue_timezone.py": {
+          "source": "backend/venue_timezone.py",
+          "sha256": "ab16b7123fca6b2d786dd1ef777cb70ac3c344f09c97add52e3a16711b3bf3b8"
+        },
+        "config/discovery_team_reviews.json": {
+          "source": "config/discovery_team_reviews.json",
+          "sha256": "b97a67a5bd671a072f2b24ca35244c1e08a70ccc02fea19d533390b8b6c033b9"
+        },
+        "config/discovery_venue_reviews.json": {
+          "source": "config/discovery_venue_reviews.json",
+          "sha256": "594bb36e8e79aec29904182ae495ca7583ab3bbe8dd354c594e697af1115f947"
+        },
+        "config/europe-approved-http-ticketing.json": {
+          "source": "config/europe-approved-http-ticketing.json",
+          "sha256": "138e05bc3fa2461f328a1fd6a4e9428d1fc26280cce19d9d7b59f0bbe708ff7f"
+        },
+        "config/fixture_reconciliation_holds.json": {
+          "source": "config/fixture_reconciliation_holds.json",
+          "sha256": "546b4d32bd443661f774fd649b17fcc4220c69ae93e3794efcddcbbf09c01b6c"
+        },
+        "config/global_fixture_discovery.json": {
+          "source": "config/global_fixture_discovery.json",
+          "sha256": "0863ac25d5d079a8e9c203876e10a3745e2e85e2b2eaac9336585d5bea559c8c"
+        },
+        "config/leagues.py": {
+          "source": "config/leagues.py",
+          "sha256": "c8355437645d40b87380b771f6158f7f158e76f444ffd53406d0d85d05519840"
+        },
+        "config/usa_venue_remediation_v1.json": {
+          "source": "config/usa_venue_remediation_v1.json",
+          "sha256": "18630b9e261ab8c22054ff49fd9e2eba912bc2be05920b23c14d84773dc7961f"
+        },
+        "config/venue_overrides.py": {
+          "source": "config/venue_overrides.py",
+          "sha256": "71e0a011a8c5b305868cd63f9247ac1753dac15ea8cd8b0d4d756735d5be99cf"
+        },
+        "ingestion/__init__.py": {
+          "source": "ingestion/__init__.py",
+          "sha256": "fc91818b44a4376b42c3bff2b502819428a27a06bd019946ace54756673fe595"
+        },
+        "ingestion/api_football.py": {
+          "source": "ingestion/api_football.py",
+          "sha256": "d1a6613e2ed4ea95e83a37ab1c9f33292f1759ed38323bb3ee31333482e5e6fe"
+        },
+        "ingestion/apply_duplicate_venue_repair.py": {
+          "source": "ingestion/apply_duplicate_venue_repair.py",
+          "sha256": "e1b771a9e1011c92554dbca78f8c1d4ee6a21a3763de9f7a54a8457119624999"
+        },
+        "ingestion/apply_global_venue_remediation.py": {
+          "source": "ingestion/apply_global_venue_remediation.py",
+          "sha256": "ada49fb05e21d15af8e54554504da6ffaf62aea6a487e0d4fa9a960aef65b4c7"
+        },
+        "ingestion/apply_manual_venue_override.py": {
+          "source": "ingestion/apply_manual_venue_override.py",
+          "sha256": "524f6c7c2849630c45132a0d50f7f26122ce1b0afab1b3db479e36f5e628f074"
+        },
+        "ingestion/apply_reviewed_coordinates.py": {
+          "source": "ingestion/apply_reviewed_coordinates.py",
+          "sha256": "9811761744c9828ff1a402d85a7a3c166bc24ff40b44875c6c39952457e75e60"
+        },
+        "ingestion/apply_usa_venue_remediation.py": {
+          "source": "ingestion/apply_usa_venue_remediation.py",
+          "sha256": "9e4303e1298b51d40ae50cb5677804b9f94018d6810b8045fbd2ede41c6ebe72"
+        },
+        "ingestion/audit_europe_map_coverage.py": {
+          "source": "ingestion/audit_europe_map_coverage.py",
+          "sha256": "6c8551062cf740acd6bf39610136af50583396760222ba425673b111598bedbd"
+        },
+        "ingestion/audit_sweden_canonical_coverage.py": {
+          "source": "ingestion/audit_sweden_canonical_coverage.py",
+          "sha256": "f7e19894c5b91eadb2c081a1cf8846dc2607a45437f8d36357f983f2bab6318d"
+        },
+        "ingestion/coordinates.py": {
+          "source": "ingestion/coordinates.py",
+          "sha256": "ee21e1f5c895c6adc03b5a5b5b92d8aee329602fb154381fbde2c170d9e580d6"
+        },
+        "ingestion/coverage_reporting.py": {
+          "source": "ingestion/coverage_reporting.py",
+          "sha256": "ecf8a625e1dcf2121ac02e155776c3707777227e871a07b2f31b1d3c75f19b23"
+        },
+        "ingestion/discovery_venues.py": {
+          "source": "ingestion/discovery_venues.py",
+          "sha256": "25d0f0ed6db6e8d0070e6ccbe4b1fb211902e1f9fd9a765e1f6db4d02ecc3a6c"
+        },
+        "ingestion/environment.py": {
+          "source": "ingestion/environment.py",
+          "sha256": "663f89f9cb5c71ab884cfd51bbe7f4443895feb250cb5c9700cb324d289d9317"
+        },
+        "ingestion/footprint_rollover.py": {
+          "source": "ingestion/footprint_rollover.py",
+          "sha256": "ad40eae519e0e6fc90241777616de93aee416c48f40edabeb786c6bf580cf246"
+        },
+        "ingestion/global_discovery.py": {
+          "source": "ingestion/global_discovery.py",
+          "sha256": "b871d850b6638ca9b3421157fce1c30d5244b0f8c8fd85ac71aac118a25f3a9b"
+        },
+        "ingestion/matchday_highlights.py": {
+          "source": "ingestion/matchday_highlights.py",
+          "sha256": "7060d12674b683344201900f732e8f230c2e123b5457e5607fd0b75338c9bc9d"
+        },
+        "ingestion/migrate_provider_venue_ids.py": {
+          "source": "ingestion/migrate_provider_venue_ids.py",
+          "sha256": "3ae0c16b4ecc30dab30ddabe22b7eca3c24341602e0c26410d74a76057865065"
+        },
+        "ingestion/migrate_venue_visits.py": {
+          "source": "ingestion/migrate_venue_visits.py",
+          "sha256": "4ae8b1bc9f6b7967b10a64544e46965f210d71c4d4a4e72a5c650d3069d68a5e"
+        },
+        "ingestion/pipeline.py": {
+          "source": "ingestion/pipeline.py",
+          "sha256": "ee0231b9f2188e5c40b1684a386a135f36a492c40aad778bbae84e9ef00ebe80"
+        },
+        "ingestion/prepare_sweden_coordinate_review.py": {
+          "source": "ingestion/prepare_sweden_coordinate_review.py",
+          "sha256": "537d16610b2da9ead73ae0f4105842b012664d6131b3a35f286022070ec4aade"
+        },
+        "ingestion/provider_text.py": {
+          "source": "ingestion/provider_text.py",
+          "sha256": "1871402212361dcb2f55720edaaffd3712d46c3b1b10877bba928b87e128692d"
+        },
+        "ingestion/recovery_preflight.py": {
+          "source": "ingestion/recovery_preflight.py",
+          "sha256": "a8259c8ea7b434e5254d8fb79c38c2480fdfcd72aa977f57186903720b2b27fd"
+        },
+        "ingestion/season_inventory.py": {
+          "source": "ingestion/season_inventory.py",
+          "sha256": "c5426cd84054c0a540b9906d2f667fc36330cad80f7d527972d29722aff2b243"
+        },
+        "ingestion/season_readiness.py": {
+          "source": "ingestion/season_readiness.py",
+          "sha256": "ee7ab7e664d3278d84403543b821c937b6de44332f83837d702f29a6abddf506"
+        },
+        "ingestion/team_identity.py": {
+          "source": "ingestion/team_identity.py",
+          "sha256": "4689c67421f823835198aedadb1dadce170f3b8c2ca8e56e07be31e241e9be29"
+        },
+        "ingestion/tests/fixtures/fa_cup_second_round_20261110.json": {
+          "source": "ingestion/tests/fixtures/fa_cup_second_round_20261110.json",
+          "sha256": "70c88811417ae095c354cba6a0a25562f91f9b7115d576ebcc1101f156e56206"
+        },
+        "ingestion/tests/test_automatic_venue_reconciliation.py": {
+          "source": "ingestion/tests/test_automatic_venue_reconciliation.py",
+          "sha256": "92dd3c7d0380b2f633c2a107a5a483785f001ebb39bd4a1dddf1aab025bf10d2"
+        },
+        "ingestion/tests/test_coordinate_audit.py": {
+          "source": "ingestion/tests/test_coordinate_audit.py",
+          "sha256": "2b30d46056a86f898d082a2dad21093f14e0946db0eba64efc3a58a12cb1df4f"
+        },
+        "ingestion/tests/test_coverage_reporting.py": {
+          "source": "ingestion/tests/test_coverage_reporting.py",
+          "sha256": "cc470dc50762a5808e82e4df4ea5e1f88c4e31053a3cd57fb8af1920a4728ad2"
+        },
+        "ingestion/tests/test_duplicate_venue_repair.py": {
+          "source": "ingestion/tests/test_duplicate_venue_repair.py",
+          "sha256": "1ee13f8a4e171cb489a9284c66c9ed722678e5a1b07390cdd0325919385dfe11"
+        },
+        "ingestion/tests/test_fixture_discovery.py": {
+          "source": "ingestion/tests/test_fixture_discovery.py",
+          "sha256": "e529a3d8ba0bd3efc91a78304dbfe9fa1935c07a959ac10f98a5fbdcfce8e94e"
+        },
+        "ingestion/tests/test_fixture_discovery_postgres.py": {
+          "source": "ingestion/tests/test_fixture_discovery_postgres.py",
+          "sha256": "36fbabc26e904a93d7b3c28186bc5951a53f7f0165d44e8f9b67f88d43bc949a"
+        },
+        "ingestion/tests/test_fixture_exit_outcome.py": {
+          "source": "ingestion/tests/test_fixture_exit_outcome.py",
+          "sha256": "17e77ca6f5abcbc7fdae2bec77aca3300e12d8ecb6a5821a3791c1d715893492"
+        },
+        "ingestion/tests/test_fixture_integrity.py": {
+          "source": "ingestion/tests/test_fixture_integrity.py",
+          "sha256": "d83ff53886e8d3ad0c2ee62b0314f0b47d50df3c72211295731ce02baae30353"
+        },
+        "ingestion/tests/test_fixture_precommit_postgres.py": {
+          "source": "ingestion/tests/test_fixture_precommit_postgres.py",
+          "sha256": "a3104c87c34d0360347a32f120dc7514ccb226383feb9f70ff4abb24dccda2d2"
+        },
+        "ingestion/tests/test_fixture_reconciliation.py": {
+          "source": "ingestion/tests/test_fixture_reconciliation.py",
+          "sha256": "67067633959267e26427763b925db39ee8ad405138e135c13ca1ff88907975fa"
+        },
+        "ingestion/tests/test_fixture_refresh_flag.py": {
+          "source": "ingestion/tests/test_fixture_refresh_flag.py",
+          "sha256": "e83f0c5569a4f7b086d458b731ebddca47355f46c5d2098242a93fc3ae30ff99"
+        },
+        "ingestion/tests/test_fixture_refresh_safety.py": {
+          "source": "ingestion/tests/test_fixture_refresh_safety.py",
+          "sha256": "6314a14ed94e44148825dd087b67b2ee09c7e27dbbc93862d9820eb6c536ca69"
+        },
+        "ingestion/tests/test_fixture_review_holds.py": {
+          "source": "ingestion/tests/test_fixture_review_holds.py",
+          "sha256": "7493e6bd8023417c716a04f87907b65e7449a1217fb23d0fc185eb53e997bfb2"
+        },
+        "ingestion/tests/test_footprint_rollover.py": {
+          "source": "ingestion/tests/test_footprint_rollover.py",
+          "sha256": "6fa6f4572a529cf9f59bae29f07d68ca8c6b8381bcc1faf0d21d9468c39c0092"
+        },
+        "ingestion/tests/test_global_fixture_discovery.py": {
+          "source": "ingestion/tests/test_global_fixture_discovery.py",
+          "sha256": "90737f56d67979cbefedb67e0672fddeaee91040162758d2e2d5d72655f5fedd"
+        },
+        "ingestion/tests/test_global_fixture_discovery_postgres.py": {
+          "source": "ingestion/tests/test_global_fixture_discovery_postgres.py",
+          "sha256": "553ce7ed121eff22eb0a6413f644d86780cd1b0e7d00129f4c9e28c6df917c66"
+        },
+        "ingestion/tests/test_global_venue_remediation.py": {
+          "source": "ingestion/tests/test_global_venue_remediation.py",
+          "sha256": "541f6b8d7e17345d2853cc25d2f9e18402b300a02092e82e7058ce3ddd74522c"
+        },
+        "ingestion/tests/test_integrity_writer_integration.py": {
+          "source": "ingestion/tests/test_integrity_writer_integration.py",
+          "sha256": "3bba4bc644261a98767b8224937a1b5ca2d313e70b61589a3ae5f3d929e56a97"
+        },
+        "ingestion/tests/test_league_config.py": {
+          "source": "ingestion/tests/test_league_config.py",
+          "sha256": "195652573d6236cbb48bca02fc357060bd913b9c78498a617c24baaf7295afca"
+        },
+        "ingestion/tests/test_lifecycle_scoped_identity.py": {
+          "source": "ingestion/tests/test_lifecycle_scoped_identity.py",
+          "sha256": "955d4eb668184ad00a86fa6cc19e1803dad6390657d9ef27391f0d6a6c92e47e"
+        },
+        "ingestion/tests/test_locality_diagnostic.py": {
+          "source": "ingestion/tests/test_locality_diagnostic.py",
+          "sha256": "330620f19f69b4406559ed29ad44271e11f44153f7a85972af4ba5ad69e44530"
+        },
+        "ingestion/tests/test_nominatim_structured_resolution.py": {
+          "source": "ingestion/tests/test_nominatim_structured_resolution.py",
+          "sha256": "e6f7118ad2a77b0266f867b17c3c6d3383a01687c45db74062f2a0cca95da698"
+        },
+        "ingestion/tests/test_outside_window_tracking.py": {
+          "source": "ingestion/tests/test_outside_window_tracking.py",
+          "sha256": "ad349acb8330cd527c7a0595fd89b64829dc82cfa4ad85762c40a84adccda108"
+        },
+        "ingestion/tests/test_provider_text.py": {
+          "source": "ingestion/tests/test_provider_text.py",
+          "sha256": "f186a531d12bcbcc7e227452b1ce214f8e77ea56b66ac1a70b14a3ada0f36f80"
+        },
+        "ingestion/tests/test_reviewed_coordinate_tools.py": {
+          "source": "ingestion/tests/test_reviewed_coordinate_tools.py",
+          "sha256": "76417ceb70c2d3ce277bdff8030cfde8b169c22b0238fed7b94c0d87f769a82a"
+        },
+        "ingestion/tests/test_season_inventory.py": {
+          "source": "ingestion/tests/test_season_inventory.py",
+          "sha256": "271fb3b38e9d344f7b2d81dcf2dffb908b50fbb896c0955513ec63a7df4b09f1"
+        },
+        "ingestion/tests/test_season_inventory_postgres.py": {
+          "source": "ingestion/tests/test_season_inventory_postgres.py",
+          "sha256": "652933b9debd85b2e1a69ed14efe3dcc30094aaff5317121c080af5d6c73d688"
+        },
+        "ingestion/tests/test_season_readiness.py": {
+          "source": "ingestion/tests/test_season_readiness.py",
+          "sha256": "a49044ebf4bb1d4ff1f0160680eb75dcc25cd071b9366de5aa847b2adc68f3af"
+        },
+        "ingestion/tests/test_stale_venue_locality.py": {
+          "source": "ingestion/tests/test_stale_venue_locality.py",
+          "sha256": "10cf3bffed4a15f5767c8703d7fdfde4c137a1af64b663a33bb69b271ed34509"
+        },
+        "ingestion/tests/test_team_identity.py": {
+          "source": "ingestion/tests/test_team_identity.py",
+          "sha256": "f084bad0e2764e65fe69370e0874d0a8fce01f0de16bb0227d7881a02a7cdd35"
+        },
+        "ingestion/tests/test_team_identity_batch.py": {
+          "source": "ingestion/tests/test_team_identity_batch.py",
+          "sha256": "264c52b2d6b9ba2bd84a34463ab1e93ec233a29be3e82803839106c6ab29a6fb"
+        },
+        "ingestion/tests/test_venue_identity.py": {
+          "source": "ingestion/tests/test_venue_identity.py",
+          "sha256": "9c3d0518ddbe84d944a80c30447a145b15c028c93ae0c8639558a3a70e919f74"
+        },
+        "ingestion/tests/test_venue_identity_guard.py": {
+          "source": "ingestion/tests/test_venue_identity_guard.py",
+          "sha256": "0c71f417e28ad45506ac93cdcda511e7d4d659bb7ad6c94a21fd2af96091f7ed"
+        },
+        "ingestion/tests/test_venue_override_precedence.py": {
+          "source": "ingestion/tests/test_venue_override_precedence.py",
+          "sha256": "2fdbcfc6a06419c5d621e18ae0b57b18eeec617e853670a04db9dcb12aed08ad"
+        },
+        "ingestion/tests/test_venue_reuse.py": {
+          "source": "ingestion/tests/test_venue_reuse.py",
+          "sha256": "2abc98cf4ef5eac6a46a49009690e92d1a315fa1e0c9a32cdcd7a3491ce20855"
+        },
+        "ingestion/validate_coordinate_integrity.py": {
+          "source": "ingestion/validate_coordinate_integrity.py",
+          "sha256": "d2b7e8c7db33e8f31c7378191f552dc288a7e45ae9811010fa3ec04239ea59ab"
+        },
+        "ingestion/validate_mvp_data_quality.py": {
+          "source": "ingestion/validate_mvp_data_quality.py",
+          "sha256": "d68ffeb941ba49bcb2592c4c8796f5824e122fdbd4b1586c8b1d6e242f9a9a40"
+        },
+        "ingestion/venue_identity.py": {
+          "source": "ingestion/venue_identity.py",
+          "sha256": "0a44bde75519defd7e158c2353828db914fa4b43655a557c4caf082de0c05b5f"
+        },
+        "railway.toml": {
+          "source": "railway.toml",
+          "sha256": "ebf0fe1adf247b41eade485b71df2cd3e42cf3df8e00e336f88cf9e7d2dda576"
+        },
+        "refresh_fixture_states.py": {
+          "source": "refresh_fixture_states.py",
+          "sha256": "c50134201e41700a5444c7de2aaf8e390c39782a554eb4eb547f7893f21c7577"
+        },
+        "requirements.txt": {
+          "source": "ops/production_sources/api-guest-matchdays/requirements.txt",
+          "sha256": "f5158e772ce914b092766f760c713039467dcbdb01b33400a059f9ed56536b32"
+        },
+        "scripts/check_fixture_integrity.py": {
+          "source": "scripts/check_fixture_integrity.py",
+          "sha256": "852518c0572ebe9dca6baba7718b32aed31ee8015622b774a52348b9cf5bb3d3"
+        },
+        "backend/tests/test_guest_plan_conversion.py": {
+          "source": "ops/production_sources/api-guest-matchdays/backend/tests/test_guest_plan_conversion.py",
+          "sha256": "d0aa2c669b30f83d74d57b0ad813c899eae4da1050e1edc4914372244a312441"
+        },
+        "backend/tests/test_guest_batch_import.py": {
+          "source": "ops/production_sources/api-guest-matchdays/backend/tests/test_guest_batch_import.py",
+          "sha256": "14a946c8f26071b731116589dd72d8341e6c58649b2703409f44d9361e168dce"
+        }
+      },
+      "classification": "LOCAL VALIDATED PROPOSAL; NOT DEPLOYED",
+      "normalization": "UTF-8/LF source bytes; exact normalized live-compatible base plus two-file create-only delta",
+      "source_revision": "guest-matchdays-local-preparation",
+      "description": "Existing live compatible API archive 0bfd24cd-6991-42aa-832a-164c71791655 plus guarded registered-only plan import. No strict cutover, migration, env or deployment."
     }
   }
 }
