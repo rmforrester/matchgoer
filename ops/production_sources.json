@@ -6457,7 +6457,7 @@
         },
         "ingestion/global_discovery.py": {
           "source": "ingestion/global_discovery.py",
-          "sha256": "b871d850b6638ca9b3421157fce1c30d5244b0f8c8fd85ac71aac118a25f3a9b"
+          "sha256": "d794b2f2269ef798235921d2776cf8d6ce17d05f218e00618ee4ab4cd77c77a9"
         },
         "ingestion/matchday_highlights.py": {
           "source": "ingestion/matchday_highlights.py",
@@ -8953,7 +8953,7 @@
         },
         "ingestion/global_discovery.py": {
           "source": "ingestion/global_discovery.py",
-          "sha256": "b871d850b6638ca9b3421157fce1c30d5244b0f8c8fd85ac71aac118a25f3a9b"
+          "sha256": "d794b2f2269ef798235921d2776cf8d6ce17d05f218e00618ee4ab4cd77c77a9"
         },
         "ingestion/matchday_highlights.py": {
           "source": "ingestion/matchday_highlights.py",

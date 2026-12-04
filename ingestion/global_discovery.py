@@ -165,7 +165,7 @@ def run_global_discovery(engine,client,day,*,write=False,max_requests=750,
     # Today's discovery has first claim; future inventory uses only residual allowance.
     from ingestion.season_inventory import run_season_inventory
     inventory = run_season_inventory(engine, client, day, data, write=write,
-        ceiling=min(ceiling, client.requests_made + 50), country=country)
+        ceiling=min(max_requests - 2, client.requests_made + 50), country=country)
     from backend.fixture_integrity import CURRENT_RUN
     if write and CURRENT_RUN.get() is not None:
         inventory.pop('state', None)  # Full state is already durable once, at the receipt root.
