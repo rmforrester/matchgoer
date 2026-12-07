@@ -82,6 +82,17 @@ class Executive(unittest.TestCase):
         response=MagicMock();response.__enter__.return_value=response
         response.read.return_value=json.dumps(dict(workflow_runs=[dict(id=1,event='schedule',head_branch='master',created_at='2026-12-05T10:35:00Z',conclusion='success')])).encode()
         with patch('urllib.request.urlopen',return_value=response):self.assertIsNone(accounts.independent_checks(NOW)['restore'])
+    def test_coverage_reuses_retained_scopes_without_new_config_export(self):
+        mon=module('candidate_monitor_contract','ops/production_sources/season-rollover/backend/fixture_integrity_email_monitor.py')
+        r=dict(league_id=1,season=2026,country='England',competition='Example',window_days='FULL_SEASON')
+        self.assertEqual(mon.coverage_definitions({'league_coverage':{'leagues':[r,{**r,'window_days':7}]}}),{(1,2026):dict(country='England',competition='Example')})
+    def test_all_profiles_using_changed_presentation_inputs_are_resealed(self):
+        import hashlib
+        profiles=json.loads((ROOT/'ops/production_sources.json').read_text())['services']
+        inputs={'ops/postgres_backup/backup.py','ops/postgres_backup/email_presentation.py','ops/postgres_backup/run_all.py','ops/production_sources/season-rollover/backend/fixture_integrity_email_monitor.py','ops/production_sources/season-rollover/backend/fixture_integrity_email_presentation.py'}
+        for profile in profiles.values():
+            for item in profile['files'].values():
+                if item['source']in inputs:self.assertEqual(item['sha256'],hashlib.sha256((ROOT/item['source']).read_bytes()).hexdigest())
     def test_legacy_account_critical_alert_preserved(self):
         self.assertIn('[RED]',accounts.render('SUPABASE_IDENTITY_CONTINUITY_EXCEPTION',NOW)['subject'])
 if __name__=='__main__':unittest.main()

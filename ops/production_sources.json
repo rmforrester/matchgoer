@@ -3018,7 +3018,7 @@
         },
         "backup.py": {
           "source": "ops/postgres_backup/backup.py",
-          "sha256": "82ede77d5c05f4d2bfdf4ea7604d6a672070d3077d4506d000b285cffb5fbb15"
+          "sha256": "c0e0adfee78cb1658230c13a1848d432084997e5527a6c530daee707a8199ae3"
         },
         "deletion_suppression.py": {
           "source": "ops/postgres_backup/deletion_suppression.py",
@@ -3030,7 +3030,7 @@
         },
         "email_presentation.py": {
           "source": "ops/postgres_backup/email_presentation.py",
-          "sha256": "0ad9d5b3a8854c3b6b1821d4d5399514a352ef8abcfc3b1896a1cbb3d37b4f29"
+          "sha256": "d9404d3089675944e65042f00886a4df22962390acd43cb22f9c2fa75550ba98"
         },
         "identity-continuity-baseline.json": {
           "source": "ops/production_sources/backup-live/identity-continuity-baseline.json",
@@ -3058,7 +3058,7 @@
         },
         "run_all.py": {
           "source": "ops/postgres_backup/run_all.py",
-          "sha256": "697d031d2c670f6030bb77ece97412fb7b475356650ad1beab37d1313053893b"
+          "sha256": "ae405aa82d3e9efce3ca26070a24b8eb96c201d8b4b0a71f244fa0d4fabf0a1c"
         },
         "supabase_recovery.py": {
           "source": "ops/postgres_backup/supabase_recovery.py",
@@ -7229,11 +7229,11 @@
         },
         "backend/fixture_integrity_email_monitor.py": {
           "source": "ops/production_sources/season-rollover/backend/fixture_integrity_email_monitor.py",
-          "sha256": "4617d75cf3d77ce64fbdb905bcdc236548e23d907a59328d5e34ad913ac4a733"
+          "sha256": "4057f5df838294813705f90c2844afcc9c021bf78c9487c929d7d59262c8a7a7"
         },
         "backend/fixture_integrity_email_presentation.py": {
           "source": "ops/production_sources/season-rollover/backend/fixture_integrity_email_presentation.py",
-          "sha256": "fe2d11876e7e418f6489127c285c7d056ac51e7457b16b6ec7aeb97b54541364"
+          "sha256": "e89c825ccea10b96a1f4671096973d2a5b1f73e9a6abf363cb68a0e281b9418d"
         },
         "backend/fixture_tickets.py": {
           "source": "backend/fixture_tickets.py",

@@ -177,6 +177,13 @@ def material(receipt,now,current):
                 warning_entries=sum(x['priority']=='P1'for x in urgent),
                 source_digest_is_historical=True,current_facts_rechecked=True)
 
+def coverage_definitions(receipt):
+    # Preserve the writer's retained scope definitions, including empty supported scopes.
+    # summarize() also includes newly stored competition/seasons from the current snapshot.
+    return {(r['league_id'],r['season']):{k:r[k] for k in ['country','competition','display_season'] if k in r}
+            for r in (receipt.get('league_coverage') or {}).get('leagues',[]) if r.get('window_days')=='FULL_SEASON'}
+
+
 def read_material(now):
     from sqlalchemy import create_engine,select,text
     from sqlalchemy.engine import make_url
@@ -231,7 +238,7 @@ def read_material(now):
                 if isinstance(observation,dict):
                     observed=observation.get('venue') or {};row['observed_provider_venue']=observed
                     row['observed_provider_ground_id']=refs.get(observed.get('id')) if type(observed.get('id')) is int and observed['id']!=0 else None
-            from backend.fixture_coverage import serving_snapshot, summarize as coverage_summary, definitions
+            from backend.fixture_coverage import serving_snapshot, summarize as coverage_summary
             live_snapshot = serving_snapshot(c, now)
             inventory = receipt.get('provider_inventory')
             if receipt.get('season_inventory'):
@@ -243,7 +250,7 @@ def read_material(now):
                       and r['completed_at']<=selected['started_at'] and comparison(selected,r)['previous_run_id']),
                      key=lambda r:r['scheduled_for'],default=None)
         return {**material(receipt,now,current),'execution_health':health,
-                'league_coverage':coverage_summary(live_snapshot,definitions(),(previous or {}).get('receipt',{}).get('league_coverage')),
+                'league_coverage':coverage_summary(live_snapshot,coverage_definitions(receipt),(previous or {}).get('receipt',{}).get('league_coverage')),
                 'provider_inventory':inventory,
                 'executive_metrics':executive_context(selected,previous),
                 'presentation_comparison':comparison(selected,previous),

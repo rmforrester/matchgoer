@@ -210,7 +210,7 @@ def render(health, summary, now):
         if known and type(c.get('coverage_percent')) in (float,int): line += f" ({c['coverage_percent']:.2f}%)"
         delta = c.get('coverage_change_pp') if known else None
         inventory = c.get('inventory_change') if known else None
-        line += '; comparable change '+(f'{delta:+.2f}pp' if type(delta) in (float,int) else 'UNVERIFIED')
+        line += '; coverage change '+(f'{delta:+.2f}pp' if type(delta) in (float,int) else 'UNVERIFIED')
         if type(inventory) is int: line += f'; eligible inventory {inventory:+d}'
         lines.append(line)
         if scope == 'Worldwide':
@@ -223,11 +223,12 @@ def render(health, summary, now):
     lines += ['Provider requests: '+budget+'; deferred scopes: '+str(len(summary.get('deferred_scopes') or [])),
               'Rollover: '+(count(metrics.get('rollover_metadata_results'))+' metadata results; '+count(metrics.get('rollover_slices_advanced'))+' slices' if rollover is not None else rollover_state),
               'Ordinary inventory added/removed: '+count(metrics.get('ordinary_inventory_added'))+'/'+count(metrics.get('ordinary_inventory_removed')),
-              'Stored coverage is not official schedule completeness. Backlog and inventory movement are not new execution failures.']
+              'Coverage change includes inventory movement; exact common-cohort attribution requires retained fixture ledgers. Backlog is not an execution failure.']
     if checks != 'GREEN': action = 'Investigate execution evidence; preserve safeguards.'
     elif critical: action = 'Review critical integrity findings first; preserve protective holds.'
     elif any(metrics.get(k) for k in ['confirmed_public_integrity_defects','unexpected_visibility_losses']): action = 'Review confirmed public defects or unexpected losses first.'
     elif not coverage_checked or not checked: action = 'Verify unavailable monitoring evidence.'
+    elif any(metrics.get(k) is None for k in ['verified_recoveries','new_unresolved_inventory','protective_exclusions','unexpected_visibility_losses']): action = 'Review unavailable change evidence; continue the ranked dependency queue.'
     elif ((cov.get('totals') or {}).get('Worldwide',{}).get('FULL_SEASON') or {}).get('missing'): action = 'Continue the ranked dependency queue; do not relax integrity holds.'
     else: action = 'None.'
     lines += ['Action: '+action, 'Technical evidence: FIXTURE_INTEGRITY_MONITOR_DETAIL / fixture_integrity_runs; '+now.isoformat()+' UTC.']
