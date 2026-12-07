@@ -76,3 +76,146 @@ def render(reason, observed, *, test=False, env=None):
             '<h2 style="font-size:18px">Technical receipt</h2><p>'+e(reference)+'<br>Reason: '+e(code)+'</p>'
             '</main></body></html>')
     return {'subject':subject,'text':'\n'.join(lines),'html':html}
+
+
+# Executive report: aggregate-only inputs; legacy critical alert rendering above is unchanged.
+def account_metrics(users, mappings, now, continuity):
+    from datetime import datetime, timedelta, time
+    from zoneinfo import ZoneInfo
+    unique = {str(u['id']): u for u in users}
+    bindings = {}
+    for row in mappings:
+        bindings.setdefault(str(row['subject']), set()).add(row['user_id'])
+    internal = {1347, 830}  # Same established /session analytics audience classification.
+    mix = {'external': 0, 'internal_test': 0, 'unclassified': 0}
+    for subject in unique:
+        targets = bindings.get(subject, set())
+        kind = 'unclassified' if len(targets) != 1 else 'internal_test' if next(iter(targets)) in internal else 'external'
+        mix[kind] += 1
+    end = datetime.combine(now.astimezone(ZoneInfo('America/New_York')).date(), time.min,
+                           tzinfo=ZoneInfo('America/New_York'))
+    def stamp(value):
+        value = value if isinstance(value, datetime) else datetime.fromisoformat(value.replace('Z', '+00:00'))
+        if value.tzinfo is None: raise ValueError('NAIVE_AUTH_CREATION_TIME')
+        return value
+    dates = [stamp(u['created_at']) for u in unique.values()]
+    growth = {}
+    for days, label in [(1, 'yesterday'), (7, 'seven_days'), (30, 'thirty_days')]:
+        start = end - timedelta(days=days)
+        current = sum(start <= t < end for t in dates)
+        previous = sum(start-timedelta(days=days) <= t < start for t in dates)
+        growth[label] = {'current': current, 'previous': previous, 'change': current-previous,
+                         'start': start.isoformat(), 'end_exclusive': end.isoformat()}
+    affected = len({subject for subject in unique if len(bindings.get(subject, set())) != 1})
+    return {'auth_accounts': len(unique), 'audience': mix, 'growth': growth,
+            'affected_auth_accounts': affected if continuity.get('passed') is True else None, 'continuity': continuity,
+            'basis': 'Currently retained Auth creation dates; not a complete historical registration ledger.',
+            'classification_basis': 'Existing analytics audience; external is not independently verified non-test status.'}
+
+
+def render_accounts(metrics, checks, now):
+    def number(value): return str(value) if type(value) is int and value >= 0 else 'UNVERIFIED'
+    def state(value): return 'GREEN' if value is True else 'RED' if value is False else 'UNVERIFIED'
+    continuity = (metrics or {}).get('continuity') or {}
+    passed = continuity.get('passed')
+    account = state(passed)
+    labels = [('Accounts', account), ('Backup creation', state(checks.get('backup'))),
+              ('Independent verification', state(checks.get('independent'))),
+              ('Retained restore acceptance', state(checks.get('restore')))]
+    overall = 'RED' if any(s == 'RED' for _, s in labels) else 'AMBER' if any(s == 'UNVERIFIED' for _, s in labels) else 'GREEN'
+    action = ('Investigate the failed check; preserve identities and restore protections.' if overall == 'RED' else
+              'Verify unavailable evidence in the technical receipt.' if overall == 'AMBER' else 'None.')
+    m = metrics or {}; mix = m.get('audience') or {}; growth = m.get('growth') or {}
+    lines = [f'[{overall}] Matchgoer Accounts & Recovery',
+             ' / '.join(f'{name}: {status}' for name,status in labels),
+             'Affected current Auth accounts: '+number(m.get('affected_auth_accounts')),
+             'Registered Auth accounts: '+number(m.get('auth_accounts'))+'; application registered records: '+number(m.get('application_registered_records')),
+             'External / internal-test / unclassified: '+' / '.join(number(mix.get(k)) for k in ['external','internal_test','unclassified'])]
+    for key, title in [('yesterday','Yesterday'),('seven_days','Last 7 days'),('thirty_days','Last 30 days')]:
+        g = growth.get(key) or {}; change = g.get('change')
+        lines.append(f'{title}: {number(g.get("current"))}; prior comparable period {number(g.get("previous"))}; change '+(f'{change:+d}' if type(change) is int else 'UNVERIFIED'))
+    loss = 0 if passed is True else None
+    lines += ['Unexpected identity losses detected: '+number(loss),
+              'Known retained orphans: '+number(continuity.get('acknowledged_unresolved_orphans'))+'; unexplained: '+number(continuity.get('new_orphans')),
+              'Growth uses complete Eastern-time calendar periods and unique Auth accounts, not linked login methods.',
+              'Creation counts cover retained accounts; deleted historical registrations are not fully represented.',
+              'External/internal classification follows existing analytics rules, not forensic test-account proof.',
+              'Restore acceptance does not certify a restore of the latest backup.',
+              'Action required: '+action,
+              'Technical receipt: ACCOUNTS_RECOVERY_DETAIL; observed '+now.isoformat()+' UTC.']
+    e = lambda value: escape(str(value), quote=True)
+    return {'subject': lines[0], 'text': '\n'.join(lines),
+            'html': '<!doctype html><meta charset="utf-8"><main style="max-width:640px;margin:auto;font:16px/1.45 Arial">'+''.join('<p>'+e(line)+'</p>' for line in lines[1:])+'</main>'}
+
+
+def collect_accounts(now):
+    try:
+        from . import supabase_recovery as s
+        from .identity_monitor import baseline, classify
+    except ImportError:
+        import supabase_recovery as s
+        from identity_monitor import baseline, classify
+    # No email, names, provider identities, tokens, sessions or password columns are selected.
+    with s.connect_pg(s.pg_config()) as conn:
+        with conn.cursor() as cur:
+            cur.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
+            cur.execute('SET LOCAL statement_timeout=15000')
+            cur.execute('SELECT id::text,created_at FROM auth.users')
+            users = [dict(id=i, created_at=t) for i,t in cur.fetchall()]
+        conn.rollback()
+    with s.connect_pg(s.b.pg_environment()) as conn:
+        with conn.cursor() as cur:
+            cur.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
+            cur.execute('SET LOCAL statement_timeout=15000')
+            cur.execute('SELECT i.issuer,i.subject,i.user_id,u.account_status FROM user_identities i JOIN users u USING(user_id)')
+            rows = [dict(issuer=i,subject=subject,user_id=u,account_status=st) for i,subject,u,st in cur.fetchall()]
+            cur.execute("SELECT count(*) FROM users WHERE account_status='registered'")
+            application_count = cur.fetchone()[0]
+        conn.rollback()
+    result = classify(rows, {u['id'] for u in users}, baseline())
+    metrics = account_metrics(users, rows, now, result)
+    metrics['application_registered_records'] = application_count
+    return metrics
+
+
+def independent_checks(now):
+    import json, urllib.request
+    from datetime import datetime, timedelta
+    # Reuse the existing independent workflow, without triggering it or requiring a new secret.
+    url = 'https://api.github.com/repos/rmforrester/matchgoer/actions/workflows/postgres-backup-check.yml/runs?per_page=1&status=completed&event=schedule&branch=master'
+    request = urllib.request.Request(url, headers={'User-Agent':'Matchgoer-Accounts-Recovery/1.0','Accept':'application/vnd.github+json'})
+    with urllib.request.urlopen(request, timeout=15) as response:
+        raw = response.read(262145)
+    if len(raw) > 262144: raise ValueError('CHECKER_METADATA_TOO_LARGE')
+    runs = json.loads(raw)['workflow_runs']
+    if not runs: return {'independent':None,'restore':None}
+    run = runs[0]
+    if run.get('event') != 'schedule' or run.get('head_branch') != 'master': return {'independent':None,'restore':None}
+    started = datetime.fromisoformat(run['created_at'].replace('Z','+00:00'))
+    due = now.replace(hour=10, minute=35, second=0, microsecond=0)
+    if now < due: due -= timedelta(days=1)
+    if started < due: return {'independent':None,'restore':None}
+    good = run['conclusion'] == 'success'
+    # Overall success requires both existing verification steps. A failed aggregate cannot
+    # identify whether backup objects, restore evidence, or workflow setup failed.
+    return {'independent': True if good else False if run.get('conclusion') == 'failure' else None, 'restore': True if good else None,
+            'independent_run_id':str(run.get('id')) if type(run.get('id')) is int else None,
+            'independent_started_at_utc':started.isoformat()}
+
+
+def daily_accounts(outcomes, now):
+    import json
+    try:
+        from . import backup as b
+    except ImportError:
+        import backup as b
+    try: metrics = collect_accounts(now)
+    except Exception: metrics = None
+    try: checks = independent_checks(now)
+    except Exception: checks = {'independent':None,'restore':None}
+    sources = [outcomes.get(k) or {} for k in ['railway_postgresql','supabase']]
+    checks['backup'] = (False if any(x.get('process_succeeded') is False for x in sources) else
+                        True if all(x.get('process_succeeded') is True and not x.get('probe_only') for x in sources) else None)
+    print(json.dumps({'event':'ACCOUNTS_RECOVERY_DETAIL','observed_at_utc':now.isoformat(),
+                      'metrics':metrics,'checks':checks}),flush=True)
+    return b.alert('DAILY_ACCOUNTS_RECOVERY', now, payload=render_accounts(metrics, checks, now))

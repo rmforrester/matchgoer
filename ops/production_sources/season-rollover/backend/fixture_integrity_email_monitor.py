@@ -231,19 +231,21 @@ def read_material(now):
                 if isinstance(observation,dict):
                     observed=observation.get('venue') or {};row['observed_provider_venue']=observed
                     row['observed_provider_ground_id']=refs.get(observed.get('id')) if type(observed.get('id')) is int and observed['id']!=0 else None
+            from backend.fixture_coverage import serving_snapshot, summarize as coverage_summary, definitions
+            live_snapshot = serving_snapshot(c, now)
             inventory = receipt.get('provider_inventory')
             if receipt.get('season_inventory'):
                 from backend.provider_inventory import summarize
-                from backend.fixture_coverage import serving_snapshot
-                inventory = summarize(receipt['season_inventory'], serving_snapshot(c, now))
+                inventory = summarize(receipt['season_inventory'], live_snapshot)
             c.rollback()
-        from backend.fixture_integrity_email_presentation import comparison
+        from backend.fixture_integrity_email_presentation import comparison, executive_context
         previous=max((r for r in runs if selected and r.get('completed_at') and r['scheduled_for']<selected['scheduled_for']
                       and r['completed_at']<=selected['started_at'] and comparison(selected,r)['previous_run_id']),
                      key=lambda r:r['scheduled_for'],default=None)
         return {**material(receipt,now,current),'execution_health':health,
-                'league_coverage':receipt.get('league_coverage'),
+                'league_coverage':coverage_summary(live_snapshot,definitions(),(previous or {}).get('receipt',{}).get('league_coverage')),
                 'provider_inventory':inventory,
+                'executive_metrics':executive_context(selected,previous),
                 'presentation_comparison':comparison(selected,previous),
                 'run_id':selected['run_id']if selected else None}
     finally:engine.dispose()
@@ -264,6 +266,7 @@ def technical_summary(health, summary, now):
              'league_coverage_reference':'fixture_integrity_runs.receipt.league_coverage',
              'league_coverage_status':(summary.get('league_coverage')or{}).get('status','UNAVAILABLE'),
              'note':'Current SELECT facts rechecked. Coverage warnings do not mean reconciliation failed; unaffected processing continues.'}
+    content['executive_metrics'] = summary.get('executive_metrics')
     content['provider_inventory'] = summary.get('provider_inventory')
     content['locality_conflicts'] = summary.get('locality_conflicts', [])
     content['locality_conflict_count'] = summary.get('locality_conflict_count', 0)

@@ -386,7 +386,7 @@ def attempt_health(s3, bucket, observed):
     return True, 'BACKUP_ATTEMPT_HEALTHY'
 
 
-def alert(reason, observed, test=False, env=os.environ):
+def alert(reason, observed, test=False, env=os.environ, *, payload=None):
     key = env.get('FIXTURE_INTEGRITY_RESEND_API_KEY', '')
     sender = 'accounts@mail.matchgoer.com'
     recipient = env.get('BACKUP_ALERT_TO', '')
@@ -398,7 +398,7 @@ def alert(reason, observed, test=False, env=os.environ):
         from .email_presentation import render
     except ImportError:
         from email_presentation import render
-    body = {'from': sender, 'to': [recipient], **render(reason, observed, test=test, env=env)}
+    body = {'from': sender, 'to': [recipient], **(payload if payload is not None else render(reason, observed, test=test, env=env))}
     request = urllib.request.Request('https://api.resend.com/emails', data=json.dumps(body).encode(),
                                     headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json',
                                              'User-Agent': 'Matchgoer-DatabaseBackup/1.0',

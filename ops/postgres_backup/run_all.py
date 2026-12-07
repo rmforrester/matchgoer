@@ -21,6 +21,13 @@ def main():
         except subprocess.TimeoutExpired:
             outcomes[source] = {'process_succeeded': False, 'reason': 'SOURCE_PROCESS_TIMEOUT'}
     print(json.dumps({'event': 'INDEPENDENT_RECOVERY_SOURCE_OUTCOMES', 'sources': outcomes}), flush=True)
+    try:
+        from email_presentation import daily_accounts
+        from backup import now
+        daily_accounts(outcomes, now())
+    except Exception:
+        # Presentation/transport must not skip or redefine either source's backup outcome.
+        print(json.dumps({'event':'ACCOUNTS_RECOVERY_NOTIFICATION_UNAVAILABLE'}), flush=True)
     return 0 if all(r['process_succeeded'] for r in outcomes.values()) else 1
 
 

@@ -41,7 +41,7 @@ def comparison(current, previous):
             'warning_delta_available': False}
 
 
-def render(health, summary, now):
+def render_detail(health, summary, now):
     """GREEN preview is supported; the caller preserves quiet-on-success delivery."""
     failed = health.get('passed') is not True
     critical = summary.get('critical_count', 0)
@@ -155,3 +155,82 @@ def render(health, summary, now):
             + '<h2 style="font-size:18px">Metrics and changes</h2>'+bullets(metrics)
             + '<h2 style="font-size:18px">Technical references</h2>'+bullets(references)+'</main></body></html>')
     return {'subject': subject, 'text': '\n'.join(lines), 'html': html}
+
+
+
+def visibility_movement(before, after, verified_ids=()):
+    """Exact common-fixture comparison only; never substitute aggregate percentage movement."""
+    if before is None or after is None:
+        return {k:None for k in ['verified_recoveries','new_unresolved_inventory','protective_exclusions','unexpected_visibility_losses','ordinary_inventory_added','ordinary_inventory_removed']}
+    b = {r['fixture_id']:r for r in before}; a = {r['fixture_id']:r for r in after}
+    if len(b) != len(before) or len(a) != len(after): raise ValueError('DUPLICATE_VISIBILITY_LEDGER')
+    common = b.keys() & a.keys()
+    gains = {i for i in common if not b[i]['visible'] and a[i]['visible']}
+    losses = {i for i in common if b[i]['visible'] and not a[i]['visible']}
+    protected = {i for i in losses if a[i].get('held') is True}
+    return {'verified_recoveries':len(gains & set(verified_ids)),
+            'new_unresolved_inventory':sum(a[i].get('eligible') is True and not a[i]['visible'] for i in a.keys()-b.keys()),
+            'protective_exclusions':len(protected), 'unexpected_visibility_losses':len(losses-protected),
+            'ordinary_inventory_added':len(a.keys()-b.keys()),'ordinary_inventory_removed':len(b.keys()-a.keys())}
+
+
+def executive_context(current, previous=None, before=None, after=None, verified_ids=()):
+    receipt = (current or {}).get('receipt') or {}; report = receipt.get('report') or {}
+    discovery = report.get('global_fixture_discovery') or {}; rollover = discovery.get('season_inventory') or {}
+    return {**visibility_movement(before, after, verified_ids),
+            'provider_requests':(current or {}).get('requests_attempted'),
+            'provider_ceiling':report.get('max_requests'),
+            'rollover_progress':len(rollover['metadata'])+len(rollover.get('slices') or []) if isinstance(rollover.get('metadata'),list) else None,
+            'rollover_metadata_results':len(rollover['metadata']) if isinstance(rollover.get('metadata'),list) else None,
+            'rollover_slices_advanced':len(rollover['slices']) if isinstance(rollover.get('slices'),list) else None,
+            'confirmed_public_integrity_defects':None}
+
+
+def render(health, summary, now):
+    # Retain the complete existing escalation calculation; only replace presentation.
+    prior = render_detail(health, summary, now)
+    status = prior['subject'].split(']')[0].lstrip('[')
+    def count(v): return f'{v:,}' if type(v) is int and v >= 0 else 'UNVERIFIED'
+    checks = 'GREEN' if health.get('passed') is True else 'RED' if health.get('passed') is False else 'UNVERIFIED'
+    checked = summary.get('current_facts_rechecked') is True
+    critical = summary.get('critical_count') if checked else None
+    metrics = summary.get('executive_metrics') or {}
+    if status == 'GREEN' and any(metrics.get(k) is None for k in ['confirmed_public_integrity_defects','verified_recoveries','new_unresolved_inventory','protective_exclusions','unexpected_visibility_losses']):
+        status = 'AMBER'
+    cov = summary.get('league_coverage') or {}; coverage_checked = cov.get('status') == 'CHECKED' and cov.get('primary_period') == 'FULL_SEASON'
+    subject = f'[{status}] Matchgoer Fixture Operations'
+    lines = [subject, 'Reconciliation: '+checks+'; critical integrity findings: '+count(critical),
+             'New confirmed incorrect public fixtures: '+count(metrics.get('confirmed_public_integrity_defects')),
+             'Verified recoveries: '+count(metrics.get('verified_recoveries'))+'; newly unresolved inventory: '+count(metrics.get('new_unresolved_inventory')),
+             'New protective exclusions: '+count(metrics.get('protective_exclusions'))+'; unexpected visibility losses: '+count(metrics.get('unexpected_visibility_losses'))]
+    for scope in ['British & Irish','Worldwide']:
+        c = ((cov.get('totals') or {}).get(scope) or {}).get('FULL_SEASON') or {}
+        known = coverage_checked and all(type(c.get(k)) is int for k in ['visible','eligible','missing','held'])
+        line = scope+': '+('AMBER ' if known and c['missing'] else 'GREEN ' if known else '')+(f"{c['visible']:,}/{c['eligible']:,} public" if known else 'UNVERIFIED')
+        if known and type(c.get('coverage_percent')) in (float,int): line += f" ({c['coverage_percent']:.2f}%)"
+        delta = c.get('coverage_change_pp') if known else None
+        inventory = c.get('inventory_change') if known else None
+        line += '; comparable change '+(f'{delta:+.2f}pp' if type(delta) in (float,int) else 'UNVERIFIED')
+        if type(inventory) is int: line += f'; eligible inventory {inventory:+d}'
+        lines.append(line)
+        if scope == 'Worldwide':
+            lines.append('Existing non-public backlog: '+count(c.get('missing') if known else None)+'; explicit holds: '+count(c.get('held') if known else None))
+    budget = count(metrics.get('provider_requests'))+'/'+count(metrics.get('provider_ceiling'))
+    rollover = metrics.get('rollover_progress')
+    inventory = summary.get('provider_inventory') or {}
+    rollover_state = ('UNVERIFIED' if rollover is None else 'progress '+count(rollover) if rollover else
+                      'pending / no progress; inspect residual capacity')
+    lines += ['Provider requests: '+budget+'; deferred scopes: '+str(len(summary.get('deferred_scopes') or [])),
+              'Rollover: '+(count(metrics.get('rollover_metadata_results'))+' metadata results; '+count(metrics.get('rollover_slices_advanced'))+' slices' if rollover is not None else rollover_state),
+              'Ordinary inventory added/removed: '+count(metrics.get('ordinary_inventory_added'))+'/'+count(metrics.get('ordinary_inventory_removed')),
+              'Stored coverage is not official schedule completeness. Backlog and inventory movement are not new execution failures.']
+    if checks != 'GREEN': action = 'Investigate execution evidence; preserve safeguards.'
+    elif critical: action = 'Review critical integrity findings first; preserve protective holds.'
+    elif any(metrics.get(k) for k in ['confirmed_public_integrity_defects','unexpected_visibility_losses']): action = 'Review confirmed public defects or unexpected losses first.'
+    elif not coverage_checked or not checked: action = 'Verify unavailable monitoring evidence.'
+    elif ((cov.get('totals') or {}).get('Worldwide',{}).get('FULL_SEASON') or {}).get('missing'): action = 'Continue the ranked dependency queue; do not relax integrity holds.'
+    else: action = 'None.'
+    lines += ['Action: '+action, 'Technical evidence: FIXTURE_INTEGRITY_MONITOR_DETAIL / fixture_integrity_runs; '+now.isoformat()+' UTC.']
+    e = lambda value: escape(str(value), quote=True)
+    return {'subject':subject,'text':'\n'.join(lines),
+            'html':'<!doctype html><meta charset="utf-8"><main style="max-width:640px;margin:auto;font:16px/1.45 Arial">'+''.join('<p>'+e(x)+'</p>' for x in lines[1:])+'</main>'}
