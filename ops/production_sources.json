@@ -5068,15 +5068,12 @@
         "supabase_recovery.py": {
           "source": "ops/postgres_backup/supabase_recovery.py",
           "sha256": "2075e4f62747b91d1139b563eba86be67ca7d0a378fdeaa3cfef9281948fcd04"
-        },
-        "railway.json": {
-          "source": "ops/postgres_backup/railway.json",
-          "sha256": "6b5e9f9d45d536cfd90a3f2b7d427f8a1d6fa30bbed7889eafc604b7707b7fd4"
         }
       },
       "classification": "APPROVED_NOT_DEPLOYED_FOUNDER_TEST_ACKNOWLEDGEMENT",
       "normalization": "CRLF to LF for text only; no semantic edits",
-      "source_revision": "deployment:103de0a7-5f9f-4665-91cd-87ecb722f72d"
+      "source_revision": "deployment:103de0a7-5f9f-4665-91cd-87ecb722f72d",
+      "configuration_authority": "Existing service dashboard/API: Dockerfile at isolated archive root; no Config-as-Code file included in upload."
     },
     "monitor-source-warning": {
       "files": {
