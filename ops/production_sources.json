@@ -3014,7 +3014,7 @@
       "files": {
         ".dockerignore": {
           "source": "ops/postgres_backup/.dockerignore",
-          "sha256": "bed5032899fde29ce1f483fb6de21b92a7a1905ac68907c05cde20b2370594bc"
+          "sha256": "83db35fc822ab375feea9a3bdc2a16a6692c97e24f56a486dd0dec7dc6b9ab94"
         },
         "backup.py": {
           "source": "ops/postgres_backup/backup.py",
@@ -3026,7 +3026,7 @@
         },
         "Dockerfile": {
           "source": "ops/postgres_backup/Dockerfile",
-          "sha256": "f51226284fc6a624bd554e2fd9ac72fa32294d6d634624eac4cc8dc39feaf85f"
+          "sha256": "b621e9dd5ec1e4dcaf848fd21774f5625077c48e51cc1d9c98fe17af7ce3d60f"
         },
         "email_presentation.py": {
           "source": "ops/postgres_backup/email_presentation.py",
@@ -5023,7 +5023,7 @@
       "files": {
         ".dockerignore": {
           "source": "ops/postgres_backup/.dockerignore",
-          "sha256": "bed5032899fde29ce1f483fb6de21b92a7a1905ac68907c05cde20b2370594bc"
+          "sha256": "83db35fc822ab375feea9a3bdc2a16a6692c97e24f56a486dd0dec7dc6b9ab94"
         },
         "backup.py": {
           "source": "ops/postgres_backup/backup.py",
@@ -5035,7 +5035,7 @@
         },
         "Dockerfile": {
           "source": "ops/postgres_backup/Dockerfile",
-          "sha256": "f51226284fc6a624bd554e2fd9ac72fa32294d6d634624eac4cc8dc39feaf85f"
+          "sha256": "b621e9dd5ec1e4dcaf848fd21774f5625077c48e51cc1d9c98fe17af7ce3d60f"
         },
         "email_presentation.py": {
           "source": "ops/postgres_backup/email_presentation.py",

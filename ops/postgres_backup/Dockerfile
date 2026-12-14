@@ -9,6 +9,7 @@ ENV PATH="/opt/backup-venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED
 WORKDIR /app
 COPY backup.py /app/backup.py
 COPY email_presentation.py /app/email_presentation.py
+COPY storage_reporting.py /app/storage_reporting.py
 COPY restore_check.py /app/restore_check.py
 COPY supabase_recovery.py deletion_suppression.py run_all.py recovery_policy.py /app/
 COPY identity_monitor.py identity-continuity-baseline.json /app/
