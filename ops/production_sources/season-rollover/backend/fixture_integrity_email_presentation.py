@@ -177,7 +177,33 @@ def visibility_movement(before, after, verified_ids=()):
 def executive_context(current, previous=None, before=None, after=None, verified_ids=()):
     receipt = (current or {}).get('receipt') or {}; report = receipt.get('report') or {}
     discovery = report.get('global_fixture_discovery') or {}; rollover = discovery.get('season_inventory') or {}
-    return {**visibility_movement(before, after, verified_ids),
+    metrics = visibility_movement(before, after, verified_ids)
+    movement = (receipt.get('league_coverage') or {}).get('fixture_movements') or {}
+    prior_ledger = (((previous or {}).get('receipt') or {}).get('league_coverage') or {}).get('fixture_ledger') or {}
+    current_ledger = (receipt.get('league_coverage') or {}).get('fixture_ledger') or {}
+    # Use the writer's completed, atomic frame, not a later live monitoring snapshot.
+    valid_frame = (movement.get('reconciled') is True and movement.get('status') == 'CHECKED'
+                   and prior_ledger.get('run_id') == (previous or {}).get('run_id')
+                   and current_ledger.get('run_id') == (current or {}).get('run_id')
+                   and movement.get('opening_utc') == prior_ledger.get('snapshot_utc')
+                   and movement.get('closing_utc') == current_ledger.get('snapshot_utc')
+                   and current_ledger.get('run_id') is not None)
+    if valid_frame:
+        categories = movement['categories']
+        n = lambda key: categories.get(key, {}).get('count', 0)
+        metrics.update(new_public_inventory=n('new_public_inventory'),
+                       recovered_existing_fixtures=n('recovered_existing_fixtures'),
+                       new_unresolved_inventory=n('new_unresolved_inventory'),
+                       protective_exclusions=n('protective_exclusions'),
+                       unexpected_visibility_losses=n('unexpected_visibility_losses'),
+                       ordinary_inventory_added=movement['delta']['stored'] + sum(-g['delta']['stored'] for g in categories.values() if g['delta']['stored'] < 0),
+                       ordinary_inventory_removed=sum(-g['delta']['stored'] for g in categories.values() if g['delta']['stored'] < 0),
+                       natural_inventory_departures=n('natural_future_inventory_departures'),
+                       movement_frame=movement['frame_id'], movement_interval=[movement['opening_utc'],movement['closing_utc']],
+                       movement_opening=movement['opening'], movement_closing=movement['closing'],
+                       movement_delta=movement['delta'], movement_reconciled=True)
+    metrics['movement_status'] = movement.get('status', 'UNVERIFIED') if valid_frame else 'BASELINE' if movement.get('status') == 'BASELINE' else 'UNVERIFIED'
+    return {**metrics,
             'provider_requests':(current or {}).get('requests_attempted'),
             'provider_ceiling':report.get('max_requests'),
             'rollover_progress':len(rollover['metadata'])+len(rollover.get('slices') or []) if isinstance(rollover.get('metadata'),list) else None,
@@ -198,10 +224,13 @@ def render(health, summary, now):
     if status == 'GREEN' and any(metrics.get(k) is None for k in ['confirmed_public_integrity_defects','verified_recoveries','new_unresolved_inventory','protective_exclusions','unexpected_visibility_losses']):
         status = 'AMBER'
     cov = summary.get('league_coverage') or {}; coverage_checked = cov.get('status') == 'CHECKED' and cov.get('primary_period') == 'FULL_SEASON'
+    retention = cov.get('fixture_retention_execution')
+    if retention and retention.get('status') != 'CHECKED' and status == 'GREEN':
+        status = 'AMBER'
     subject = f'[{status}] Matchgoer Fixture Operations'
     lines = [subject, 'Reconciliation: '+checks+'; critical integrity findings: '+count(critical),
              'New confirmed incorrect public fixtures: '+count(metrics.get('confirmed_public_integrity_defects')),
-             'Verified recoveries: '+count(metrics.get('verified_recoveries'))+'; newly unresolved inventory: '+count(metrics.get('new_unresolved_inventory')),
+             ('Recovered existing fixtures: '+count(metrics.get('recovered_existing_fixtures')) if metrics.get('movement_status') == 'CHECKED' else 'Verified recoveries: '+count(metrics.get('verified_recoveries')))+'; newly unresolved inventory: '+count(metrics.get('new_unresolved_inventory')),
              'New protective exclusions: '+count(metrics.get('protective_exclusions'))+'; unexpected visibility losses: '+count(metrics.get('unexpected_visibility_losses'))]
     for scope in ['British & Irish','Worldwide']:
         c = ((cov.get('totals') or {}).get(scope) or {}).get('FULL_SEASON') or {}
@@ -222,13 +251,20 @@ def render(health, summary, now):
                       'pending / no progress; inspect residual capacity')
     lines += ['Provider requests: '+budget+'; deferred scopes: '+str(len(summary.get('deferred_scopes') or [])),
               'Rollover: '+(count(metrics.get('rollover_metadata_results'))+' metadata results; '+count(metrics.get('rollover_slices_advanced'))+' slices' if rollover is not None else rollover_state),
-              'Ordinary inventory added/removed: '+count(metrics.get('ordinary_inventory_added'))+'/'+count(metrics.get('ordinary_inventory_removed')),
-              'Coverage change includes inventory movement; exact common-cohort attribution requires retained fixture ledgers. Backlog is not an execution failure.']
+              ('New public inventory: '+count(metrics.get('new_public_inventory'))+'; naturally departed: '+count(metrics.get('natural_inventory_departures')) if metrics.get('movement_status') == 'CHECKED' else 'Ordinary inventory added/removed: '+count(metrics.get('ordinary_inventory_added'))+'/'+count(metrics.get('ordinary_inventory_removed'))),
+              ('Movement reconciles opening/closing inventory; interval '+ ' to '.join(metrics['movement_interval']) if metrics.get('movement_status') == 'CHECKED' else 'Coverage change includes inventory movement; exact common-cohort attribution requires retained fixture ledgers. Backlog is not an execution failure.')]
+    if metrics.get('movement_status') == 'CHECKED':
+        lines.append('Comparable public inventory: '+str(metrics['movement_opening']['public'])+' → '+str(metrics['movement_closing']['public'])+
+                     '; eligible '+str(metrics['movement_opening']['eligible'])+' → '+str(metrics['movement_closing']['eligible'])+'.')
+    if retention:
+        lines.append('Ledger retention: '+('GREEN' if retention.get('status') == 'CHECKED' else 'UNVERIFIED')+
+                     '; detailed window30d; compacted '+count(retention.get('compacted'))+'.')
     if checks != 'GREEN': action = 'Investigate execution evidence; preserve safeguards.'
     elif critical: action = 'Review critical integrity findings first; preserve protective holds.'
     elif any(metrics.get(k) for k in ['confirmed_public_integrity_defects','unexpected_visibility_losses']): action = 'Review confirmed public defects or unexpected losses first.'
+    elif retention and retention.get('status') != 'CHECKED': action = 'Review ledger retention evidence; new detail is withheld, fixture safeguards unchanged.'
     elif not coverage_checked or not checked: action = 'Verify unavailable monitoring evidence.'
-    elif any(metrics.get(k) is None for k in ['verified_recoveries','new_unresolved_inventory','protective_exclusions','unexpected_visibility_losses']): action = 'Review unavailable change evidence; continue the ranked dependency queue.'
+    elif any(metrics.get(k) is None for k in [('recovered_existing_fixtures' if metrics.get('movement_status') == 'CHECKED' else 'verified_recoveries'),'new_unresolved_inventory','protective_exclusions','unexpected_visibility_losses']): action = 'Review unavailable change evidence; continue the ranked dependency queue.'
     elif ((cov.get('totals') or {}).get('Worldwide',{}).get('FULL_SEASON') or {}).get('missing'): action = 'Continue the ranked dependency queue; do not relax integrity holds.'
     else: action = 'None.'
     lines += ['Action: '+action, 'Technical evidence: FIXTURE_INTEGRITY_MONITOR_DETAIL / fixture_integrity_runs; '+now.isoformat()+' UTC.']

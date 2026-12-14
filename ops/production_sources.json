@@ -3018,7 +3018,7 @@
         },
         "backup.py": {
           "source": "ops/postgres_backup/backup.py",
-          "sha256": "c0e0adfee78cb1658230c13a1848d432084997e5527a6c530daee707a8199ae3"
+          "sha256": "a6e240e43d0ffc906f812d5b8e48d620b275fc97719858c58bbfeaf5a4646089"
         },
         "deletion_suppression.py": {
           "source": "ops/postgres_backup/deletion_suppression.py",
@@ -3030,7 +3030,7 @@
         },
         "email_presentation.py": {
           "source": "ops/postgres_backup/email_presentation.py",
-          "sha256": "d9404d3089675944e65042f00886a4df22962390acd43cb22f9c2fa75550ba98"
+          "sha256": "e40d753de32bfc9375d4d4da056ea966f70f3a258fd848c86beef49daf3d6172"
         },
         "identity-continuity-baseline.json": {
           "source": "ops/production_sources/backup-live/identity-continuity-baseline.json",
@@ -3058,11 +3058,15 @@
         },
         "run_all.py": {
           "source": "ops/postgres_backup/run_all.py",
-          "sha256": "ae405aa82d3e9efce3ca26070a24b8eb96c201d8b4b0a71f244fa0d4fabf0a1c"
+          "sha256": "be5ab24f2e2e781383c9829a7150e6b61d14f29e836291a19fc4e6408d6b81c6"
         },
         "supabase_recovery.py": {
           "source": "ops/postgres_backup/supabase_recovery.py",
           "sha256": "2075e4f62747b91d1139b563eba86be67ca7d0a378fdeaa3cfef9281948fcd04"
+        },
+        "storage_reporting.py": {
+          "source": "ops/postgres_backup/storage_reporting.py",
+          "sha256": "494c6d66339c78b405f26d4ac5ee2e5b48ea6030c40adfcc94766777df4a4c86"
         }
       },
       "classification": "CURRENT_PROVEN_PRODUCTION",
@@ -5023,7 +5027,7 @@
         },
         "backup.py": {
           "source": "ops/postgres_backup/backup.py",
-          "sha256": "c0e0adfee78cb1658230c13a1848d432084997e5527a6c530daee707a8199ae3"
+          "sha256": "a6e240e43d0ffc906f812d5b8e48d620b275fc97719858c58bbfeaf5a4646089"
         },
         "deletion_suppression.py": {
           "source": "ops/postgres_backup/deletion_suppression.py",
@@ -5035,7 +5039,7 @@
         },
         "email_presentation.py": {
           "source": "ops/postgres_backup/email_presentation.py",
-          "sha256": "d9404d3089675944e65042f00886a4df22962390acd43cb22f9c2fa75550ba98"
+          "sha256": "e40d753de32bfc9375d4d4da056ea966f70f3a258fd848c86beef49daf3d6172"
         },
         "identity-continuity-baseline.json": {
           "source": "ops/postgres_backup/identity-continuity-baseline.json",
@@ -5063,11 +5067,15 @@
         },
         "run_all.py": {
           "source": "ops/postgres_backup/run_all.py",
-          "sha256": "ae405aa82d3e9efce3ca26070a24b8eb96c201d8b4b0a71f244fa0d4fabf0a1c"
+          "sha256": "be5ab24f2e2e781383c9829a7150e6b61d14f29e836291a19fc4e6408d6b81c6"
         },
         "supabase_recovery.py": {
           "source": "ops/postgres_backup/supabase_recovery.py",
           "sha256": "2075e4f62747b91d1139b563eba86be67ca7d0a378fdeaa3cfef9281948fcd04"
+        },
+        "storage_reporting.py": {
+          "source": "ops/postgres_backup/storage_reporting.py",
+          "sha256": "494c6d66339c78b405f26d4ac5ee2e5b48ea6030c40adfcc94766777df4a4c86"
         }
       },
       "classification": "APPROVED_NOT_DEPLOYED_FOUNDER_TEST_ACKNOWLEDGEMENT",
@@ -6165,12 +6173,12 @@
           "sha256": "8e70494e7abbc65144e2213b3e5bee3c0f697a21b6781816bfd8326c4be46676"
         },
         "backend/fixture_coverage.py": {
-          "source": "backend/fixture_coverage.py",
-          "sha256": "23bcf05cf79617c675fd42c883ccca2d52c45538fd98b4c9cd2abba08ae59fcf"
+          "source": "ops/production_sources/fixture-movement/backend/fixture_coverage.py",
+          "sha256": "ae89e1fa98a7c98c3e3fc8ef9d3a2a467ee1547330e15ce251c505ee4ae5408a"
         },
         "backend/fixture_integrity.py": {
-          "source": "backend/fixture_integrity.py",
-          "sha256": "aa6e3b84ef6dd807bd40de39a1c2f0bed06a5b2e8838c8b192e05d981d84bc37"
+          "source": "ops/production_sources/fixture-movement/backend/fixture_integrity.py",
+          "sha256": "dfb977a33554b19e46540c301738326fdd8491adef8f9c068a92a7678bc5fbcb"
         },
         "backend/fixture_integrity_email_monitor.py": {
           "source": "backend/fixture_integrity_email_monitor.py",
@@ -7107,6 +7115,14 @@
         "tests/test_provider_inventory.py": {
           "source": "tests/test_provider_inventory.py",
           "sha256": "372ef315bc6f7740f7d2ee370e905a870d6a2f20cd62d7198993babd2fb60341"
+        },
+        "backend/fixture_visibility_ledger.py": {
+          "source": "backend/fixture_visibility_ledger.py",
+          "sha256": "ad860a64a0bd0b7f736a7dc7db9be75ffb28fd39f20526b6f37b4ba3de4f2a0e"
+        },
+        "backend/fixture_ledger_retention.py": {
+          "source": "backend/fixture_ledger_retention.py",
+          "sha256": "d326098bc09e4866788fa71a471e7bdb11ae8c77cf89502304de95364f74f3c1"
         }
       },
       "classification": "CURRENT_PROVEN_PRODUCTION",
@@ -7230,7 +7246,7 @@
         },
         "backend/fixture_integrity_email_presentation.py": {
           "source": "ops/production_sources/season-rollover/backend/fixture_integrity_email_presentation.py",
-          "sha256": "e89c825ccea10b96a1f4671096973d2a5b1f73e9a6abf363cb68a0e281b9418d"
+          "sha256": "fa2d3670ce489838a69166513cc0e0dd226850185157dd5bc82fd93072da6b31"
         },
         "backend/fixture_tickets.py": {
           "source": "backend/fixture_tickets.py",

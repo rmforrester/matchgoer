@@ -122,6 +122,8 @@ def render_accounts(metrics, checks, now):
     labels = [('Accounts', account), ('Backup creation', state(checks.get('backup'))),
               ('Independent verification', state(checks.get('independent'))),
               ('Retained restore acceptance', state(checks.get('restore')))]
+    if 'postgres_storage' in checks:
+        labels.append(('PostgreSQL storage', checks['postgres_storage']['status']))
     overall = 'RED' if any(s == 'RED' for _, s in labels) else 'AMBER' if any(s == 'UNVERIFIED' for _, s in labels) else 'GREEN'
     action = ('Investigate the failed check; preserve identities and restore protections.' if overall == 'RED' else
               'Verify unavailable evidence in the technical receipt.' if overall == 'AMBER' else 'None.')
@@ -143,6 +145,12 @@ def render_accounts(metrics, checks, now):
               'Restore acceptance does not certify a restore of the latest backup.',
               'Action required: '+action,
               'Technical receipt: ACCOUNTS_RECOVERY_DETAIL; observed '+now.isoformat()+' UTC.']
+    if 'postgres_storage' in checks:
+        try:
+            from .storage_reporting import lines as storage_lines
+        except ImportError:
+            from storage_reporting import lines as storage_lines
+        lines[-1:-1] = storage_lines(checks['postgres_storage'])
     e = lambda value: escape(str(value), quote=True)
     return {'subject': lines[0], 'text': '\n'.join(lines),
             'html': '<!doctype html><meta charset="utf-8"><main style="max-width:640px;margin:auto;font:16px/1.45 Arial">'+''.join('<p>'+e(line)+'</p>' for line in lines[1:])+'</main>'}
@@ -203,7 +211,29 @@ def independent_checks(now):
             'independent_started_at_utc':started.isoformat()}
 
 
-def daily_accounts(outcomes, now):
+def same_incident_already_alerted(metrics, checks, outcomes, events):
+    """Same invocation only; never deduplicate an independent/new/unknown finding."""
+    if not metrics or (metrics.get('continuity') or {}).get('passed') is not True:
+        return False
+    if any(checks.get(k) is not True for k in ('independent', 'restore')):
+        return False
+    storage = checks.get('postgres_storage')
+    if storage and storage.get('status') != 'GREEN':
+        return False
+    if (outcomes.get('railway_postgresql') or {}).get('process_succeeded') is not False:
+        return False
+    if (outcomes.get('supabase') or {}).get('process_succeeded') is not True:
+        return False
+    failures = [e for e in events if e.get('event') == 'BACKUP_FAILED']
+    alerts = [e for e in events if e.get('event') == 'BACKUP_ALERT']
+    if len(failures) != 1 or len(alerts) != 1:
+        return False
+    reason = failures[0].get('reason')
+    a = alerts[0]
+    return bool(reason and a.get('reason') == reason and a.get('accepted') is True and a.get('email_id'))
+
+
+def daily_accounts(outcomes, now, *, incident_events=(), storage_observation=None, previous_storage_observation=None):
     import json
     try:
         from . import backup as b
@@ -216,6 +246,28 @@ def daily_accounts(outcomes, now):
     sources = [outcomes.get(k) or {} for k in ['railway_postgresql','supabase']]
     checks['backup'] = (False if any(x.get('process_succeeded') is False for x in sources) else
                         True if all(x.get('process_succeeded') is True and not x.get('probe_only') for x in sources) else None)
+    try:
+        from .storage_reporting import assess, report as storage_report
+    except ImportError:
+        from storage_reporting import assess, report as storage_report
+    # No capacity credential is added. Missing authorized evidence remains explicit.
+    checks['postgres_storage'] = (assess(storage_observation, previous_storage_observation, now)
+                                  if storage_observation is not None else storage_report(b,now))
     print(json.dumps({'event':'ACCOUNTS_RECOVERY_DETAIL','observed_at_utc':now.isoformat(),
                       'metrics':metrics,'checks':checks}),flush=True)
-    return b.alert('DAILY_ACCOUNTS_RECOVERY', now, payload=render_accounts(metrics, checks, now))
+    try:
+        payload = render_accounts(metrics, checks, now)
+    except Exception as error:
+        raise b.BackupError('BACKUP_ACCOUNTS_PRESENTATION_FAILED',
+                            diagnostics={'transport':'INVALID_RESPONSE'}) from None
+    # Retain the executive report even if its redundant same-run send is coalesced.
+    print(json.dumps({'event':'ACCOUNTS_RECOVERY_PRESENTATION','subject':payload['subject'],
+                      'text':payload['text']}),flush=True)
+    if same_incident_already_alerted(metrics, checks, outcomes, incident_events):
+        result = {'event':'ACCOUNTS_RECOVERY_NOTIFICATION_COALESCED',
+                  'reason':'SAME_RUN_INCIDENT_ALREADY_ALERTED','immediate_critical_alert_preserved':True}
+        print(json.dumps(result),flush=True)
+        return result
+    delivered = b.alert('DAILY_ACCOUNTS_RECOVERY', now, payload=payload)
+    print(json.dumps({'event':'ACCOUNTS_RECOVERY_NOTIFICATION_RESULT',**delivered}),flush=True)
+    return delivered

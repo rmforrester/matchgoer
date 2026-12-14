@@ -13,6 +13,7 @@ import tempfile
 import time
 import urllib.parse
 import urllib.request
+import urllib.error
 import uuid
 
 PREFIX = 'railway-postgres-v1/'
@@ -22,6 +23,32 @@ RECEIPT = re.compile(r'^railway-postgres-v1/(daily/[0-9]{8}T[0-9]{6}Z-[a-f0-9]{8
 
 class BackupError(Exception):
     """Only fixed error codes may cross the process/log boundary."""
+
+    def __init__(self, code, *, diagnostics=None):
+        super().__init__(code)
+        self.diagnostics = diagnostics or {}
+
+
+def notification_diagnostics(error):
+    """Allowlisted metadata only: no provider messages, bodies, headers or credentials."""
+    code = str(error) if isinstance(error, BackupError) else ''
+    result = {'notification_error': code if re.fullmatch(r'BACKUP_[A-Z0-9_]{1,100}', code) else 'NOTIFICATION_OPERATION_FAILED'}
+    if type(error).__name__ in {'BackupError','HTTPError','URLError','TimeoutError','ValueError','KeyError',
+                                'TypeError','JSONDecodeError','RuntimeError','OSError'}:
+        result['exception_type'] = type(error).__name__
+    allowed = getattr(error, 'diagnostics', {})
+    if not isinstance(allowed, dict):
+        allowed = {}
+    if type(allowed.get('http_status')) is int:
+        result['http_status'] = allowed['http_status']
+    if allowed.get('provider_error') in {'invalid_idempotent_request', 'concurrent_idempotent_requests',
+            'invalid_idempotency_key', 'validation_error', 'invalid_api_key', 'missing_api_key',
+            'restricted_api_key', 'rate_limit_exceeded', 'application_error', 'internal_server_error',
+            'invalid_access', 'not_found', 'UNCLASSIFIED_PROVIDER_ERROR'}:
+        result['provider_error'] = allowed['provider_error']
+    if allowed.get('transport') in {'HTTP', 'TIMEOUT', 'NETWORK', 'INVALID_RESPONSE'}:
+        result['transport'] = allowed['transport']
+    return result
 
 
 def now():
@@ -399,27 +426,50 @@ def alert(reason, observed, test=False, env=os.environ, *, payload=None):
     except ImportError:
         from email_presentation import render
     body = {'from': sender, 'to': [recipient], **(payload if payload is not None else render(reason, observed, test=test, env=env))}
-    request = urllib.request.Request('https://api.resend.com/emails', data=json.dumps(body).encode(),
+    encoded = json.dumps(body).encode()
+    dedup = 'database-backup-' + observed.date().isoformat() + '-' + reason
+    # Same provider contract for executive, critical and independent-check emails:
+    # exact retries deduplicate; a distinct incident/update must not collide.
+    dedup += '-v2-' + hashlib.sha256(encoded).hexdigest()
+    request = urllib.request.Request('https://api.resend.com/emails', data=encoded,
                                     headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json',
                                              'User-Agent': 'Matchgoer-DatabaseBackup/1.0',
-                                             'Idempotency-Key': 'database-backup-' + observed.date().isoformat() + '-' + reason},
+                                             'Idempotency-Key': dedup},
                                     method='POST')
     try:
         with urllib.request.urlopen(request, timeout=25) as response:
             result = json.load(response)
         if not result.get('id'):
             raise ValueError()
+    except urllib.error.HTTPError as error:
+        name = 'UNCLASSIFIED_PROVIDER_ERROR'
+        try:
+            value = json.loads(error.read(4097))
+            candidate = value.get('name')
+            if candidate in {'invalid_idempotent_request', 'concurrent_idempotent_requests',
+                    'invalid_idempotency_key', 'validation_error', 'invalid_api_key', 'missing_api_key',
+                    'restricted_api_key', 'rate_limit_exceeded', 'application_error', 'internal_server_error',
+                    'invalid_access', 'not_found'}:
+                name = candidate
+        except Exception:
+            pass
+        raise BackupError('BACKUP_ALERT_DELIVERY_FAILED', diagnostics={
+            'http_status': error.code, 'provider_error': name, 'transport': 'HTTP'}) from None
+    except TimeoutError:
+        raise BackupError('BACKUP_ALERT_DELIVERY_FAILED', diagnostics={'transport':'TIMEOUT'}) from None
+    except urllib.error.URLError:
+        raise BackupError('BACKUP_ALERT_DELIVERY_FAILED', diagnostics={'transport':'NETWORK'}) from None
     except Exception:
-        raise BackupError('BACKUP_ALERT_DELIVERY_FAILED') from None
+        raise BackupError('BACKUP_ALERT_DELIVERY_FAILED', diagnostics={'transport':'INVALID_RESPONSE'}) from None
     return {'accepted': True, 'email_id': result['id'], 'inbox_delivery_confirmed': False}
 
 
 def notify(reason, observed):
     try:
         emit('BACKUP_ALERT', reason=reason, **alert(reason, observed))
-    except Exception:
+    except Exception as error:
         # Email transport must never prevent an otherwise safe backup.
-        emit('BACKUP_ALERT_UNAVAILABLE', reason=reason)
+        emit('BACKUP_ALERT_UNAVAILABLE', reason=reason, **notification_diagnostics(error))
 
 
 def run(observed, check_only=False):
