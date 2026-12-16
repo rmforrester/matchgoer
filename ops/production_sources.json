@@ -3030,7 +3030,7 @@
         },
         "email_presentation.py": {
           "source": "ops/postgres_backup/email_presentation.py",
-          "sha256": "e40d753de32bfc9375d4d4da056ea966f70f3a258fd848c86beef49daf3d6172"
+          "sha256": "0b2f6a60747da98d9fc79c95f64d57dd17921a7a5bb9d3c7d2375b65d2edf0ac"
         },
         "identity-continuity-baseline.json": {
           "source": "ops/production_sources/backup-live/identity-continuity-baseline.json",
@@ -5039,7 +5039,7 @@
         },
         "email_presentation.py": {
           "source": "ops/postgres_backup/email_presentation.py",
-          "sha256": "e40d753de32bfc9375d4d4da056ea966f70f3a258fd848c86beef49daf3d6172"
+          "sha256": "0b2f6a60747da98d9fc79c95f64d57dd17921a7a5bb9d3c7d2375b65d2edf0ac"
         },
         "identity-continuity-baseline.json": {
           "source": "ops/postgres_backup/identity-continuity-baseline.json",
@@ -7246,7 +7246,7 @@
         },
         "backend/fixture_integrity_email_presentation.py": {
           "source": "ops/production_sources/season-rollover/backend/fixture_integrity_email_presentation.py",
-          "sha256": "fa2d3670ce489838a69166513cc0e0dd226850185157dd5bc82fd93072da6b31"
+          "sha256": "7baf20d9754a1fca1f8d0703e7ba12f7a26bd21cbd5645afc48ed3599162111e"
         },
         "backend/fixture_tickets.py": {
           "source": "backend/fixture_tickets.py",

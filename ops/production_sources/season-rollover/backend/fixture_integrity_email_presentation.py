@@ -212,23 +212,57 @@ def executive_context(current, previous=None, before=None, after=None, verified_
             'confirmed_public_integrity_defects':None}
 
 
+def fixture_founder_action(health, summary, diagnostic_status):
+    """Actionability only; preserve render_detail and its critical escalation guard."""
+    metrics = summary.get('executive_metrics') or {}
+    critical = summary.get('critical_count') or 0
+    if diagnostic_status == 'RED':
+        if health.get('passed') is not True:
+            return 'RED', 'Urgently investigate reconciliation execution or missing monitoring evidence; preserve safeguards.'
+        return 'RED', 'Urgently review '+str(critical)+' critical fixture-integrity finding(s); preserve protective holds.'
+    defects = metrics.get('confirmed_public_integrity_defects')
+    if type(defects) is int and defects > 0:
+        return 'RED', 'Urgently review '+str(defects)+' confirmed incorrect public fixture(s); protect supporters before coverage recovery.'
+    used, cap = metrics.get('provider_requests'), metrics.get('provider_ceiling')
+    if type(used) is int and type(cap) is int and used > cap:
+        return 'RED', 'Urgently investigate the exceeded provider request ceiling; do not increase the limit.'
+    actions = []
+    for key, title in [('unexpected_visibility_losses','unexpected fixture visibility loss(es)'),
+                       ('new_unresolved_inventory','newly unresolved fixture(s)'),
+                       ('protective_exclusions','new protective exclusion(s)')]:
+        n = metrics.get(key)
+        if type(n) is int and n > 0:
+            actions.append('Review '+str(n)+' '+title+' in the movement receipt; retain integrity holds.')
+    if summary.get('current_facts_rechecked') is not True:
+        actions.append('Investigate unavailable current fixture-integrity evidence.')
+    cov = summary.get('league_coverage') or {}
+    if cov.get('status') != 'CHECKED' or cov.get('primary_period') != 'FULL_SEASON':
+        actions.append('Investigate missing or invalid coverage evidence.')
+    retention = cov.get('fixture_retention_execution')
+    if retention and retention.get('status') != 'CHECKED':
+        actions.append('Investigate ledger retention progress; new detail is withheld until cleanup is healthy.')
+    if metrics.get('movement_status') in ('UNVERIFIED','UNAVAILABLE'):
+        actions.append('Investigate unavailable comparable fixture-movement evidence; do not infer zero changes.')
+    inventory = summary.get('provider_inventory') or {}
+    if inventory.get('status') in ('UNAVAILABLE','FAILED') or inventory.get('metadata_exceptions'):
+        actions.append('Investigate provider-inventory evidence or metadata failures in the receipt.')
+    return ('AMBER', ' '.join(actions)) if actions else ('GREEN', 'None.')
+
+
 def render(health, summary, now):
     # Retain the complete existing escalation calculation; only replace presentation.
     prior = render_detail(health, summary, now)
-    status = prior['subject'].split(']')[0].lstrip('[')
+    diagnostic_status = prior['subject'].split(']')[0].lstrip('[')
     def count(v): return f'{v:,}' if type(v) is int and v >= 0 else 'UNVERIFIED'
     checks = 'GREEN' if health.get('passed') is True else 'RED' if health.get('passed') is False else 'UNVERIFIED'
     checked = summary.get('current_facts_rechecked') is True
     critical = summary.get('critical_count') if checked else None
     metrics = summary.get('executive_metrics') or {}
-    if status == 'GREEN' and any(metrics.get(k) is None for k in ['confirmed_public_integrity_defects','verified_recoveries','new_unresolved_inventory','protective_exclusions','unexpected_visibility_losses']):
-        status = 'AMBER'
     cov = summary.get('league_coverage') or {}; coverage_checked = cov.get('status') == 'CHECKED' and cov.get('primary_period') == 'FULL_SEASON'
     retention = cov.get('fixture_retention_execution')
-    if retention and retention.get('status') != 'CHECKED' and status == 'GREEN':
-        status = 'AMBER'
+    status, action = fixture_founder_action(health, summary, diagnostic_status)
     subject = f'[{status}] Matchgoer Fixture Operations'
-    lines = [subject, 'Reconciliation: '+checks+'; critical integrity findings: '+count(critical),
+    lines = [subject, 'Diagnostic assessment: '+diagnostic_status, 'Reconciliation: '+checks+'; critical integrity findings: '+count(critical),
              'New confirmed incorrect public fixtures: '+count(metrics.get('confirmed_public_integrity_defects')),
              ('Recovered existing fixtures: '+count(metrics.get('recovered_existing_fixtures')) if metrics.get('movement_status') == 'CHECKED' else 'Verified recoveries: '+count(metrics.get('verified_recoveries')))+'; newly unresolved inventory: '+count(metrics.get('new_unresolved_inventory')),
              'New protective exclusions: '+count(metrics.get('protective_exclusions'))+'; unexpected visibility losses: '+count(metrics.get('unexpected_visibility_losses'))]
@@ -259,15 +293,7 @@ def render(health, summary, now):
     if retention:
         lines.append('Ledger retention: '+('GREEN' if retention.get('status') == 'CHECKED' else 'UNVERIFIED')+
                      '; detailed window30d; compacted '+count(retention.get('compacted'))+'.')
-    if checks != 'GREEN': action = 'Investigate execution evidence; preserve safeguards.'
-    elif critical: action = 'Review critical integrity findings first; preserve protective holds.'
-    elif any(metrics.get(k) for k in ['confirmed_public_integrity_defects','unexpected_visibility_losses']): action = 'Review confirmed public defects or unexpected losses first.'
-    elif retention and retention.get('status') != 'CHECKED': action = 'Review ledger retention evidence; new detail is withheld, fixture safeguards unchanged.'
-    elif not coverage_checked or not checked: action = 'Verify unavailable monitoring evidence.'
-    elif any(metrics.get(k) is None for k in [('recovered_existing_fixtures' if metrics.get('movement_status') == 'CHECKED' else 'verified_recoveries'),'new_unresolved_inventory','protective_exclusions','unexpected_visibility_losses']): action = 'Review unavailable change evidence; continue the ranked dependency queue.'
-    elif ((cov.get('totals') or {}).get('Worldwide',{}).get('FULL_SEASON') or {}).get('missing'): action = 'Continue the ranked dependency queue; do not relax integrity holds.'
-    else: action = 'None.'
-    lines += ['Action: '+action, 'Technical evidence: FIXTURE_INTEGRITY_MONITOR_DETAIL / fixture_integrity_runs; '+now.isoformat()+' UTC.']
+    lines += ['Founder action: '+action, 'Technical evidence: FIXTURE_INTEGRITY_MONITOR_DETAIL / fixture_integrity_runs; '+now.isoformat()+' UTC.']
     e = lambda value: escape(str(value), quote=True)
     return {'subject':subject,'text':'\n'.join(lines),
             'html':'<!doctype html><meta charset="utf-8"><main style="max-width:640px;margin:auto;font:16px/1.45 Arial">'+''.join('<p>'+e(x)+'</p>' for x in lines[1:])+'</main>'}

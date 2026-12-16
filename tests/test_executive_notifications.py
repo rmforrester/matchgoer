@@ -49,17 +49,20 @@ class Executive(unittest.TestCase):
         with self.assertRaises(ValueError):fixtures.visibility_movement([dict(fixture_id=1)]*2,[])
     def test_missing_comparison_not_zero(self):self.assertIsNone(fixtures.visibility_movement(None,[])['verified_recoveries'])
     def test_backlog_does_not_mean_execution_failed(self):
-        s=fixtures.render(dict(passed=True),self.summary(),NOW);self.assertIn('Reconciliation: GREEN',s['text']);self.assertIn('[AMBER]',s['subject']);self.assertIn('Existing non-public backlog: 20',s['text'])
+        s=fixtures.render(dict(passed=True),self.summary(),NOW);self.assertIn('Reconciliation: GREEN',s['text']);self.assertIn('[GREEN]',s['subject']);self.assertIn('Diagnostic assessment: AMBER',s['text']);self.assertIn('Founder action: None.',s['text']);self.assertIn('Existing non-public backlog: 20',s['text'])
     def test_critical_threshold_preserved(self):
         for passed in [True,False,None]:
             for critical in [0,1,5]:
-                summary=self.summary(critical_count=critical);self.assertEqual(fixtures.render(dict(passed=passed),summary,NOW)['subject'].split(']')[0],fixtures.render_detail(dict(passed=passed),summary,NOW)['subject'].split(']')[0])
+                summary=self.summary(critical_count=critical)
+                actual=fixtures.render(dict(passed=passed),summary,NOW)['subject'].split(']')[0]
+                if passed is not True or critical:self.assertEqual(actual,fixtures.render_detail(dict(passed=passed),summary,NOW)['subject'].split(']')[0])
+                else:self.assertEqual(actual,'[GREEN')
     def test_unknown_fixture_metrics_unverified(self):
         s=fixtures.render(dict(passed=True),self.summary(),NOW);self.assertIn('Verified recoveries: UNVERIFIED',s['text'])
     def test_provider_ceiling_not_inferred(self):
         s=fixtures.render(dict(passed=True),self.summary(),NOW);self.assertIn('Provider requests: UNVERIFIED/UNVERIFIED',s['text'])
     def test_actionable_public_defect_prioritised(self):
-        s=fixtures.render(dict(passed=True),self.summary(executive_metrics={'confirmed_public_integrity_defects':1}),NOW);self.assertIn('Review confirmed public defects',s['text'])
+        s=fixtures.render(dict(passed=True),self.summary(executive_metrics={'confirmed_public_integrity_defects':1}),NOW);self.assertIn('[RED]',s['subject']);self.assertIn('Urgently review 1 confirmed incorrect public fixture',s['text'])
     def test_dst_calendar_interval_is_local_not_rolling_hours(self):
         observed=datetime(2026,11,2,12,tzinfo=timezone.utc)
         users=[dict(id='a',created_at='2026-11-01T04:00:00Z'),dict(id='b',created_at='2026-11-02T04:59:59Z'),dict(id='c',created_at='2026-11-02T05:00:00Z')]

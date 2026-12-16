@@ -113,6 +113,64 @@ def account_metrics(users, mappings, now, continuity):
             'classification_basis': 'Existing analytics audience; external is not independently verified non-test status.'}
 
 
+def _known_checker_slot_gap(checks, now):
+    """Only the acknowledged slot mismatch, with a successful run in one daily period.
+
+    This affects founder actionability only; it never certifies verification or
+    changes independent_checks' existing expected-slot/health thresholds.
+    """
+    from datetime import datetime, timedelta
+    e = checks.get('verification_evidence') or {}
+    if e.get('reason') != 'EXPECTED_SLOT_UNCONFIRMED' or e.get('conclusion') != 'success':
+        return False
+    try:
+        started = datetime.fromisoformat(e['started_at_utc'].replace('Z', '+00:00'))
+        due = now.replace(hour=10, minute=35, second=0, microsecond=0)
+        if now < due: due -= timedelta(days=1)
+        return (started.tzinfo is not None and due-timedelta(days=1) <= started < due
+                and e.get('required_since_utc') == due.isoformat()
+                and re.fullmatch(r'[0-9]+', str(e.get('run_id', ''))) is not None)
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
+def account_founder_action(metrics, checks, now):
+    """Executive action policy; diagnostic verdicts and critical send paths stay intact."""
+    c = (metrics or {}).get('continuity') or {}
+    urgent = []; attention = []
+    counts = ['new_orphans', 'changed_identity_relationships', 'duplicate_relationships',
+              'current_user_binding_failures', 'malformed_relationships', 'acknowledged_orphan_status_changes']
+    if c.get('passed') is False or any(type(c.get(k)) is int and c[k] > 0 for k in counts) or (type((metrics or {}).get('affected_auth_accounts')) is int and metrics['affected_auth_accounts'] > 0):
+        urgent.append('Urgently investigate account continuity; preserve accounts and do not automatically relink identities.')
+    elif c.get('passed') is not True:
+        attention.append('Investigate unavailable account-continuity evidence before treating accounts as healthy.')
+    for key, action in [('backup', 'Urgently investigate failed backup creation; preserve the last verified recovery point.'),
+                        ('independent', 'Urgently investigate the failed independent recovery check; preserve recovery protections.'),
+                        ('restore', 'Urgently investigate failed retained restore acceptance; do not bypass deletion replay.')]:
+        if checks.get(key) is False: urgent.append(action)
+    if checks.get('backup') is None:
+        attention.append('Investigate missing backup-creation evidence; check the scheduled execution receipt.')
+    unknown = [k for k in ('independent', 'restore') if checks.get(k) is None]
+    if unknown and not _known_checker_slot_gap(checks, now):
+        reason = (checks.get('verification_evidence') or {}).get('reason')
+        actions = {
+            'CHECKER_EVIDENCE_RETRIEVAL_UNAVAILABLE': 'Investigate the failed checker-metadata retrieval; independent verification cannot currently be established.',
+            'CHECKER_RUN_MISSING': 'Investigate the missing completed scheduled checker; inspect its execution history.',
+            'CHECKER_SOURCE_UNEXPECTED': 'Investigate the unexpected checker trigger or branch; required scheduled-source evidence is unavailable.',
+            'EXPECTED_SLOT_UNCONFIRMED': 'Investigate stale or unsuccessful scheduled-checker evidence; the known one-period timing limitation no longer explains it.',
+        }
+        attention.append(actions.get(reason, 'Investigate missing independent verification or retained restore evidence in the checker receipt.'))
+    storage = checks.get('postgres_storage')
+    if storage:
+        status = storage.get('status')
+        if status == 'RED': urgent.append('Urgently review PostgreSQL storage headroom and arrange a safe capacity correction.')
+        elif status == 'AMBER': attention.append('Review PostgreSQL storage growth and the diagnostic expansion recommendation.')
+        elif status != 'GREEN' and not (status == 'UNVERIFIED' and storage.get('evidence_reason') == 'READ_ACCESS_UNAVAILABLE'):
+            attention.append('Investigate the new or unclassified PostgreSQL storage observation failure.')
+    actions = urgent + attention
+    return ('RED' if urgent else 'AMBER' if attention else 'GREEN', ' '.join(actions) if actions else 'None.')
+
+
 def render_accounts(metrics, checks, now):
     def number(value): return str(value) if type(value) is int and value >= 0 else 'UNVERIFIED'
     def state(value): return 'GREEN' if value is True else 'RED' if value is False else 'UNVERIFIED'
@@ -124,12 +182,12 @@ def render_accounts(metrics, checks, now):
               ('Retained restore acceptance', state(checks.get('restore')))]
     if 'postgres_storage' in checks:
         labels.append(('PostgreSQL storage', checks['postgres_storage']['status']))
-    overall = 'RED' if any(s == 'RED' for _, s in labels) else 'AMBER' if any(s == 'UNVERIFIED' for _, s in labels) else 'GREEN'
-    action = ('Investigate the failed check; preserve identities and restore protections.' if overall == 'RED' else
-              'Verify unavailable evidence in the technical receipt.' if overall == 'AMBER' else 'None.')
+    diagnostic_overall = 'RED' if any(s == 'RED' for _, s in labels) else 'AMBER' if any(s == 'UNVERIFIED' for _, s in labels) else 'GREEN'
+    overall, action = account_founder_action(metrics, checks, now)
     m = metrics or {}; mix = m.get('audience') or {}; growth = m.get('growth') or {}
     lines = [f'[{overall}] Matchgoer Accounts & Recovery',
              ' / '.join(f'{name}: {status}' for name,status in labels),
+             'Diagnostic assessment: '+diagnostic_overall,
              'Affected current Auth accounts: '+number(m.get('affected_auth_accounts')),
              'Registered Auth accounts: '+number(m.get('auth_accounts'))+'; application registered records: '+number(m.get('application_registered_records')),
              'External / internal-test / unclassified: '+' / '.join(number(mix.get(k)) for k in ['external','internal_test','unclassified'])]
@@ -143,7 +201,7 @@ def render_accounts(metrics, checks, now):
               'Creation counts cover retained accounts; deleted historical registrations are not fully represented.',
               'External/internal classification follows existing analytics rules, not forensic test-account proof.',
               'Restore acceptance does not certify a restore of the latest backup.',
-              'Action required: '+action,
+              'Founder action: '+action,
               'Technical receipt: ACCOUNTS_RECOVERY_DETAIL; observed '+now.isoformat()+' UTC.']
     if 'postgres_storage' in checks:
         try:
@@ -196,13 +254,17 @@ def independent_checks(now):
         raw = response.read(262145)
     if len(raw) > 262144: raise ValueError('CHECKER_METADATA_TOO_LARGE')
     runs = json.loads(raw)['workflow_runs']
-    if not runs: return {'independent':None,'restore':None}
+    if not runs: return {'independent':None,'restore':None,'verification_evidence':{'reason':'CHECKER_RUN_MISSING'}}
     run = runs[0]
-    if run.get('event') != 'schedule' or run.get('head_branch') != 'master': return {'independent':None,'restore':None}
+    if run.get('event') != 'schedule' or run.get('head_branch') != 'master': return {'independent':None,'restore':None,'verification_evidence':{'reason':'CHECKER_SOURCE_UNEXPECTED'}}
     started = datetime.fromisoformat(run['created_at'].replace('Z','+00:00'))
     due = now.replace(hour=10, minute=35, second=0, microsecond=0)
     if now < due: due -= timedelta(days=1)
-    if started < due: return {'independent':None,'restore':None}
+    if started < due:
+        evidence = {'reason':'EXPECTED_SLOT_UNCONFIRMED','started_at_utc':started.isoformat(),
+                    'required_since_utc':due.isoformat(),'conclusion':run.get('conclusion'),
+                    'run_id':str(run.get('id')) if type(run.get('id')) is int else None}
+        return {'independent':None,'restore':None,'verification_evidence':evidence}
     good = run['conclusion'] == 'success'
     # Overall success requires both existing verification steps. A failed aggregate cannot
     # identify whether backup objects, restore evidence, or workflow setup failed.
@@ -242,7 +304,9 @@ def daily_accounts(outcomes, now, *, incident_events=(), storage_observation=Non
     try: metrics = collect_accounts(now)
     except Exception: metrics = None
     try: checks = independent_checks(now)
-    except Exception: checks = {'independent':None,'restore':None}
+    except Exception:
+        checks = {'independent':None,'restore':None,
+                  'verification_evidence':{'reason':'CHECKER_EVIDENCE_RETRIEVAL_UNAVAILABLE'}}
     sources = [outcomes.get(k) or {} for k in ['railway_postgresql','supabase']]
     checks['backup'] = (False if any(x.get('process_succeeded') is False for x in sources) else
                         True if all(x.get('process_succeeded') is True and not x.get('probe_only') for x in sources) else None)
